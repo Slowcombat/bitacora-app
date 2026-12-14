@@ -108,6 +108,8 @@ data class Estado(
     val novedades: Map<String, Novedad> = emptyMap(),
     /** Vacantes a las que piensa postularse o ya se postuló. */
     val postulaciones: List<Postulacion> = emptyList(),
+    /** Habilidades de la hoja de vida: id → nivel (0 sin repasar … 3 demostrada). */
+    val competencias: Map<String, Int> = emptyMap(),
 )
 
 /**

@@ -80,6 +80,7 @@ fun ProgresoScreen(e: Estado, abrirDia: (LocalDate) -> Unit) {
                 ) { Text("Compartir mi semana con Claude") }
             }
         }
+        item { TarjetaCompetencias(e) }
         item { TarjetaPostulaciones(e) }
         item {
             Tarjeta {

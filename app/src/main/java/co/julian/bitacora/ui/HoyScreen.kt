@@ -243,6 +243,7 @@ fun HoyScreen(
         }
 
         item { TarjetaNovedad(e, fecha) }
+        item { TarjetaCompetenciasSemana(e, fecha) }
 
         item {
             Tarjeta(

@@ -219,27 +219,31 @@ object Plan {
         ),
     )
 
-    /** Ruta de 12 semanas desde el 14 de diciembre de 2026: pasar una prueba técnica de practicante o junior. */
+    /**
+     * Ruta de 12 semanas desde el 14 de diciembre de 2026, enfocada en poder demostrar
+     * todo lo que dice la hoja de vida (ver Competencias): primero las bases de lógica,
+     * luego Java y el diseño de tus proyectos, el backend y al final demostrarlo.
+     */
     val PLAN: List<Pair<String, List<String>>> = listOf(
-        "Lógica desde cero" to listOf(
+        "Bases para defender tu código" to listOf(
             "Diagramas de flujo y pseudocódigo en PSeInt: entrada, proceso, salida, variables y condicionales",
             "Ciclos (Mientras, Para, Repetir), arreglos y subprocesos en PSeInt",
-            "De PSeInt a Java: los mismos ejercicios en Java, métodos y primeros problemas de HackerRank",
+            "De PSeInt a Java: métodos, cadenas y colecciones; Git con ramas y Maven en tus propios repositorios",
         ),
-        "Java y estructuras de datos" to listOf(
-            "Java: cadenas, matrices, recursión y Git con ramas, merge y conflictos",
-            "POO en Java: clases, herencia, interfaces, excepciones y colecciones (List y Map)",
-            "Estructuras de datos, Big O y algoritmos de entrevista (conteo con mapas, dos punteros, búsqueda binaria)",
+        "Java y el diseño de tus proyectos" to listOf(
+            "POO en Java y UML: clases, herencia, interfaces y excepciones, con el modelo del Catálogo",
+            "Los patrones de tu hoja de vida con tu propio código: Factory (Catálogo), Observer, Strategy y State (Drones)",
+            "Arquitectura por capas (Catálogo) y hexagonal (Drones), y pruebas con JUnit 5",
         ),
-        "SQL y backend" to listOf(
-            "SQL de prueba técnica: JOIN, GROUP BY, HAVING, subconsultas y CTE",
-            "API REST con Spring Boot: controller, service, repository, DTO y validaciones",
-            "JPA con PostgreSQL, manejo de errores, pruebas con JUnit y Docker",
+        "Backend y datos" to listOf(
+            "SQL y MySQL: JOIN, GROUP BY y subconsultas; el DAO de Drones y el ranking de All Ten",
+            "Spring Boot desde cero: controlador, servicio, repositorio, validaciones, manejo de errores y Swagger",
+            "Spring Data JPA y H2, Docker Compose, Postman, SonarQube, y repaso de Express y Prisma",
         ),
-        "Simulacros y postulación" to listOf(
-            "Simulacros cronometrados sin IA: 2 algoritmos y 1 SQL en 90 minutos",
-            "Prueba técnica para la casa: una API completa en un día, con README y pruebas",
-            "Entrevista técnica: explicar tu código, Java, POO, SOLID y preguntas de comportamiento",
+        "Demostrarlo" to listOf(
+            "Portafolio: README, diagramas y demo de cada proyecto; JavaFX, Linux y Scrum",
+            "Prueba técnica simulada: una API completa en un día, sin IA, con pruebas y README",
+            "Entrevista: contar cada proyecto en 2 minutos y tu experiencia con el método STAR",
         ),
     )
 

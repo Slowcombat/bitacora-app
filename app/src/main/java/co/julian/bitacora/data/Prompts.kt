@@ -34,7 +34,7 @@ object Prompts {
     }
 
     private const val PERFIL =
-        "Julian terminó séptimo semestre de Ingeniería de Sistemas en Bogotá, Colombia, y tiene aval para hacer prácticas. Trabaja de 2 a 9 p. m. y estudia en las mañanas. Vio Java, JavaFX, Node.js, MySQL y Docker en la universidad, pero decidió empezar desde cero: primero diagramas de flujo y pseudocódigo en PSeInt, luego Java, SQL y Spring Boot. Su meta es pasar una prueba técnica de practicante o desarrollador junior backend antes de marzo de 2027. Algunas pruebas prohíben la IA, así que debe resolver sin ayuda."
+        "Julian terminó séptimo semestre de Ingeniería de Sistemas en Bogotá, Colombia, y tiene aval para hacer prácticas. Trabaja de 2 a 9 p. m. y estudia en las mañanas. Vio Java, JavaFX, Node.js, MySQL y Docker en la universidad, pero decidió empezar desde cero: primero diagramas de flujo y pseudocódigo en PSeInt, luego Java, SQL y Spring Boot. Su meta es pasar una prueba técnica de practicante o desarrollador junior backend antes de marzo de 2027 y poder demostrar todo lo que dice su hoja de vida: Java, SQL, Spring Boot (Web, Data JPA, Validation, Swagger), MySQL y H2, JUnit 5, Maven, Git, Docker Compose, Postman, SonarQube, arquitectura por capas y hexagonal, UML y los patrones Factory, Observer, Strategy y State. Sus proyectos: Catálogo de papelería (Spring Boot por capas con patrón Factory), Gestión de drones (JavaFX, MySQL, arquitectura hexagonal, Observer, Strategy y State), API REST de drones (TypeScript, Express y Prisma) y All Ten (juego en JavaFX con ranking en SQL). Cuando encaje, plantea las preguntas sobre situaciones de esos proyectos. Algunas pruebas prohíben la IA, así que debe resolver sin ayuda."
 
     fun examen(tipo: String, e: Estado, hoy: LocalDate): String {
         val n = Logica.semanaPlan(hoy)
@@ -70,6 +70,7 @@ object Prompts {
         } else if (n == 3) {
             foco += " Nivel: está pasando de PSeInt a Java, así que usa Java básico de máximo 10 líneas y, si sirve, compáralo con su versión en pseudocódigo."
         }
+        foco += Competencias.paraPrompt(n)
         val repaso = if (fallos.isNotEmpty()) {
             "\nIncluye 1 o 2 preguntas que repasen estos conceptos en los que se equivocó hace poco (con otra redacción): " +
                 fallos.joinToString(" | ") { it.q }
@@ -87,7 +88,8 @@ Responde solo con JSON con esta forma: {"preguntas":[{"tema":"...","pregunta":".
         val tema = Logica.temaSemana(hoy)
         val leccion = Logica.leccion(hoy)
         val formato = formatoPractico(hoy)
-        val hoyTxt = (leccion?.let { " Tema de hoy: ${it.titulo} (${it.pasos.joinToString(" ")})." } ?: "") + refuerzo()
+        val hoyTxt = (leccion?.let { " Tema de hoy: ${it.titulo} (${it.pasos.joinToString(" ")})." } ?: "") +
+            Competencias.paraPrompt(Logica.semanaPlan(hoy)) + refuerzo()
         val forma = if (formato == "diagrama") {
             "Debe poder resolverse con un diagrama de flujo o pseudocódigo de PSeInt de 5 a 15 pasos."
         } else {
