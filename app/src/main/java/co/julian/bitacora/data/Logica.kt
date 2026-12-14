@@ -9,17 +9,30 @@ import kotlin.math.roundToInt
 
 object Logica {
     val FIN_UNI: LocalDate = LocalDate.of(2026, 11, 20)
-    val INICIO: LocalDate = LocalDate.of(2026, 11, 9)
-    val META: LocalDate = LocalDate.of(2027, 3, 1)
 
-    /** Los exámenes diarios son obligatorios desde el sábado 7 de noviembre. */
-    val INICIO_EXAMENES: LocalDate = LocalDate.of(2026, 11, 7)
+    /** Desde este lunes solo trabaja (de 2 a 9 p. m.) y la ruta empieza de cero. */
+    val INICIO: LocalDate = LocalDate.of(2026, 12, 14)
+    const val SEMANAS = 12
+    val META: LocalDate = INICIO.plusWeeks(SEMANAS.toLong())
+
+    /** Los exámenes diarios cuentan desde el reinicio de la ruta. */
+    val INICIO_EXAMENES: LocalDate = INICIO
     private val ES = Locale("es", "CO")
 
     /** 0 = domingo … 6 = sábado. */
     fun dow(d: LocalDate) = d.dayOfWeek.value % 7
 
-    fun fase(d: LocalDate) = if (d.isAfter(FIN_UNI)) "f2" else "f1"
+    fun fase(d: LocalDate) = when {
+        !d.isAfter(FIN_UNI) -> "f1"
+        d.isBefore(INICIO) -> "f2"
+        else -> "f3"
+    }
+
+    fun nombreFase(f: String) = when (f) {
+        "f1" -> "Etapa con universidad"
+        "f2" -> "Etapa de vacaciones"
+        else -> "Solo trabajo · ruta a la prueba técnica"
+    }
 
     fun nombreDia(d: LocalDate) = d.dayOfWeek.getDisplayName(TextStyle.FULL, ES)
 
@@ -42,7 +55,11 @@ object Logica {
 
     fun hora(t: LocalTime) = "${t.hour}:${t.minute.toString().padStart(2, '0')}"
 
-    fun base(f: String, dow: Int): DiaBase = (if (f == "f1") Plan.F1 else Plan.F2).getValue(dow)
+    fun base(f: String, dow: Int): DiaBase = when (f) {
+        "f1" -> Plan.F1
+        "f2" -> Plan.F2
+        else -> Plan.F3
+    }.getValue(dow)
 
     fun bloquesSemana(e: Estado, f: String, dow: Int): List<Bloque> =
         e.semana["$f-$dow"] ?: base(f, dow).bloques
@@ -59,6 +76,7 @@ object Logica {
         if (bloques.any { it.tipo == "eng" }) tiene += "ingles"
         if (estudio >= 1) tiene += "logica"
         if (estudio >= 2) tiene += "proyecto"
+        if (bloques.any { it.titulo.startsWith("Postulaci") }) tiene += "postular"
         return Plan.TAREAS.map { it.id }.filter { it in tiene }
     }
 
@@ -80,11 +98,11 @@ object Logica {
     fun semanaN(d: LocalDate): Int =
         Math.floorDiv(ChronoUnit.DAYS.between(INICIO, d), 7L).toInt() + 1
 
-    fun semanaPlan(d: LocalDate) = semanaN(d).coerceIn(1, 16)
+    fun semanaPlan(d: LocalDate) = semanaN(d).coerceIn(1, SEMANAS)
 
     fun temaSemana(d: LocalDate) = Plan.TEMAS[semanaPlan(d) - 1]
 
-    fun temasHasta(n: Int) = Plan.TEMAS.take(n.coerceIn(1, 16))
+    fun temasHasta(n: Int) = Plan.TEMAS.take(n.coerceIn(1, SEMANAS))
 
     fun etapaDe(n: Int): Triple<String, List<String>, IntRange> {
         var c = 0
@@ -94,7 +112,7 @@ object Logica {
             if (n <= c) return Triple(nombre, temas, ini..c)
         }
         val ultimo = Plan.PLAN.last()
-        return Triple(ultimo.first, ultimo.second, 13..16)
+        return Triple(ultimo.first, ultimo.second, (c - ultimo.second.size + 1)..c)
     }
 
     /** Primero la lección que ajustó Claude en la última revisión; si no hay, la del plan base. */
@@ -176,7 +194,9 @@ object Logica {
         val resueltas = e.entradas.values.flatMap { it.repasosAcertados }.toSet()
         val out = mutableListOf<Pregunta>()
         for (i in 14 downTo 0) {
-            val en = e.entradas[hoy.minusDays(i.toLong()).toString()] ?: continue
+            val d = hoy.minusDays(i.toLong())
+            if (d.isBefore(INICIO)) continue
+            val en = e.entradas[d.toString()] ?: continue
             en.examenes.values.forEach { r -> out += r.falladas }
         }
         return out.filter { it.pregunta !in resueltas }.distinctBy { it.pregunta }
@@ -197,7 +217,7 @@ object Logica {
     /** Resumen de los últimos días en texto, para pegarlo en el chat con Claude. */
     fun resumen(e: Estado, hoy: LocalDate, dias: Int = 7): String {
         val sb = StringBuilder()
-        sb.appendLine("Resumen de mi Bitácora (últimos $dias días, semana ${semanaPlan(hoy)} de 16: ${temaSemana(hoy)})")
+        sb.appendLine("Resumen de mi Bitácora (últimos $dias días, semana ${semanaPlan(hoy)} de $SEMANAS: ${temaSemana(hoy)})")
         sb.appendLine("Racha: ${racha(e, hoy)} días. Hora de dormir objetivo: ${e.ajustes.horaDormir}.")
         sb.appendLine()
         for (i in dias - 1 downTo 0) {
@@ -218,9 +238,129 @@ object Logica {
             }
             en.reportes.forEach { sb.appendLine("  Pregunta reportada: $it") }
             if (en.nota.isNotBlank()) sb.appendLine("  Nota: ${en.nota}")
+            e.novedades[d.toString()]?.let { sb.appendLine("  Novedad: ${textoNovedad(it)}") }
+        }
+        if (e.postulaciones.isNotEmpty()) {
+            sb.appendLine()
+            sb.appendLine("Postulaciones:")
+            e.postulaciones.forEach { p ->
+                sb.appendLine("  ${p.empresa} · ${p.cargo}: ${Plan.nombreEstado(p.estado)}" + (if (p.fecha.isNotBlank()) " (${p.fecha})" else ""))
+            }
         }
         sb.appendLine()
         sb.append("Revisa mi progreso y ajusta el plan según mis falencias.")
         return sb.toString()
+    }
+
+    // ── Novedades: cambios de turno o imprevistos ──
+
+    val TIPOS_NOVEDAD = listOf(
+        "turno" to "Turno distinto",
+        "libre" to "Día libre",
+        "prueba" to "Prueba técnica o entrevista",
+        "imprevisto" to "Imprevisto o enfermo",
+        "otra" to "Otra novedad",
+    )
+
+    fun nombreNovedad(t: String) = TIPOS_NOVEDAD.firstOrNull { it.first == t }?.second ?: t
+
+    fun textoNovedad(n: Novedad): String {
+        val horas = if (n.inicio.isNotBlank() && n.fin.isNotBlank()) " de ${n.inicio} a ${n.fin}" else if (n.inicio.isNotBlank()) " a las ${n.inicio}" else ""
+        val perm = if (n.permanente) " (cambio permanente)" else ""
+        val nota = if (n.nota.isNotBlank()) ". ${n.nota}" else ""
+        return nombreNovedad(n.tipo) + horas + perm + nota
+    }
+
+    private fun aMin(t: LocalTime) = t.toSecondOfDay() / 60
+    private fun hm(m: Int) = hora(LocalTime.of((m / 60).coerceIn(0, 23), m % 60))
+    private const val TRASLADO = 60
+
+    /**
+     * Reparte el estudio en los huecos libres que quedan alrededor de un compromiso
+     * (turno, prueba técnica…), contando 1 hora de traslado de ida y de vuelta.
+     */
+    private fun estudioEnHuecos(huecos: List<Pair<Int, Int>>): List<Bloque> {
+        val pendientes = mutableListOf(
+            Triple("study", "Lógica, algoritmos o SQL", "La lección del día, sin IA") to 120,
+            Triple("study", "Proyecto o backend", "Construir, probar y hacer commit") to 60,
+            Triple("eng", "Inglés", "Anki y hablar en voz alta") to 30,
+        )
+        val out = mutableListOf<Bloque>()
+        for ((ini, fin) in huecos) {
+            var t = ini
+            while (pendientes.isNotEmpty() && fin - t >= 30) {
+                val (info, dur) = pendientes.first()
+                val usa = minOf(dur, fin - t)
+                if (usa < 30) break
+                out += Bloque(hm(t), hm(t + usa), info.first, info.second, info.third)
+                pendientes.removeAt(0)
+                t += usa + 15
+            }
+        }
+        return out
+    }
+
+    /** Agenda de un día con un turno de trabajo distinto (horas "H:MM"). */
+    fun agendaTurno(inicio: String, fin: String, gym: Boolean): List<Bloque> {
+        val a = parseHora(inicio) ?: return emptyList()
+        val b = parseHora(fin) ?: return emptyList()
+        val ini = aMin(a)
+        val fi = aMin(b)
+        val out = mutableListOf<Bloque>()
+        val levantarse = minOf(7 * 60, ini - TRASLADO - 60)
+        out += Bloque(hm(levantarse), hm(levantarse + 30), "rest", "Levantarse y alistarse", "Luz y agua")
+        var libreDesde = levantarse + 45
+        if (gym && ini - TRASLADO - libreDesde >= 120) {
+            out += Bloque(hm(libreDesde), hm(libreDesde + 35), "gym", "Ejercicio", "Rutina en casa: 3 rondas")
+            libreDesde += 45
+        }
+        val huecoManana = libreDesde to (ini - TRASLADO - if (ini >= 12 * 60) 60 else 0)
+        val huecoNoche = (fi + TRASLADO + 45) to (22 * 60)
+        out += estudioEnHuecos(listOf(huecoManana, huecoNoche).filter { it.second - it.first >= 30 })
+        if (ini >= 12 * 60 + TRASLADO) out += Bloque(hm(ini - TRASLADO - 60), hm(ini - TRASLADO), "rest", "Almuerzo")
+        out += Bloque(hm(ini - TRASLADO), hm(ini), "eng", "Camino al trabajo · inglés", "Solo audio por el intercomunicador")
+        out += Bloque(hm(ini), hm(fi), "work", "Trabajo (turno distinto)")
+        out += Bloque(hm(fi), hm(fi + TRASLADO), "rest", "Camino a casa", "Descansa o escucha algo suave")
+        out += Bloque("23:00", "23:30", "rest", "Celular lejos", "Dormido antes de las 11:30")
+        return ordenar(out)
+    }
+
+    /** Día libre: el bloque largo de la semana. */
+    fun agendaLibre(): List<Bloque> = listOf(
+        Bloque("7:30", "8:00", "rest", "Levantarse", "Luz y agua"),
+        Bloque("8:00", "8:40", "gym", "Ejercicio", "Rutina en casa o trotar"),
+        Bloque("9:00", "11:00", "study", "Lógica, algoritmos o SQL", "La lección del día, sin IA"),
+        Bloque("11:15", "12:30", "study", "Proyecto o backend", "Construir, probar y hacer commit"),
+        Bloque("12:30", "14:00", "rest", "Almuerzo y descanso"),
+        Bloque("14:00", "15:00", "study", "Simulacro corto", "2 ejercicios nuevos en 45 minutos, sin IA"),
+        Bloque("15:15", "15:45", "eng", "Inglés", "Hablar en voz alta y grabarte"),
+        Bloque("16:00", "16:30", "study", "Postulaciones", "Revisa vacantes y postúlate a 2"),
+        Bloque("23:00", "23:30", "rest", "Celular lejos", "Dormido antes de las 11:30"),
+    )
+
+    /** Día de prueba técnica o entrevista a la hora [inicio]: repaso ligero antes y nada pesado después. */
+    fun agendaPrueba(e: Estado, d: LocalDate, inicio: String, presencial: Boolean): List<Bloque> {
+        val h = parseHora(inicio) ?: return plantilla(e, d).bloques
+        val ini = aMin(h)
+        val salida = if (presencial) ini - TRASLADO - 15 else ini - 15
+        val base = plantilla(e, d).bloques.filter { b ->
+            val bi = parseHora(b.inicio)?.let { aMin(it) } ?: return@filter true
+            val bf = parseHora(b.fin)?.let { aMin(it) } ?: bi
+            // Quita lo que choque con la prueba (incluido el traslado) y deja el resto del día igual.
+            b.tipo == "work" || bf <= salida - 75 || bi >= ini + 120
+        }.toMutableList()
+        base += Bloque(hm(salida - 60), hm(salida), "study", "Repaso ligero antes de la prueba", "Tus notas y 1 ejercicio fácil. Nada nuevo.")
+        if (presencial) base += Bloque(hm(salida), hm(ini - 15), "rest", "Traslado a la prueba", "Llega 15 minutos antes")
+        base += Bloque(hm(ini), hm(ini + 90), "study", "Prueba técnica o entrevista", "Lee todo el enunciado antes de escribir código")
+        return ordenar(base)
+    }
+
+    /** Día con imprevisto: solo lo mínimo para no romper la racha. */
+    fun agendaImprevisto(e: Estado, d: LocalDate): List<Bloque> {
+        val trabajo = plantilla(e, d).bloques.filter { it.tipo == "work" }
+        return ordenar(trabajo + listOf(
+            Bloque("10:00", "10:30", "study", "Lo mínimo del día", "Un ejercicio corto o leer la lección"),
+            Bloque("23:00", "23:30", "rest", "Celular lejos", "Descansa: mañana retomas"),
+        ))
     }
 }

@@ -25,6 +25,7 @@ data class DiaRegistro(
     val leccion: String,
     val tareasPlan: List<String>,
     val entrada: Entrada,
+    val novedad: Novedad? = null,
 )
 
 @Serializable
@@ -34,6 +35,7 @@ data class Registro(
     val horaDormir: String,
     val planActual: String,
     val dias: List<DiaRegistro>,
+    val postulaciones: List<Postulacion> = emptyList(),
 )
 
 /**
@@ -89,14 +91,16 @@ object Sync {
                 leccion = Logica.leccion(d)?.titulo ?: "",
                 tareasPlan = p.tareas,
                 entrada = e.entradas[d.toString()] ?: Entrada(),
+                novedad = e.novedades[d.toString()],
             )
         }
         return Registro(
             generado = LocalDateTime.now().withNano(0).toString(),
-            versionApp = "1",
+            versionApp = "2",
             horaDormir = e.ajustes.horaDormir,
             planActual = e.planRemoto?.actualizado ?: "",
             dias = dias,
+            postulaciones = e.postulaciones,
         )
     }
 

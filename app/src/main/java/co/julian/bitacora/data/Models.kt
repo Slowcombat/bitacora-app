@@ -43,7 +43,7 @@ data class Entrada(
 
 /**
  * Alarma para despertar. [dias] usa 0 = domingo … 6 = sábado.
- * [fase]: "todas", "f1" (con universidad) o "f2" (vacaciones).
+ * [fase]: "todas", "f1" (con universidad), "f2" (vacaciones) o "f3" (solo trabajo, desde el 14 de diciembre).
  * Si [fecha] tiene valor ("2026-11-14"), suena solo ese día.
  */
 @Serializable
@@ -93,6 +93,36 @@ data class Estado(
     val ultimaSync: String = "",
     /** Día en que empezó a usar la app: desde ahí cuentan los exámenes pendientes. */
     val fechaInicioApp: String = "",
+    /** Cambios de turno o imprevistos registrados, por fecha ("2026-12-14"). */
+    val novedades: Map<String, Novedad> = emptyMap(),
+    /** Vacantes a las que piensa postularse o ya se postuló. */
+    val postulaciones: List<Postulacion> = emptyList(),
+)
+
+/**
+ * Algo que cambia el día: un turno distinto, un día libre, una prueba técnica o un imprevisto.
+ * [tipo]: "turno", "libre", "prueba", "imprevisto" u "otra".
+ */
+@Serializable
+data class Novedad(
+    val tipo: String = "otra",
+    val inicio: String = "",
+    val fin: String = "",
+    val nota: String = "",
+    /** true si el cambio se aplicó a todos los días de esa semana (por ejemplo, todos los lunes). */
+    val permanente: Boolean = false,
+)
+
+/** [estado]: "por_postular", "postulado", "prueba", "entrevista", "oferta", "descartado". */
+@Serializable
+data class Postulacion(
+    val id: Int,
+    val empresa: String = "",
+    val cargo: String = "",
+    val enlace: String = "",
+    val estado: String = "por_postular",
+    val fecha: String = "",
+    val nota: String = "",
 )
 
 @Serializable

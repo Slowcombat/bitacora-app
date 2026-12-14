@@ -15,12 +15,12 @@ object Prompts {
             TipoExamen("diario", "Diario", "5 preguntas · tema de la semana + inglés", true),
             TipoExamen(
                 "practico", "Ejercicio práctico",
-                (if (n <= 2) "Diagrama o pseudocódigo" else "Código sencillo") + " · Claude lo califica", true,
+                (if (formatoPractico(hoy) == "diagrama") "Diagrama o pseudocódigo" else "Código en Java o SQL") + " · la IA lo califica", true,
             ),
             TipoExamen("semanal", "Repaso semanal", if (domingo) "10 preguntas · toda la semana" else "Se abre el domingo", domingo),
             TipoExamen(
                 "etapa", "Examen de etapa",
-                if (etapaHoy) "20 preguntas · ${etapa.first}" else "Al cerrar cada etapa (semanas 3, 6, 12 y 16)", etapaHoy,
+                if (etapaHoy) "20 preguntas · ${etapa.first}" else "Al cerrar cada etapa (semanas ${Plan.FIN_ETAPA.joinToString(", ")})", etapaHoy,
             ),
         )
     }
@@ -34,7 +34,7 @@ object Prompts {
     }
 
     private const val PERFIL =
-        "Julian es estudiante de séptimo semestre de Ingeniería de Sistemas en Bogotá, Colombia. Ya maneja Java, JavaFX, Node.js y Docker a nivel universitario y está retomando sus bases de lógica para prepararse a entrevistas de practicante o desarrollador junior."
+        "Julian terminó séptimo semestre de Ingeniería de Sistemas en Bogotá, Colombia, y tiene aval para hacer prácticas. Trabaja de 2 a 9 p. m. y estudia en las mañanas. Maneja Java, Spring Boot, JavaFX, Node.js, MySQL y Docker a nivel universitario. Su meta es pasar una prueba técnica de practicante o desarrollador junior backend (algoritmos tipo HackerRank, SQL y una API REST) antes de marzo de 2027. Algunas pruebas prohíben la IA, así que debe resolver sin ayuda."
 
     fun examen(tipo: String, e: Estado, hoy: LocalDate): String {
         val n = Logica.semanaPlan(hoy)
@@ -65,8 +65,8 @@ object Prompts {
                 }
             }
         }
-        if (n <= 3) {
-            foco += " Nivel: está retomando bases, así que usa código muy sencillo (PSeInt o Java básico de máximo 8 líneas) y pide predecir qué imprime o encontrar el error."
+        if (n <= 2) {
+            foco += " Nivel: está retomando bases, así que usa Java básico de máximo 10 líneas y pide predecir qué imprime o encontrar el error."
         }
         val repaso = if (fallos.isNotEmpty()) {
             "\nIncluye 1 o 2 preguntas que repasen estos conceptos en los que se equivocó hace poco (con otra redacción): " +
@@ -79,7 +79,7 @@ Reglas: 4 opciones por pregunta, una sola correcta, distractores creíbles, preg
 Responde solo con JSON con esta forma: {"preguntas":[{"tema":"...","pregunta":"...","codigo":"","opciones":["...","...","...","..."],"correcta":0,"explicacion":"..."}]}"""
     }
 
-    fun formatoPractico(hoy: LocalDate) = if (Logica.semanaPlan(hoy) <= 2) "diagrama" else "codigo"
+    fun formatoPractico(hoy: LocalDate) = if (hoy.isBefore(Logica.INICIO) && Logica.semanaPlan(hoy) <= 2) "diagrama" else "codigo"
 
     fun practico(hoy: LocalDate): String {
         val tema = Logica.temaSemana(hoy)

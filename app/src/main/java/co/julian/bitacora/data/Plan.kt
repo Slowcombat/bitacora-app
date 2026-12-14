@@ -1,6 +1,6 @@
 package co.julian.bitacora.data
 
-/** Contenido fijo del plan: horarios base, ruta de 16 semanas y lecciones. */
+/** Contenido fijo del plan: horarios base, ruta de 12 semanas y lecciones. */
 object Plan {
 
     private fun b(i: String, f: String, t: String, n: String, d: String = "") = Bloque(i, f, t, n, d)
@@ -10,6 +10,7 @@ object Plan {
         Tarea("proyecto", "study", "Proyecto o backend", "Git, Spring Boot o portafolio"),
         Tarea("ingles", "eng", "Inglés", "Anki, escucha o hablar en voz alta"),
         Tarea("ejercicio", "gym", "Ejercicio", "Rutina en casa o caminar 30 min"),
+        Tarea("postular", "work", "Postulaciones", "Revisa vacantes y postúlate a 2"),
         Tarea("dormir", "rest", "A dormir a tiempo", "Celular lejos de la cama 30 min antes"),
     )
 
@@ -157,6 +158,56 @@ object Plan {
         6 to sabado, 0 to domingo,
     )
 
+    private fun diaSoloTrabajo(gym: Boolean, postular: Boolean): DiaBase {
+        val bloques = mutableListOf<Bloque>()
+        if (gym) {
+            bloques += b("7:00", "7:15", "rest", "Levantarse", "Luz y agua")
+            bloques += b("7:15", "7:50", "gym", "Ejercicio", "Rutina en casa: 3 rondas")
+        } else {
+            bloques += b("7:30", "7:55", "rest", "Levantarse", "Luz y agua")
+        }
+        bloques += b("8:00", "10:00", "study", "Lógica, algoritmos o SQL", "La lección del día, sin IA")
+        bloques += b("10:15", "11:15", "study", if (gym) "Proyecto o backend" else "Simulacro o repaso", if (gym) "Construir, probar y hacer commit" else "Rehaz sin mirar lo que fallaste")
+        bloques += b("11:15", "11:45", "eng", "Inglés", "Anki y hablar en voz alta")
+        if (postular) {
+            bloques += b("11:45", "12:15", "study", "Postulaciones", "Revisa vacantes y postúlate a 2")
+            bloques += b("12:15", "13:00", "rest", "Almuerzo")
+        } else {
+            bloques += b("12:00", "13:00", "rest", "Almuerzo")
+        }
+        bloques += b("13:00", "14:00", "eng", "Camino al trabajo · inglés", "Solo audio por el intercomunicador")
+        bloques += b("14:00", "21:00", "work", "Trabajo")
+        bloques += b("21:00", "22:00", "rest", "Camino a casa", "Descansa o escucha algo suave")
+        bloques += b("23:00", "23:30", "rest", "Celular lejos", "Dormido antes de las 11:30")
+        val tareas = mutableListOf<String>()
+        if (gym) tareas += "ejercicio"
+        tareas += listOf("logica", "proyecto", "ingles")
+        if (postular) tareas += "postular"
+        tareas += "dormir"
+        return DiaBase(tareas, bloques)
+    }
+
+    private val domingoTrabajo = DiaBase(
+        listOf("ejercicio", "proyecto", "ingles", "postular", "dormir"),
+        listOf(
+            b("9:00", "9:40", "gym", "Caminar o rutina", "Algo suave para mover el cuerpo"),
+            b("10:00", "12:00", "study", "Proyecto", "Un avance concreto y un commit"),
+            b("16:00", "16:45", "eng", "Inglés", "Serie o video técnico con subtítulos en inglés"),
+            b("19:00", "19:30", "study", "Postulaciones y planear la semana", "Actualiza tus postulaciones y haz el repaso semanal"),
+        ),
+    )
+
+    /** Solo trabajo, de 2 a 9 p. m. (desde el 14 de diciembre). Lunes y jueves hay bloque de postulaciones. */
+    val F3: Map<Int, DiaBase> = mapOf(
+        1 to diaSoloTrabajo(gym = true, postular = true),
+        2 to diaSoloTrabajo(gym = false, postular = false),
+        3 to diaSoloTrabajo(gym = true, postular = false),
+        4 to diaSoloTrabajo(gym = false, postular = true),
+        5 to diaSoloTrabajo(gym = true, postular = false),
+        6 to sabado,
+        0 to domingoTrabajo,
+    )
+
     /** Días con un horario especial ya conocido. */
     val DIAS_BASE: Map<String, List<Bloque>> = mapOf(
         "2026-11-07" to listOf(
@@ -170,37 +221,34 @@ object Plan {
         ),
     )
 
+    /** Ruta de 12 semanas desde el 14 de diciembre de 2026: pasar una prueba técnica de practicante o junior. */
     val PLAN: List<Pair<String, List<String>>> = listOf(
-        "Bases de lógica" to listOf(
-            "Diagramas de flujo y pseudocódigo en PSeInt: secuencia y condicionales",
-            "Ciclos, arreglos y funciones en PSeInt, luego pasarlos a Java",
-            "Problemas de lógica en HackerRank y Git a fondo (ramas, merge, rebase)",
+        "Lógica y Java base" to listOf(
+            "Lógica en Java: condicionales, ciclos y arreglos con problemas de HackerRank",
+            "Cadenas, matrices, métodos y recursión en Java, y Git con ramas, merge y conflictos",
+            "POO en Java: clases, herencia, interfaces, excepciones y colecciones (List y Map)",
         ),
         "Estructuras de datos y SQL" to listOf(
-            "Listas, pilas, colas y mapas en Java",
-            "Recursión, ordenamiento, búsqueda y complejidad (Big O)",
-            "SQL a fondo (JOIN, GROUP BY, subconsultas) y repaso de POO y SOLID",
+            "Estructuras de datos: pilas, colas, HashMap, HashSet y complejidad Big O",
+            "Algoritmos de entrevista: conteo con mapas, dos punteros, ordenamiento y búsqueda binaria",
+            "SQL de prueba técnica: JOIN, GROUP BY, HAVING, subconsultas, CTE y funciones de ventana",
         ),
-        "Backend de tu Bitácora" to listOf(
-            "Spring Boot: crea la API de la Bitácora con el registro diario (versión mínima)",
-            "JPA con PostgreSQL: registros, rutina y exámenes, con validaciones y manejo de errores",
-            "Pruebas con JUnit y Mockito para la API de la Bitácora",
-            "Usuarios y autenticación con JWT",
-            "Docker y un pipeline con GitHub Actions para la Bitácora",
-            "Desplegar la API en la nube y conectar los exámenes con IA",
+        "Backend con Spring Boot" to listOf(
+            "API REST con Spring Boot: controller, service, repository, DTO y validaciones",
+            "JPA con PostgreSQL, manejo de errores y pruebas con JUnit y Mockito",
+            "Docker, GitHub Actions, Swagger y uso crítico de IA (revisar y probar el código que genera)",
         ),
-        "Portafolio y aplicaciones" to listOf(
-            "Mini proyecto bancario: transferencias con @Transactional, validación de saldo, concurrencia y pruebas",
-            "Pulir la Bitácora: Swagger, README en inglés, diagrama de arquitectura y demo",
-            "CV de una página, LinkedIn y entrevistas técnicas de práctica",
-            "Aplicar a vacantes y simulacros de entrevista en inglés",
+        "Simulacros y postulación" to listOf(
+            "Simulacros cronometrados sin IA: 2 algoritmos y 1 SQL en 90 minutos",
+            "Prueba técnica para la casa: una API completa en un día, con README y pruebas",
+            "Entrevista técnica: explicar tu código, Java, POO, SOLID y preguntas de comportamiento",
         ),
     )
 
     val TEMAS: List<String> = PLAN.flatMap { it.second }
 
     /** Semanas en las que se cierra una etapa (examen de etapa el domingo). */
-    val FIN_ETAPA = listOf(3, 6, 12, 16)
+    val FIN_ETAPA = listOf(3, 6, 9, 12)
 
     private fun l(t: String, p: List<String>, i: String, m: String) = Leccion(t, p, i, m)
 
@@ -330,6 +378,75 @@ object Plan {
             "Deja el README de ruta-marzo con la lista de ejercicios resueltos.",
             "Mira el tema de la semana 4: listas, pilas, colas y mapas.",
         ), "Practica: 'In the last three weeks I practiced logic, loops, arrays and Git'.", "Si sacaste menos de 60 %, repite 2 días de práctica antes de avanzar."),
+        // ── Ruta nueva: solo trabajo, desde el 14 de diciembre ──
+        "2026-12-14" to l("Reinicio de la ruta", listOf(
+            "Al llegar a casa, revisa en la pestaña Horario cómo queda tu mañana: desde mañana estudias de 8:00 a 11:45.",
+            "En Progreso mira tu lista de postulaciones: mañana te postulas a las dos prácticas de 2027-1.",
+            "Si tienes energía, crea en GitHub el repositorio ruta-2027 con un README que diga tu meta: pasar una prueba técnica antes de marzo.",
+        ), "En el camino a casa, un podcast en inglés si vas cómodo.", "Hoy no estudies a la fuerza: solo deja todo listo y duérmete antes de las 11:30."),
+        "2026-12-15" to l("Diagnóstico sin IA y primeras postulaciones", listOf(
+            "Pon un cronómetro de 60 minutos y resuelve en Java en HackerRank: 'Solve Me First', 'Simple Array Sum' y 'Compare the Triplets'. Anota cuánto tardaste en cada uno.",
+            "HackerRank SQL: 'Revising the Select Query I', 'Revising the Select Query II' y 'Select All'.",
+            "En el bloque de proyecto: postúlate a Pragma (practicante de desarrollo de software) y a Quala (practicante de tecnología). Marca el estado en Progreso.",
+        ), "Lee los enunciados de HackerRank sin traductor y pasa las palabras nuevas a Anki.", "Esto es un diagnóstico, no un examen: lo que te cueste hoy es lo que más vamos a practicar."),
+        "2026-12-16" to l("Condicionales y ciclos en Java", listOf(
+            "FizzBuzz del 1 al 100 sin mirar ninguna solución.",
+            "Decir si un número es primo (prueba con 1, 2, 9, 97).",
+            "Sumar los dígitos de un número e invertirlo (1234 → 10 y 4321) usando % y /.",
+            "Sube los tres al repositorio ruta-2027 en la carpeta semana-01.",
+        ), "Anki: loop, condition, remainder, digit, reverse.", "Antes de programar, escribe la entrada y la salida esperada en un comentario."),
+        "2026-12-17" to l("Arreglos", listOf(
+            "HackerRank: 'A Very Big Sum', 'Diagonal Difference', 'Plus Minus' y 'Mini-Max Sum'.",
+            "Bloque de postulaciones: deja tu CV en una página (estudios, Java, Spring Boot, SQL, Docker, Git y tus proyectos con enlace a GitHub).",
+            "Postúlate a 2 vacantes de la lista o de elempleo con el filtro Bogotá + junior o practicante.",
+        ), "Anki: array, index, sum, overflow, long.", "'A Very Big Sum' muestra por qué existe long: revisa los rangos de int."),
+        "2026-12-18" to l("Cadenas de texto", listOf(
+            "Palíndromo sin invertir la cadena (dos índices que se acercan).",
+            "Contar vocales y decir si dos palabras son anagramas con un arreglo de 26 contadores.",
+            "HackerRank: 'Time Conversion'.",
+            "Proyecto: practica Git creando una rama, haciendo commits y un merge a main.",
+        ), "Explica en voz alta en inglés cómo resolviste el palíndromo (1 minuto).", "Fíjate en los casos límite: cadena vacía, una letra, mayúsculas y espacios."),
+        "2026-12-19" to l("Teoría en las pausas", listOf(
+            "Lee qué es la complejidad Big O y los casos O(1), O(n) y O(n²) con un ejemplo de cada uno.",
+            "Clasifica los ejercicios de esta semana según su complejidad.",
+        ), "Escucha 15 minutos de un video técnico en inglés.", "Aprovecha los ratos muertos, sin culpa si el trabajo no te deja."),
+        "2026-12-20" to l("Cierre de la semana 1", listOf(
+            "Haz el repaso semanal en la pestaña Examen.",
+            "Rehaz sin mirar los 2 ejercicios que más te costaron.",
+            "Actualiza el README de ruta-2027 con lo resuelto y cuánto tardaste.",
+            "Revisa tus postulaciones y anota si alguna respondió.",
+        ), "Practica: 'This week I solved array and string problems in Java'.", "Compara tus tiempos del diagnóstico con los de hoy."),
+        "2026-12-21" to l("Matrices y Git", listOf(
+            "Matriz de 3x3: suma de cada fila y de cada columna, y su transpuesta.",
+            "Buscar un número en una matriz y devolver su fila y columna.",
+            "Git: provoca un conflicto a propósito en dos ramas y resuélvelo.",
+            "Bloque de postulaciones: 2 vacantes nuevas.",
+        ), "Anki: matrix, row, column, merge conflict, branch.", "Dibuja la matriz en papel con sus índices antes de recorrerla."),
+        "2026-12-22" to l("Métodos y recursión", listOf(
+            "Convierte los ejercicios de la semana pasada en métodos static que reciban datos y devuelvan el resultado.",
+            "Recursión: factorial, Fibonacci y suma de los elementos de un arreglo.",
+            "HackerRank: 'Staircase' y 'Birthday Cake Candles'.",
+        ), "Anki: method, return, recursion, base case, stack overflow.", "Toda recursión necesita un caso base: escríbelo primero."),
+        "2026-12-23" to l("Más práctica de HackerRank", listOf(
+            "HackerRank: 'Grading Students', 'Apple and Orange', 'Number Line Jumps' y 'Breaking the Records'.",
+            "Git: sube una rama a GitHub y abre un pull request en tu propio repositorio.",
+        ), "Escribe en inglés la descripción de tu pull request.", "Si te bloqueas más de 20 minutos, mira una pista, entiéndela y vuelve a escribirlo sin mirar."),
+        "2026-12-24" to l("Día ligero · Nochebuena", listOf(
+            "Un solo ejercicio de HackerRank que no hayas hecho.",
+            "15 minutos de Anki.",
+        ), "Una canción o video corto en inglés.", "Hoy lo importante es no romper la racha. Disfruta la noche."),
+        "2026-12-25" to l("Navidad", listOf(
+            "Descansa. Si quieres, 15 minutos de Anki.",
+        ), "Nada obligatorio.", "Descansar también es parte del plan."),
+        "2026-12-26" to l("Teoría en las pausas", listOf(
+            "Lee el capítulo de ramas de Pro Git en español.",
+            "Repasa en el celular las tarjetas de Anki de esta semana.",
+        ), "Escucha 15 minutos de inglés técnico.", "Lectura corta, sin presión."),
+        "2026-12-27" to l("Cierre de la semana 2 y mini simulacro", listOf(
+            "Mini simulacro sin IA: 2 ejercicios de HackerRank nuevos en 45 minutos.",
+            "Haz el repaso semanal en la pestaña Examen.",
+            "Actualiza tus postulaciones y el README de ruta-2027.",
+        ), "Practica: 'I can solve basic array and string problems in under 20 minutes'.", "Anota qué tipo de problema te tomó más tiempo: eso define el refuerzo de la semana 3."),
     )
 
     /** Alarmas con las que arranca la app. */
@@ -338,5 +455,32 @@ object Plan {
         Alarma(2, 7, 5, listOf(1), "Algoritmos a las 8:50 · sal a las 7:50", "f1"),
         Alarma(3, 6, 45, listOf(4), "Ejercicio a las 7:00 · mañana libre", "f1"),
         Alarma(4, 6, 45, listOf(1, 2, 3, 4, 5, 6), "Buenos días · ejercicio a las 7:00", "f2"),
+        ALARMA_F3_FUERTE,
+        ALARMA_F3_SUAVE,
+    )
+
+    /** Solo trabajo: lunes, miércoles y viernes hay ejercicio; martes y jueves arrancas más tarde. */
+    val ALARMA_F3_FUERTE get() = Alarma(5, 6, 55, listOf(1, 3, 5), "Buenos días · ejercicio a las 7:15 y lógica a las 8:00", "f3")
+    val ALARMA_F3_SUAVE get() = Alarma(6, 7, 25, listOf(2, 4), "Buenos días · lógica a las 8:00", "f3")
+
+    val ESTADOS_POSTULACION = listOf(
+        "por_postular" to "Por postular",
+        "postulado" to "Postulado",
+        "prueba" to "Prueba técnica",
+        "entrevista" to "Entrevista",
+        "oferta" to "Oferta",
+        "descartado" to "Descartado",
+    )
+
+    fun nombreEstado(id: String) = ESTADOS_POSTULACION.firstOrNull { it.first == id }?.second ?: id
+
+    /** Vacantes encontradas el 14 de diciembre de 2026. Verifica que sigan abiertas antes de postularte. */
+    val POSTULACIONES_INICIALES = listOf(
+        Postulacion(1, "Pragma", "Practicante de desarrollo de software 2027-1", "https://www.pragma.co/es/carrera/vacantes/practicante-de-desarrollo-de-software", nota = "Híbrido, contrato de aprendizaje de 6 meses. Proceso: formulario, ensayo, entrevista psicológica y técnica."),
+        Postulacion(2, "Quala", "Practicante de tecnología 2027-1", "https://qualacompany.teamtailor.com/jobs/8244010-practicante-de-tecnologia-2027-1", nota = "Verifica que siga abierta."),
+        Postulacion(3, "Davivienda", "Practicante universitario 2027-I", "https://www.magneto365.com/co/trabajos/empleo-en-davivienda", nota = "70 cupos, híbrido de 8 a 5. Pudo haber cerrado: revisa."),
+        Postulacion(4, "Bancolombia", "Practicante 2027-1 y bancas de talento", "https://www.noticiascaracol.com/economia/bancolombia-abrio-cerca-de-500-vacantes-para-estudiantes-y-profesionales-asi-puede-postularse-so35", nota = "Busca la banca de talento de tecnología en su portal de empleos."),
+        Postulacion(5, "Cinte Colombia", "Desarrollador cloud junior (AWS/Java/DevOps)", "https://www.elempleo.com/co/ofertas-empleo/trabajo-desarrollador-junior-java", nota = "Híbrido en Bogotá, de 4 a 4,5 millones, obra o labor."),
+        Postulacion(6, "ADL Digital Lab", "Desarrollador backend junior", "https://www.elempleo.com/co/ofertas-empleo/bogota/trabajo-desarrollador-backend-java-spring-boot", nota = "Híbrido, contrato indefinido. También publican aprendiz de desarrollo."),
     )
 }

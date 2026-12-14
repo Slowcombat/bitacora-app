@@ -80,6 +80,7 @@ fun ProgresoScreen(e: Estado, abrirDia: (LocalDate) -> Unit) {
                 ) { Text("Compartir mi semana con Claude") }
             }
         }
+        item { TarjetaPostulaciones(e) }
         item {
             Tarjeta {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -148,7 +149,7 @@ fun ProgresoScreen(e: Estado, abrirDia: (LocalDate) -> Unit) {
         }
         item {
             val actual = Logica.semanaN(hoy)
-            Tarjeta("Ruta de 16 semanas") {
+            Tarjeta("Ruta de ${Logica.SEMANAS} semanas") {
                 var n = 0
                 Plan.PLAN.forEach { (etapa, temas) ->
                     Etiqueta(etapa, MaterialTheme.colorScheme.primary)

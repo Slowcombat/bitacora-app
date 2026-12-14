@@ -69,7 +69,7 @@ fun HoyScreen(
                     Text("Faltan ${Logica.diasParaMeta(hoy)} días", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                 }
                 val n = Logica.semanaN(fecha)
-                if (n in 1..16) Pastilla("Semana $n de 16", MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.primaryContainer)
+                if (n in 1..Logica.SEMANAS) Pastilla("Semana $n de ${Logica.SEMANAS}", MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.primaryContainer)
             }
         }
         item { NavegadorFecha(fecha, setFecha) }
@@ -241,6 +241,8 @@ fun HoyScreen(
                 )
             }
         }
+
+        item { TarjetaNovedad(e, fecha) }
 
         item {
             Tarjeta(

@@ -105,7 +105,7 @@ fun NavegadorFecha(fecha: LocalDate, setFecha: (LocalDate) -> Unit) {
                 fontWeight = FontWeight.Bold,
             )
             Text(
-                if (Logica.fase(fecha) == "f1") "Etapa con universidad" else "Etapa de vacaciones",
+                Logica.nombreFase(Logica.fase(fecha)),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.primary,
             )

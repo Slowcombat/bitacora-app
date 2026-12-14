@@ -28,6 +28,10 @@ object Store {
         } catch (e: Exception) {
             inicial()
         }
+        if (_estado.value.version < 2) {
+            _estado.value = migrarARuta2027(_estado.value)
+            guardar(_estado.value)
+        }
         if (_estado.value.fechaInicioApp.isBlank()) {
             _estado.value = _estado.value.copy(fechaInicioApp = java.time.LocalDate.now().toString())
             guardar(_estado.value)
@@ -35,7 +39,26 @@ object Store {
         if (!f.exists()) guardar(_estado.value)
     }
 
-    private fun inicial() = Estado(alarmas = Plan.ALARMAS_INICIALES)
+    private fun inicial() = Estado(
+        alarmas = Plan.ALARMAS_INICIALES,
+        postulaciones = Plan.POSTULACIONES_INICIALES,
+        version = 2,
+    )
+
+    /**
+     * Reinicio del 14 de diciembre de 2026: ya no hay universidad, solo trabajo.
+     * Agrega las alarmas de la nueva etapa y la lista de postulaciones sin borrar el historial.
+     */
+    private fun migrarARuta2027(e: Estado): Estado {
+        val primera = (e.alarmas.maxOfOrNull { it.id } ?: 0) + 1
+        val nuevas = listOf(Plan.ALARMA_F3_FUERTE, Plan.ALARMA_F3_SUAVE)
+            .mapIndexed { i, a -> a.copy(id = primera + i) }
+        return e.copy(
+            alarmas = e.alarmas + nuevas,
+            postulaciones = e.postulaciones.ifEmpty { Plan.POSTULACIONES_INICIALES },
+            version = 2,
+        )
+    }
 
     @Synchronized
     fun update(ctx: Context, cambio: (Estado) -> Estado) {

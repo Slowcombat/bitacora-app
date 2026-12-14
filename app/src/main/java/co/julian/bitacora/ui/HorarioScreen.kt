@@ -85,7 +85,7 @@ fun HorarioScreen(e: Estado, fecha: LocalDate, setFecha: (LocalDate) -> Unit) {
                     FilterChip(
                         selected = alcance == "semana",
                         onClick = { alcance = "semana" },
-                        label = { Text("Todos los $plural" + if (fase == "f1") " (con universidad)" else " (vacaciones)") },
+                        label = { Text("Todos los $plural" + when (fase) { "f1" -> " (con universidad)"; "f2" -> " (vacaciones)"; else -> " (solo trabajo)" }) },
                     )
                 }
                 Text(
@@ -142,7 +142,7 @@ fun HorarioScreen(e: Estado, fecha: LocalDate, setFecha: (LocalDate) -> Unit) {
         item { Text("Alarmas para despertar", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 12.dp)) }
         item {
             Text(
-                "Suenan aunque el celular esté bloqueado. Las de \"Semestre\" funcionan hasta el 20 de noviembre y las de \"Vacaciones\" desde el 21.",
+                "Suenan aunque el celular esté bloqueado. Las de \"Solo trabajo\" funcionan desde el 14 de diciembre; las de \"Semestre\" y \"Vacaciones\" ya no suenan.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -289,7 +289,7 @@ private fun EditorAlarma(a: Alarma, proxima: LocalDateTime?, cambiar: (Alarma) -
                 }
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf("todas" to "Siempre", "f1" to "Semestre", "f2" to "Vacaciones").forEach { (id, nombre) ->
+                listOf("todas" to "Siempre", "f3" to "Solo trabajo", "f1" to "Semestre", "f2" to "Vacaciones").forEach { (id, nombre) ->
                     FilterChip(selected = a.fase == id, onClick = { cambiar(a.copy(fase = id)) }, label = { Text(nombre) })
                 }
             }

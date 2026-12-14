@@ -1,6 +1,6 @@
 # Bitácora
 
-App de Android para seguir mi plan de estudio hasta marzo de 2027: agenda del día, horario editable, alarmas para despertar, recordatorios de cada bloque, registro de sueño y mini exámenes generados con la API de Anthropic.
+App de Android para seguir mi ruta de 12 semanas (del 14 de diciembre de 2026 a marzo de 2027) hacia una prueba técnica de practicante o desarrollador junior backend: agenda del día, horario editable, novedades que rearman el día (turno distinto, día libre, prueba técnica o imprevisto), seguimiento de postulaciones, alarmas, recordatorios de cada bloque, registro de sueño y mini exámenes generados con IA.
 
 ## Cómo se compila
 
