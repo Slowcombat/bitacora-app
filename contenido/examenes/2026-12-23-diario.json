@@ -1,0 +1,69 @@
+{
+  "preguntas": [
+    {
+      "tema": "Ciclo Repetir",
+      "pregunta": "¿Qué muestra este algoritmo?",
+      "codigo": "c <- 0\nRepetir\n    Escribir c\n    c <- c + 1\nHasta Que c >= 3",
+      "opciones": [
+        "0 1 2",
+        "1 2 3",
+        "0 1 2 3",
+        "Nada"
+      ],
+      "correcta": 0,
+      "explicacion": "Escribe 0, 1 y 2. Después de escribir 2, c pasa a 3 y la condición c >= 3 se cumple, así que el ciclo termina."
+    },
+    {
+      "tema": "Ciclo Repetir",
+      "pregunta": "¿Cuántas veces se escribe \"Hola\"?",
+      "codigo": "c <- 5\nRepetir\n    Escribir \"Hola\"\n    c <- c + 1\nHasta Que c > 3",
+      "opciones": [
+        "0",
+        "1",
+        "Infinitas",
+        "5"
+      ],
+      "correcta": 1,
+      "explicacion": "Repetir revisa la condición al final, así que siempre entra al menos una vez. Tras la primera vuelta c vale 6, 6 > 3 es verdadero y termina."
+    },
+    {
+      "tema": "Números primos",
+      "pregunta": "Para saber si 29 es primo, ¿hasta qué número basta probar divisores?",
+      "codigo": "",
+      "opciones": [
+        "28",
+        "14",
+        "5",
+        "29"
+      ],
+      "correcta": 2,
+      "explicacion": "Basta llegar a la raíz cuadrada (unos 5,4). Si 29 tuviera un divisor mayor que su raíz, tendría otro menor que ella, y ya lo habrías encontrado."
+    },
+    {
+      "tema": "Números primos",
+      "pregunta": "Si n vale 6, ¿cuánto vale cont al final?",
+      "codigo": "cont <- 0\nPara i <- 1 Hasta n Hacer\n    Si n MOD i = 0 Entonces\n        cont <- cont + 1\n    FinSi\nFinPara",
+      "opciones": [
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "correcta": 2,
+      "explicacion": "Cuenta los divisores de 6: 1, 2, 3 y 6. Un número es primo cuando cont vale exactamente 2."
+    },
+    {
+      "tema": "Inglés técnico",
+      "pregunta": "What does 'random' mean?",
+      "codigo": "",
+      "opciones": [
+        "aleatorio",
+        "ordenado",
+        "repetido",
+        "redondeado"
+      ],
+      "correcta": 0,
+      "explicacion": "random = aleatorio. En Java: new Random().nextInt(10) da un número aleatorio de 0 a 9."
+    }
+  ]
+}

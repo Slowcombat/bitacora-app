@@ -1,0 +1,134 @@
+{
+  "preguntas": [
+    {
+      "tema": "Ciclo Mientras",
+      "pregunta": "¿Qué muestra este algoritmo?",
+      "codigo": "n <- 10\nMientras n > 0 Hacer\n    n <- n - 3\nFinMientras\nEscribir n",
+      "opciones": [
+        "0",
+        "1",
+        "-2",
+        "-3"
+      ],
+      "correcta": 2,
+      "explicacion": "n pasa por 10, 7, 4, 1 y -2. Como -2 > 0 es falso, el ciclo termina y escribe -2."
+    },
+    {
+      "tema": "Ciclo Para",
+      "pregunta": "¿Qué muestra este algoritmo?",
+      "codigo": "Para i <- 2 Hasta 10 Con Paso 4 Hacer\n    Escribir i\nFinPara",
+      "opciones": [
+        "2 6 10",
+        "2 6",
+        "2 4 6 8 10",
+        "4 8"
+      ],
+      "correcta": 0,
+      "explicacion": "Empieza en 2 y suma 4 cada vez: 2, 6 y 10. El 10 entra porque Hasta es inclusivo."
+    },
+    {
+      "tema": "Acumuladores",
+      "pregunta": "¿Cuánto vale s al final?",
+      "codigo": "s <- 0\nPara i <- 1 Hasta 4 Hacer\n    s <- s + i\nFinPara",
+      "opciones": [
+        "4",
+        "10",
+        "24",
+        "9"
+      ],
+      "correcta": 1,
+      "explicacion": "Acumula 1 + 2 + 3 + 4 = 10. Si fuera s <- s * i empezando en 1, daría 24 (el factorial)."
+    },
+    {
+      "tema": "Ciclo Repetir",
+      "pregunta": "¿Cuál es la diferencia principal entre Mientras y Repetir?",
+      "codigo": "",
+      "opciones": [
+        "Repetir revisa la condición al final, así que se ejecuta al menos una vez",
+        "Mientras siempre es infinito",
+        "Repetir no puede usar contadores",
+        "No hay ninguna diferencia"
+      ],
+      "correcta": 0,
+      "explicacion": "Mientras revisa la condición antes de entrar y puede no ejecutarse nunca. Repetir la revisa al final."
+    },
+    {
+      "tema": "Números primos",
+      "pregunta": "¿Cuál de estos números es primo?",
+      "codigo": "",
+      "opciones": [
+        "21",
+        "27",
+        "23",
+        "25"
+      ],
+      "correcta": 2,
+      "explicacion": "23 solo es divisible entre 1 y 23. En cambio 21 = 3 × 7, 27 = 3 × 9 y 25 = 5 × 5."
+    },
+    {
+      "tema": "Arreglos",
+      "pregunta": "Si v tiene los valores 5, 3 y 9 (posiciones 1 a 3), ¿qué muestra?",
+      "codigo": "Escribir v[2] + v[3]",
+      "opciones": [
+        "8",
+        "12",
+        "14",
+        "3"
+      ],
+      "correcta": 1,
+      "explicacion": "v[2] es 3 y v[3] es 9, así que la suma es 12."
+    },
+    {
+      "tema": "Subprocesos",
+      "pregunta": "¿Qué muestra este algoritmo?",
+      "codigo": "Funcion r <- mayor(a, b)\n    Si a > b Entonces\n        r <- a\n    SiNo\n        r <- b\n    FinSi\nFinFuncion\n\nEscribir mayor(4, mayor(9, 2))",
+      "opciones": [
+        "4",
+        "9",
+        "2",
+        "15"
+      ],
+      "correcta": 1,
+      "explicacion": "Primero mayor(9, 2) = 9, luego mayor(4, 9) = 9."
+    },
+    {
+      "tema": "Java",
+      "pregunta": "¿Qué imprime este código?",
+      "codigo": "int[] v = {4, 8, 15};\nSystem.out.println(v.length);",
+      "opciones": [
+        "2",
+        "3",
+        "15",
+        "4"
+      ],
+      "correcta": 1,
+      "explicacion": "length es la cantidad de elementos: 3. El último índice es 2."
+    },
+    {
+      "tema": "Inglés técnico",
+      "pregunta": "What does 'array' mean?",
+      "codigo": "",
+      "opciones": [
+        "arreglo",
+        "ciclo",
+        "función",
+        "condición"
+      ],
+      "correcta": 0,
+      "explicacion": "array = arreglo o vector."
+    },
+    {
+      "tema": "Inglés técnico",
+      "pregunta": "What does 'The loop runs until the condition is false' mean?",
+      "codigo": "",
+      "opciones": [
+        "El ciclo se ejecuta hasta que la condición sea falsa",
+        "El ciclo nunca se ejecuta",
+        "La condición es falsa desde el inicio",
+        "El ciclo corre una sola vez"
+      ],
+      "correcta": 0,
+      "explicacion": "loop = ciclo, runs = se ejecuta, until = hasta que."
+    }
+  ]
+}

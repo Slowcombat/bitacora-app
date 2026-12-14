@@ -13,11 +13,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -41,6 +43,7 @@ import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import co.julian.bitacora.ui.AjustesScreen
 import co.julian.bitacora.ui.BitacoraTheme
+import co.julian.bitacora.ui.EjercicioScreen
 import co.julian.bitacora.ui.ExamenScreen
 import co.julian.bitacora.ui.HorarioScreen
 import co.julian.bitacora.ui.HoyScreen
@@ -89,6 +92,7 @@ private fun AppRaiz() {
         "Hoy" to Icons.Filled.Home,
         "Horario" to Icons.Filled.DateRange,
         "Examen" to Icons.Filled.Star,
+        "Ejercicio" to Icons.Filled.Favorite,
         "Progreso" to Icons.Filled.CheckCircle,
         "Ajustes" to Icons.Filled.Settings,
     )
@@ -101,7 +105,7 @@ private fun AppRaiz() {
                         selected = pestana == i,
                         onClick = { pestana = i },
                         icon = { Icon(icono, contentDescription = null) },
-                        label = { Text(nombre) },
+                        label = { Text(nombre, maxLines = 1, style = MaterialTheme.typography.labelSmall) },
                     )
                 }
             }
@@ -111,8 +115,9 @@ private fun AppRaiz() {
             when (pestana) {
                 0 -> HoyScreen(estado, fecha, setFecha, irAHorario = { pestana = 1 }, irAExamen = { pestana = 2 })
                 1 -> HorarioScreen(estado, fecha, setFecha)
-                2 -> ExamenScreen(estado, irAAjustes = { pestana = 4 })
-                3 -> ProgresoScreen(estado, abrirDia = { setFecha(it); pestana = 0 })
+                2 -> ExamenScreen(estado, irAAjustes = { pestana = 5 })
+                3 -> EjercicioScreen(estado)
+                4 -> ProgresoScreen(estado, abrirDia = { setFecha(it); pestana = 0 })
                 else -> AjustesScreen(estado)
             }
         }

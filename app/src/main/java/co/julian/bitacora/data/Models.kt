@@ -39,6 +39,15 @@ data class Entrada(
     val reportes: List<String> = emptyList(),
     /** Preguntas de repaso que ya acertó (texto de la pregunta original). */
     val repasosAcertados: List<String> = emptyList(),
+    /** Rutina de ejercicio de ese día: id del ejercicio → registro. */
+    val ejercicio: Map<String, RegistroEjercicio> = emptyMap(),
+)
+
+@Serializable
+data class RegistroEjercicio(
+    val hecho: Boolean = false,
+    /** Peso usado (texto libre, por ejemplo "12 kg" o "con banda"). */
+    val peso: String = "",
 )
 
 /**

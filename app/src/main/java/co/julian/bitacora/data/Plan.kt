@@ -9,7 +9,7 @@ object Plan {
         Tarea("logica", "study", "Lógica, algoritmos o SQL", "Tema de la semana en la ruta"),
         Tarea("proyecto", "study", "Proyecto o backend", "Git, Spring Boot o portafolio"),
         Tarea("ingles", "eng", "Inglés", "Anki, escucha o hablar en voz alta"),
-        Tarea("ejercicio", "gym", "Ejercicio", "Rutina en casa o caminar 30 min"),
+        Tarea("ejercicio", "gym", "Ejercicio", "La rutina de hoy en la pestaña Ejercicio"),
         Tarea("postular", "work", "Postulaciones", "Revisa vacantes y postúlate a 2"),
         Tarea("dormir", "rest", "A dormir a tiempo", "Celular lejos de la cama 30 min antes"),
     )
@@ -162,7 +162,7 @@ object Plan {
         val bloques = mutableListOf<Bloque>()
         if (gym) {
             bloques += b("7:00", "7:15", "rest", "Levantarse", "Luz y agua")
-            bloques += b("7:15", "7:50", "gym", "Ejercicio", "Rutina en casa: 3 rondas")
+            bloques += b("7:15", "7:50", "gym", "Ejercicio con mancuernas", "La rutina de hoy en la pestaña Ejercicio")
         } else {
             bloques += b("7:30", "7:55", "rest", "Levantarse", "Luz y agua")
         }
@@ -190,7 +190,7 @@ object Plan {
     private val domingoTrabajo = DiaBase(
         listOf("ejercicio", "proyecto", "ingles", "postular", "dormir"),
         listOf(
-            b("9:00", "9:40", "gym", "Caminar o rutina", "Algo suave para mover el cuerpo"),
+            b("8:30", "9:30", "gym", "Parque: barras y máquinas", "La rutina del parque en la pestaña Ejercicio"),
             b("10:00", "12:00", "study", "Proyecto", "Un avance concreto y un commit"),
             b("16:00", "16:45", "eng", "Inglés", "Serie o video técnico con subtítulos en inglés"),
             b("19:00", "19:30", "study", "Postulaciones y planear la semana", "Actualiza tus postulaciones y haz el repaso semanal"),
@@ -223,20 +223,20 @@ object Plan {
 
     /** Ruta de 12 semanas desde el 14 de diciembre de 2026: pasar una prueba técnica de practicante o junior. */
     val PLAN: List<Pair<String, List<String>>> = listOf(
-        "Lógica y Java base" to listOf(
-            "Lógica en Java: condicionales, ciclos y arreglos con problemas de HackerRank",
-            "Cadenas, matrices, métodos y recursión en Java, y Git con ramas, merge y conflictos",
+        "Lógica desde cero" to listOf(
+            "Diagramas de flujo y pseudocódigo en PSeInt: entrada, proceso, salida, variables y condicionales",
+            "Ciclos (Mientras, Para, Repetir), arreglos y subprocesos en PSeInt",
+            "De PSeInt a Java: los mismos ejercicios en Java, métodos y primeros problemas de HackerRank",
+        ),
+        "Java y estructuras de datos" to listOf(
+            "Java: cadenas, matrices, recursión y Git con ramas, merge y conflictos",
             "POO en Java: clases, herencia, interfaces, excepciones y colecciones (List y Map)",
+            "Estructuras de datos, Big O y algoritmos de entrevista (conteo con mapas, dos punteros, búsqueda binaria)",
         ),
-        "Estructuras de datos y SQL" to listOf(
-            "Estructuras de datos: pilas, colas, HashMap, HashSet y complejidad Big O",
-            "Algoritmos de entrevista: conteo con mapas, dos punteros, ordenamiento y búsqueda binaria",
-            "SQL de prueba técnica: JOIN, GROUP BY, HAVING, subconsultas, CTE y funciones de ventana",
-        ),
-        "Backend con Spring Boot" to listOf(
+        "SQL y backend" to listOf(
+            "SQL de prueba técnica: JOIN, GROUP BY, HAVING, subconsultas y CTE",
             "API REST con Spring Boot: controller, service, repository, DTO y validaciones",
-            "JPA con PostgreSQL, manejo de errores y pruebas con JUnit y Mockito",
-            "Docker, GitHub Actions, Swagger y uso crítico de IA (revisar y probar el código que genera)",
+            "JPA con PostgreSQL, manejo de errores, pruebas con JUnit y Docker",
         ),
         "Simulacros y postulación" to listOf(
             "Simulacros cronometrados sin IA: 2 algoritmos y 1 SQL en 90 minutos",
@@ -378,75 +378,83 @@ object Plan {
             "Deja el README de ruta-marzo con la lista de ejercicios resueltos.",
             "Mira el tema de la semana 4: listas, pilas, colas y mapas.",
         ), "Practica: 'In the last three weeks I practiced logic, loops, arrays and Git'.", "Si sacaste menos de 60 %, repite 2 días de práctica antes de avanzar."),
-        // ── Ruta nueva: solo trabajo, desde el 14 de diciembre ──
-        "2026-12-14" to l("Reinicio de la ruta", listOf(
-            "Al llegar a casa, revisa en la pestaña Horario cómo queda tu mañana: desde mañana estudias de 8:00 a 11:45.",
-            "En Progreso mira tu lista de postulaciones: mañana te postulas a las dos prácticas de 2027-1.",
-            "Si tienes energía, crea en GitHub el repositorio ruta-2027 con un README que diga tu meta: pasar una prueba técnica antes de marzo.",
-        ), "En el camino a casa, un podcast en inglés si vas cómodo.", "Hoy no estudies a la fuerza: solo deja todo listo y duérmete antes de las 11:30."),
-        "2026-12-15" to l("Diagnóstico sin IA y primeras postulaciones", listOf(
-            "Pon un cronómetro de 60 minutos y resuelve en Java en HackerRank: 'Solve Me First', 'Simple Array Sum' y 'Compare the Triplets'. Anota cuánto tardaste en cada uno.",
-            "HackerRank SQL: 'Revising the Select Query I', 'Revising the Select Query II' y 'Select All'.",
-            "En el bloque de proyecto: postúlate a Pragma (practicante de desarrollo de software) y a Quala (practicante de tecnología). Marca el estado en Progreso.",
-        ), "Lee los enunciados de HackerRank sin traductor y pasa las palabras nuevas a Anki.", "Esto es un diagnóstico, no un examen: lo que te cueste hoy es lo que más vamos a practicar."),
-        "2026-12-16" to l("Condicionales y ciclos en Java", listOf(
-            "FizzBuzz del 1 al 100 sin mirar ninguna solución.",
-            "Decir si un número es primo (prueba con 1, 2, 9, 97).",
-            "Sumar los dígitos de un número e invertirlo (1234 → 10 y 4321) usando % y /.",
-            "Sube los tres al repositorio ruta-2027 en la carpeta semana-01.",
-        ), "Anki: loop, condition, remainder, digit, reverse.", "Antes de programar, escribe la entrada y la salida esperada en un comentario."),
-        "2026-12-17" to l("Arreglos", listOf(
-            "HackerRank: 'A Very Big Sum', 'Diagonal Difference', 'Plus Minus' y 'Mini-Max Sum'.",
-            "Bloque de postulaciones: deja tu CV en una página (estudios, Java, Spring Boot, SQL, Docker, Git y tus proyectos con enlace a GitHub).",
-            "Postúlate a 2 vacantes de la lista o de elempleo con el filtro Bogotá + junior o practicante.",
-        ), "Anki: array, index, sum, overflow, long.", "'A Very Big Sum' muestra por qué existe long: revisa los rangos de int."),
-        "2026-12-18" to l("Cadenas de texto", listOf(
-            "Palíndromo sin invertir la cadena (dos índices que se acercan).",
-            "Contar vocales y decir si dos palabras son anagramas con un arreglo de 26 contadores.",
-            "HackerRank: 'Time Conversion'.",
-            "Proyecto: practica Git creando una rama, haciendo commits y un merge a main.",
-        ), "Explica en voz alta en inglés cómo resolviste el palíndromo (1 minuto).", "Fíjate en los casos límite: cadena vacía, una letra, mayúsculas y espacios."),
+        // ── Ruta desde cero: solo trabajo, desde el 14 de diciembre ──
+        "2026-12-14" to l("Arranque desde cero: prepara tus herramientas", listOf(
+            "Al llegar a casa, descarga PSeInt para Linux desde su página oficial y abre el editor de diagramas de flujo.",
+            "Crea en GitHub el repositorio ruta-2027 con carpetas semana-01 y semana-02, y un README con tu meta: pasar una prueba técnica antes de marzo.",
+            "Lee qué es un algoritmo: una lista finita de pasos ordenados que resuelve un problema.",
+            "En papel, escribe el algoritmo para preparar un café en máximo 8 pasos.",
+        ), "Anki: algorithm, step, input, output, repository.", "Hoy no estudies a la fuerza: deja todo listo y duérmete antes de las 11:30."),
+        "2026-12-15" to l("Entrada, proceso y salida", listOf(
+            "Aprende los 4 símbolos básicos del diagrama de flujo: inicio/fin (óvalo), proceso (rectángulo), entrada/salida (paralelogramo) y decisión (rombo).",
+            "En PSeInt: pide el nombre del usuario y muestra 'Hola, <nombre>'.",
+            "En PSeInt: pide dos números y muestra su suma. Dibuja también su diagrama de flujo.",
+            "Guarda los dos archivos .psc en semana-01 y haz commit.",
+        ), "Anki: variable, value, read, write, print.", "Antes de abrir PSeInt, escribe los pasos en papel. Ese hábito es la base de todo."),
+        "2026-12-16" to l("Variables y operaciones", listOf(
+            "Repasa los tipos de datos: entero, real, caracter y lógico.",
+            "Ejercicio: área de un rectángulo (base por altura).",
+            "Ejercicio: convertir grados Celsius a Fahrenheit (F = C × 9/5 + 32).",
+            "Ejercicio: promedio de 3 notas.",
+            "Haz la prueba de escritorio de uno: una tabla con el valor de cada variable en cada paso.",
+        ), "Anki: integer, float, string, boolean, operator.", "Revisa la precedencia: (a+b)/2 no es lo mismo que a+b/2."),
+        "2026-12-17" to l("Condicionales", listOf(
+            "Operadores relacionales (>, <, =, <>) y lógicos (Y, O, NO).",
+            "Ejercicio: decir si un número es par o impar (usa MOD).",
+            "Ejercicio: el mayor de tres números, con su diagrama de flujo.",
+            "Ejercicio: con una nota de 0 a 5, decir si aprobó (3,0 o más) o reprobó.",
+            "Ejercicio: saber si un año es bisiesto.",
+        ), "Anki: if, else, condition, true, false, greater than.", "Prueba tus condicionales con casos límite: la nota 3,0 exacta, el número 0 y años como 1900 y 2000."),
+        "2026-12-18" to l("Selección múltiple", listOf(
+            "Aprende la estructura Segun (switch en Java).",
+            "Ejercicio: pedir un número del 1 al 7 y mostrar el día de la semana.",
+            "Ejercicio: calculadora con menú (1 sumar, 2 restar, 3 multiplicar, 4 dividir) que avise si intentas dividir entre 0.",
+        ), "Anki: switch, case, default, menu, divide by zero.", "Piensa siempre en la entrada inválida: ¿qué pasa si el usuario escribe 9?"),
         "2026-12-19" to l("Teoría en las pausas", listOf(
-            "Lee qué es la complejidad Big O y los casos O(1), O(n) y O(n²) con un ejemplo de cada uno.",
-            "Clasifica los ejercicios de esta semana según su complejidad.",
-        ), "Escucha 15 minutos de un video técnico en inglés.", "Aprovecha los ratos muertos, sin culpa si el trabajo no te deja."),
+            "Lee el capítulo 1 de Pro Git en español (qué es el control de versiones).",
+            "Repasa en el celular las tablas de verdad de Y, O y NO.",
+        ), "Escucha 15 minutos de un podcast o video técnico en inglés.", "Aprovecha los ratos muertos, sin culpa si el trabajo no te deja."),
         "2026-12-20" to l("Cierre de la semana 1", listOf(
             "Haz el repaso semanal en la pestaña Examen.",
-            "Rehaz sin mirar los 2 ejercicios que más te costaron.",
-            "Actualiza el README de ruta-2027 con lo resuelto y cuánto tardaste.",
-            "Revisa tus postulaciones y anota si alguna respondió.",
-        ), "Practica: 'This week I solved array and string problems in Java'.", "Compara tus tiempos del diagnóstico con los de hoy."),
-        "2026-12-21" to l("Matrices y Git", listOf(
-            "Matriz de 3x3: suma de cada fila y de cada columna, y su transpuesta.",
-            "Buscar un número en una matriz y devolver su fila y columna.",
-            "Git: provoca un conflicto a propósito en dos ramas y resuélvelo.",
-            "Bloque de postulaciones: 2 vacantes nuevas.",
-        ), "Anki: matrix, row, column, merge conflict, branch.", "Dibuja la matriz en papel con sus índices antes de recorrerla."),
-        "2026-12-22" to l("Métodos y recursión", listOf(
-            "Convierte los ejercicios de la semana pasada en métodos static que reciban datos y devuelvan el resultado.",
-            "Recursión: factorial, Fibonacci y suma de los elementos de un arreglo.",
-            "HackerRank: 'Staircase' y 'Birthday Cake Candles'.",
-        ), "Anki: method, return, recursion, base case, stack overflow.", "Toda recursión necesita un caso base: escríbelo primero."),
-        "2026-12-23" to l("Más práctica de HackerRank", listOf(
-            "HackerRank: 'Grading Students', 'Apple and Orange', 'Number Line Jumps' y 'Breaking the Records'.",
-            "Git: sube una rama a GitHub y abre un pull request en tu propio repositorio.",
-        ), "Escribe en inglés la descripción de tu pull request.", "Si te bloqueas más de 20 minutos, mira una pista, entiéndela y vuelve a escribirlo sin mirar."),
+            "Rehaz sin mirar los 2 ejercicios que más te costaron, con su diagrama de flujo.",
+            "Actualiza el README de ruta-2027 con lo que aprendiste.",
+            "Mira tus fallos de la semana y elige 1 tema para reforzar.",
+        ), "Practica en voz alta: 'This week I learned flowcharts and conditionals'.", "Anota qué tipo de ejercicio te costó más: eso define el refuerzo de la semana 2."),
+        "2026-12-21" to l("Ciclo Mientras", listOf(
+            "Aprende qué es un ciclo y la diferencia entre contador y acumulador.",
+            "Ejercicio: mostrar los números del 1 al 10.",
+            "Ejercicio: sumar números hasta que el usuario escriba 0.",
+            "Haz la prueba de escritorio del segundo ejercicio con 3 números.",
+        ), "Anki: loop, while, counter, accumulator, until.", "El error más común es el ciclo infinito: confirma que la condición pueda volverse falsa."),
+        "2026-12-22" to l("Ciclo Para", listOf(
+            "Aprende la estructura Para (for en Java).",
+            "Ejercicio: tabla de multiplicar de un número.",
+            "Ejercicio: factorial de un número.",
+            "Ejercicio: suma de los pares del 1 al 100.",
+        ), "Anki: for, range, iterate, factorial, even, odd.", "Antes de programar, decide desde dónde y hasta dónde va el ciclo."),
+        "2026-12-23" to l("Repetir y problemas clásicos", listOf(
+            "Ejercicio con Repetir: un menú que se muestra hasta que el usuario elija 'Salir'.",
+            "Ejercicio: decir si un número es primo.",
+            "Ejercicio: adivinar un número aleatorio con pistas de 'mayor' o 'menor'.",
+        ), "Anki: random, guess, prime number, repeat until.", "En el primo, piensa cuándo puedes dejar de buscar divisores."),
         "2026-12-24" to l("Día ligero · Nochebuena", listOf(
-            "Un solo ejercicio de HackerRank que no hayas hecho.",
+            "Un solo ejercicio: muestra los números del 10 al 1 con un ciclo Para.",
             "15 minutos de Anki.",
         ), "Una canción o video corto en inglés.", "Hoy lo importante es no romper la racha. Disfruta la noche."),
         "2026-12-25" to l("Navidad", listOf(
-            "Descansa. Si quieres, 15 minutos de Anki.",
+            "Descansa. Hoy no hay examen.",
         ), "Nada obligatorio.", "Descansar también es parte del plan."),
-        "2026-12-26" to l("Teoría en las pausas", listOf(
-            "Lee el capítulo de ramas de Pro Git en español.",
-            "Repasa en el celular las tarjetas de Anki de esta semana.",
-        ), "Escucha 15 minutos de inglés técnico.", "Lectura corta, sin presión."),
-        "2026-12-27" to l("Cierre de la semana 2 y mini simulacro", listOf(
-            "Mini simulacro sin IA: 2 ejercicios de HackerRank nuevos en 45 minutos.",
+        "2026-12-26" to l("Arreglos", listOf(
+            "En las pausas: aprende qué es un arreglo (vector) y cómo recorrerlo con Para.",
+            "Ejercicio: guardar 5 notas y mostrar el promedio, la mayor y la menor.",
+            "Ejercicio: contar cuántos números de un arreglo son pares.",
+        ), "Anki: array, index, length, element.", "En PSeInt los índices pueden empezar en 1; en Java empiezan en 0."),
+        "2026-12-27" to l("Subprocesos y cierre de la semana 2", listOf(
+            "Ejercicio: subproceso esPrimo(n) que devuelva verdadero o falso.",
+            "Ejercicio: subproceso factorial(n).",
             "Haz el repaso semanal en la pestaña Examen.",
-            "Actualiza tus postulaciones y el README de ruta-2027.",
-        ), "Practica: 'I can solve basic array and string problems in under 20 minutes'.", "Anota qué tipo de problema te tomó más tiempo: eso define el refuerzo de la semana 3."),
+            "Sube todo a ruta-2027 y actualiza el README.",
+        ), "Practica en voz alta: 'I wrote a function that checks if a number is prime'.", "Una función hace una sola cosa. Si hace dos, pártela."),
     )
 
     /** Alarmas con las que arranca la app. */

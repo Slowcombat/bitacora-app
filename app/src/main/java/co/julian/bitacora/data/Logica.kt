@@ -174,11 +174,14 @@ object Logica {
     }
 
     /** Días anteriores (desde el 7 de noviembre y como mucho 14) sin examen diario, del más antiguo al más reciente. */
+    /** Días de descanso en los que el examen diario no es obligatorio. */
+    val DIAS_SIN_EXAMEN = setOf("2026-12-25", "2027-01-01")
+
     fun examenesPendientes(e: Estado, hoy: LocalDate): List<LocalDate> {
         var d = listOf(INICIO_EXAMENES, hoy.minusDays(14)).maxOrNull() ?: hoy
         val out = mutableListOf<LocalDate>()
         while (d.isBefore(hoy)) {
-            if (e.entradas[d.toString()]?.examenes?.containsKey("diario") != true) out += d
+            if (d.toString() !in DIAS_SIN_EXAMEN && e.entradas[d.toString()]?.examenes?.containsKey("diario") != true) out += d
             d = d.plusDays(1)
         }
         return out

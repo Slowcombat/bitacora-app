@@ -1,0 +1,69 @@
+{
+  "preguntas": [
+    {
+      "tema": "Arreglos",
+      "pregunta": "En Java, si un arreglo tiene 5 elementos, ¿cuál es el índice del último?",
+      "codigo": "",
+      "opciones": [
+        "5",
+        "4",
+        "6",
+        "1"
+      ],
+      "correcta": 1,
+      "explicacion": "En Java los índices empiezan en 0, así que van de 0 a 4. Pedir el índice 5 da ArrayIndexOutOfBoundsException."
+    },
+    {
+      "tema": "Arreglos",
+      "pregunta": "Si v tiene los valores 2, 5, 1 y 4 (posiciones 1 a 4), ¿cuánto vale suma al final?",
+      "codigo": "suma <- 0\nPara i <- 1 Hasta 4 Hacer\n    suma <- suma + v[i]\nFinPara",
+      "opciones": [
+        "12",
+        "4",
+        "9",
+        "11"
+      ],
+      "correcta": 0,
+      "explicacion": "Recorre todo el arreglo y acumula: 2 + 5 + 1 + 4 = 12."
+    },
+    {
+      "tema": "Arreglos",
+      "pregunta": "Si v tiene los valores 3, 8, 2 y 7 (posiciones 1 a 4), ¿qué muestra?",
+      "codigo": "mayor <- v[1]\nPara i <- 2 Hasta 4 Hacer\n    Si v[i] > mayor Entonces\n        mayor <- v[i]\n    FinSi\nFinPara\nEscribir mayor",
+      "opciones": [
+        "3",
+        "7",
+        "8",
+        "2"
+      ],
+      "correcta": 2,
+      "explicacion": "Empieza suponiendo que el primero es el mayor y lo cambia cada vez que encuentra uno más grande: 3, luego 8. Ni 2 ni 7 superan a 8."
+    },
+    {
+      "tema": "Arreglos",
+      "pregunta": "Si v tiene los valores 4, 7, 10, 3 y 6, ¿cuántos son pares?",
+      "codigo": "",
+      "opciones": [
+        "2",
+        "3",
+        "5",
+        "4"
+      ],
+      "correcta": 1,
+      "explicacion": "Son pares 4, 10 y 6, porque su residuo al dividir entre 2 es 0 (n MOD 2 = 0)."
+    },
+    {
+      "tema": "Inglés técnico",
+      "pregunta": "What does 'index' mean in programming?",
+      "codigo": "",
+      "opciones": [
+        "Índice: la posición de un elemento",
+        "El tamaño del arreglo",
+        "El valor más grande",
+        "Un error"
+      ],
+      "correcta": 0,
+      "explicacion": "index = índice, la posición de un elemento. length es el tamaño."
+    }
+  ]
+}

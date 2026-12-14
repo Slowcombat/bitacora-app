@@ -32,6 +32,10 @@ object Store {
             _estado.value = migrarARuta2027(_estado.value)
             guardar(_estado.value)
         }
+        if (_estado.value.version < 3) {
+            _estado.value = empezarDeCero(_estado.value)
+            guardar(_estado.value)
+        }
         if (_estado.value.fechaInicioApp.isBlank()) {
             _estado.value = _estado.value.copy(fechaInicioApp = java.time.LocalDate.now().toString())
             guardar(_estado.value)
@@ -42,7 +46,21 @@ object Store {
     private fun inicial() = Estado(
         alarmas = Plan.ALARMAS_INICIALES,
         postulaciones = Plan.POSTULACIONES_INICIALES,
-        version = 2,
+        version = 3,
+        fechaInicioApp = java.time.LocalDate.now().toString(),
+    )
+
+    /**
+     * Reinicio desde cero (diagramas de flujo), pedido el 14 de diciembre de 2026:
+     * borra registros, exámenes, novedades, horarios editados y el plan de Claude.
+     * Conserva las claves y ajustes, las alarmas y la lista de postulaciones inicial.
+     */
+    private fun empezarDeCero(e: Estado) = Estado(
+        alarmas = e.alarmas,
+        ajustes = e.ajustes,
+        postulaciones = Plan.POSTULACIONES_INICIALES,
+        version = 3,
+        fechaInicioApp = java.time.LocalDate.now().toString(),
     )
 
     /**
