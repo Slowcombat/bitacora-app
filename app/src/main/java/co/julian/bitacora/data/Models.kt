@@ -65,6 +65,8 @@ data class Alarma(
     val fase: String = "todas",
     val fecha: String? = null,
     val activa: Boolean = true,
+    /** Para apagarla hay que responder bien preguntas de lo que has estudiado. */
+    val reto: Boolean = true,
 )
 
 @Serializable

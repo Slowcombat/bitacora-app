@@ -32,9 +32,9 @@ object Scheduler {
     fun exactasPermitidas(ctx: Context): Boolean =
         Build.VERSION.SDK_INT < 31 || (am(ctx)?.canScheduleExactAlarms() ?: false)
 
-    private fun piAlarma(ctx: Context, id: Int, etiqueta: String) = PendingIntent.getBroadcast(
+    private fun piAlarma(ctx: Context, id: Int, etiqueta: String, reto: Boolean = true) = PendingIntent.getBroadcast(
         ctx, 1000 + id,
-        Intent(ctx, AvisoReceiver::class.java).setAction(ACCION_ALARMA).putExtra("etiqueta", etiqueta),
+        Intent(ctx, AvisoReceiver::class.java).setAction(ACCION_ALARMA).putExtra("etiqueta", etiqueta).putExtra("reto", reto),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 
@@ -49,9 +49,9 @@ object Scheduler {
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 
-    private fun programarAlarma(ctx: Context, id: Int, etiqueta: String, t: LocalDateTime) {
+    private fun programarAlarma(ctx: Context, id: Int, etiqueta: String, t: LocalDateTime, reto: Boolean = true) {
         val manager = am(ctx) ?: return
-        val pi = piAlarma(ctx, id, etiqueta)
+        val pi = piAlarma(ctx, id, etiqueta, reto)
         val mostrar = PendingIntent.getActivity(
             ctx, 2000 + id, Intent(ctx, MainActivity::class.java),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
@@ -94,7 +94,7 @@ object Scheduler {
         for (a in e.alarmas) {
             if (!a.activa) continue
             val t = proximaAlarma(a, ahora) ?: continue
-            programarAlarma(ctx, a.id, a.etiqueta, t)
+            programarAlarma(ctx, a.id, a.etiqueta, t, a.reto)
             programadas += a.id.toString()
         }
         prefs.edit().putStringSet("alarmas", programadas).apply()
@@ -105,8 +105,8 @@ object Scheduler {
         }
     }
 
-    fun posponer(ctx: Context, etiqueta: String) =
-        programarAlarma(ctx, ID_POSPUESTA, etiqueta, LocalDateTime.now().plusMinutes(10))
+    fun posponer(ctx: Context, etiqueta: String, reto: Boolean = true) =
+        programarAlarma(ctx, ID_POSPUESTA, etiqueta, LocalDateTime.now().plusMinutes(10), reto)
 
     fun alarmaDePrueba(ctx: Context) =
         programarAlarma(ctx, ID_PRUEBA, "Alarma de prueba", LocalDateTime.now().plusMinutes(1).withSecond(0).withNano(0))

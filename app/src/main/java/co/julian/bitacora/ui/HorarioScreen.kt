@@ -294,6 +294,17 @@ private fun EditorAlarma(a: Alarma, proxima: LocalDateTime?, cambiar: (Alarma) -
                 }
             }
         }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("Reto para apagarla", style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    "Responde bien ${co.julian.bitacora.data.Retos.ACIERTOS} preguntas de lo que has estudiado",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Switch(checked = a.reto, onCheckedChange = { cambiar(a.copy(reto = it)) })
+        }
         Text(
             if (!a.activa) "Apagada"
             else proxima?.let { "Próxima: ${Logica.fechaLarga(it.toLocalDate())} a las ${Logica.hora(it.toLocalTime())}" }

@@ -84,12 +84,13 @@ object Notifs {
     }
 
     @SuppressLint("MissingPermission")
-    fun alarma(ctx: Context, etiqueta: String) {
+    fun alarma(ctx: Context, etiqueta: String, reto: Boolean = true) {
         crearCanales(ctx)
         val pantalla = PendingIntent.getActivity(
             ctx, 77,
             Intent(ctx, AlarmActivity::class.java)
                 .putExtra("etiqueta", etiqueta)
+                .putExtra("reto", reto)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
@@ -100,12 +101,12 @@ object Notifs {
         )
         val posponer = PendingIntent.getBroadcast(
             ctx, 79,
-            Intent(ctx, AvisoReceiver::class.java).setAction(Scheduler.ACCION_POSPONER).putExtra("etiqueta", etiqueta),
+            Intent(ctx, AvisoReceiver::class.java).setAction(Scheduler.ACCION_POSPONER).putExtra("etiqueta", etiqueta).putExtra("reto", reto),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
-        val n = NotificationCompat.Builder(ctx, CANAL_ALARMAS)
+        val b = NotificationCompat.Builder(ctx, CANAL_ALARMAS)
             .setSmallIcon(R.drawable.ic_stat)
-            .setContentTitle("Alarma")
+            .setContentTitle(if (reto) "Alarma · resuelve el reto para apagarla" else "Alarma")
             .setContentText(etiqueta)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setPriority(NotificationCompat.PRIORITY_MAX)
@@ -113,9 +114,18 @@ object Notifs {
             .setFullScreenIntent(pantalla, true)
             .setContentIntent(pantalla)
             .setOngoing(true)
-            .addAction(0, "Apagar", apagar)
-            .addAction(0, "Posponer 10 min", posponer)
-            .build()
+        // Con reto, la notificación no trae "Apagar": solo se apaga respondiendo en la pantalla de la alarma.
+        if (!reto) b.addAction(0, "Apagar", apagar)
+        else b.setDeleteIntent(
+            // Si deslizas la notificación para quitarla, la alarma vuelve a sonar.
+            PendingIntent.getBroadcast(
+                ctx, 80,
+                Intent(ctx, AvisoReceiver::class.java).setAction(Scheduler.ACCION_ALARMA)
+                    .putExtra("etiqueta", etiqueta).putExtra("reto", true),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+            ),
+        )
+        val n = b.addAction(0, "Posponer 10 min", posponer).build()
         n.flags = n.flags or Notification.FLAG_INSISTENT
         if (permitidas(ctx)) NotificationManagerCompat.from(ctx).notify(ID_ALARMA, n)
         // Si la pantalla está encendida, abrimos directamente la vista de la alarma.
@@ -123,6 +133,7 @@ object Notifs {
             ctx.startActivity(
                 Intent(ctx, AlarmActivity::class.java)
                     .putExtra("etiqueta", etiqueta)
+                    .putExtra("reto", reto)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             )
         } catch (_: Exception) {
