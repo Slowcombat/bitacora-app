@@ -68,14 +68,16 @@ class AlarmActivity : ComponentActivity() {
         val etiqueta = intent.getStringExtra("etiqueta") ?: "Hora de levantarte"
         val reto = intent.getBooleanExtra("reto", true)
         Store.init(this)
-        // Sin permiso de notificaciones no hay sonido del canal: sonamos aquí.
-        if (!Notifs.permitidas(this)) {
-            tono = RingtoneManager.getRingtone(this, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))?.apply {
-                audioAttributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build()
-                if (Build.VERSION.SDK_INT >= 28) isLooping = true
-                play()
+        // Si el servicio de sonido no arrancó (lo revisamos tras 2 segundos), sonamos aquí como respaldo.
+        android.os.Handler(mainLooper).postDelayed({
+            if (!SonidoAlarma.sonando && !isFinishing) {
+                tono = RingtoneManager.getRingtone(this, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM))?.apply {
+                    audioAttributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build()
+                    if (Build.VERSION.SDK_INT >= 28) isLooping = true
+                    play()
+                }
             }
-        }
+        }, 2000)
         setContent {
             BitacoraTheme {
                 // Con reto, el botón atrás no cierra la alarma.

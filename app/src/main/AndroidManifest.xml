@@ -11,6 +11,8 @@
         android:name="android.permission.SCHEDULE_EXACT_ALARM"
         android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
 
     <application
         android:allowBackup="true"
@@ -39,6 +41,11 @@
             android:showWhenLocked="true"
             android:taskAffinity="co.julian.bitacora.alarma"
             android:turnScreenOn="true" />
+
+        <service
+            android:name=".alarm.SonidoAlarma"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
 
         <receiver
             android:name=".alarm.AvisoReceiver"

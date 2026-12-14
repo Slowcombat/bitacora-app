@@ -20,7 +20,10 @@ import co.julian.bitacora.R
 
 object Notifs {
     const val CANAL_AVISOS = "avisos"
+    /** Canal de respaldo con sonido, por si el servicio de alarma no puede arrancar. */
     const val CANAL_ALARMAS = "alarmas_v1"
+    /** Canal silencioso: el sonido de la alarma lo pone SonidoAlarma al volumen máximo. */
+    const val CANAL_ALARMA_SERVICIO = "alarmas_v2"
     const val ID_ALARMA = 7001
 
     fun crearCanales(ctx: Context) {
@@ -46,7 +49,15 @@ object Notifs {
             vibrationPattern = longArrayOf(0, 800, 600, 800, 600, 800)
             lockscreenVisibility = Notification.VISIBILITY_PUBLIC
         }
-        nm.createNotificationChannels(listOf(avisos, alarmas))
+        val servicio = NotificationChannel(
+            CANAL_ALARMA_SERVICIO, "Alarma sonando", NotificationManager.IMPORTANCE_HIGH,
+        ).apply {
+            description = "Pantalla de la alarma mientras suena. El sonido lo pone la app al volumen máximo de alarma."
+            setSound(null, null)
+            enableVibration(false)
+            lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+        }
+        nm.createNotificationChannels(listOf(avisos, alarmas, servicio))
     }
 
     fun permitidas(ctx: Context): Boolean =
@@ -83,8 +94,8 @@ object Notifs {
         NotificationManagerCompat.from(ctx).notify(id, n)
     }
 
-    @SuppressLint("MissingPermission")
-    fun alarma(ctx: Context, etiqueta: String, reto: Boolean = true) {
+    /** La notificación de la alarma: pantalla completa, posponer y, sin reto, apagar. */
+    fun construirAlarma(ctx: Context, etiqueta: String, reto: Boolean, canal: String = CANAL_ALARMA_SERVICIO): Notification {
         crearCanales(ctx)
         val pantalla = PendingIntent.getActivity(
             ctx, 77,
@@ -104,7 +115,7 @@ object Notifs {
             Intent(ctx, AvisoReceiver::class.java).setAction(Scheduler.ACCION_POSPONER).putExtra("etiqueta", etiqueta).putExtra("reto", reto),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
-        val b = NotificationCompat.Builder(ctx, CANAL_ALARMAS)
+        val b = NotificationCompat.Builder(ctx, canal)
             .setSmallIcon(R.drawable.ic_stat)
             .setContentTitle(if (reto) "Alarma · resuelve el reto para apagarla" else "Alarma")
             .setContentText(etiqueta)
@@ -125,9 +136,27 @@ object Notifs {
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             ),
         )
-        val n = b.addAction(0, "Posponer 10 min", posponer).build()
-        n.flags = n.flags or Notification.FLAG_INSISTENT
-        if (permitidas(ctx)) NotificationManagerCompat.from(ctx).notify(ID_ALARMA, n)
+        return b.addAction(0, "Posponer 10 min", posponer).build()
+    }
+
+    @SuppressLint("MissingPermission")
+    fun alarma(ctx: Context, etiqueta: String, reto: Boolean = true) {
+        crearCanales(ctx)
+        val arranco = try {
+            ContextCompat.startForegroundService(
+                ctx,
+                Intent(ctx, SonidoAlarma::class.java).putExtra("etiqueta", etiqueta).putExtra("reto", reto),
+            )
+            true
+        } catch (_: Exception) {
+            false
+        }
+        if (!arranco) {
+            // Respaldo: la notificación con sonido del canal, repitiéndose hasta que se apague.
+            val n = construirAlarma(ctx, etiqueta, reto, CANAL_ALARMAS)
+            n.flags = n.flags or Notification.FLAG_INSISTENT
+            if (permitidas(ctx)) NotificationManagerCompat.from(ctx).notify(ID_ALARMA, n)
+        }
         // Si la pantalla está encendida, abrimos directamente la vista de la alarma.
         try {
             ctx.startActivity(
@@ -141,6 +170,7 @@ object Notifs {
     }
 
     fun apagarAlarma(ctx: Context) {
+        ctx.stopService(Intent(ctx, SonidoAlarma::class.java))
         NotificationManagerCompat.from(ctx).cancel(ID_ALARMA)
     }
 }
