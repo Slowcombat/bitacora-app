@@ -1,6 +1,6 @@
 # Bitácora
 
-App de Android para seguir mi ruta de 12 semanas (del 14 de diciembre de 2026 a marzo de 2027) hacia una prueba técnica de practicante o desarrollador junior backend, empezando desde cero con diagramas de flujo y PSeInt: agenda del día, horario editable, novedades que rearman el día (turno distinto, día libre, prueba técnica o imprevisto), seguimiento de postulaciones, alarmas, recordatorios de cada bloque, registro de sueño, mini exámenes generados con IA y una pestaña de ejercicio con rutinas para mancuernas en casa y para el parque.
+App de Android para seguir mi ruta de 12 semanas (del 14 de diciembre de 2026 a marzo de 2027) hacia una prueba técnica de practicante o desarrollador junior backend, empezando desde cero con diagramas de flujo y PSeInt: agenda del día, horario editable, novedades que rearman el día (turno distinto, día libre, prueba técnica o imprevisto), seguimiento de postulaciones, alarmas, recordatorios de cada bloque, registro de sueño, mini exámenes generados con IA y una pestaña de ejercicio con rutinas para mancuernas en casa, trote por intervalos y parque, cada ejercicio con su video de técnica.
 
 ## Cómo se compila
 

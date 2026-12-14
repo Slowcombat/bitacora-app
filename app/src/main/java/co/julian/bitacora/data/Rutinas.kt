@@ -11,7 +11,18 @@ data class Ejercicio(
     val sugerido: String,
     val descansoSeg: Int,
     val como: String,
-)
+    /** Búsqueda de YouTube para ver la técnica; vacía si no aplica. */
+    val video: String = "$nombre técnica correcta",
+) {
+    val enlaceVideo: String?
+        get() = video.takeIf { it.isNotBlank() }
+            ?.let { "https://www.youtube.com/results?search_query=" + java.net.URLEncoder.encode(it, "UTF-8") }
+}
+
+/** Intervalos de trote: [rondas] veces [troteSeg] trotando y [caminarSeg] caminando. */
+data class Intervalos(val troteSeg: Int, val caminarSeg: Int, val rondas: Int) {
+    val totalMin get() = (troteSeg + caminarSeg) * rondas / 60
+}
 
 data class Rutina(
     val id: String,
@@ -20,6 +31,7 @@ data class Rutina(
     val duracion: String,
     val calentamiento: String,
     val ejercicios: List<Ejercicio>,
+    val intervalos: Intervalos? = null,
 )
 
 /**
@@ -27,7 +39,8 @@ data class Rutina(
  * y para el parque con barras y máquinas. Pensadas para retomar desde cero.
  */
 object Rutinas {
-    private fun e(id: String, n: String, s: String, p: String, d: Int, c: String) = Ejercicio(id, n, s, p, d, c)
+    private fun e(id: String, n: String, s: String, p: String, d: Int, c: String, v: String = "$n técnica correcta") =
+        Ejercicio(id, n, s, p, d, c, v)
 
     private const val CALENTAMIENTO_CASA =
         "5 minutos: 30 saltos de tijera, 10 círculos de brazos hacia cada lado, 10 sentadillas sin peso y 10 bisagras de cadera (inclinarte con la espalda recta)."
@@ -91,7 +104,7 @@ object Rutinas {
         "5 minutos de trote suave y 10 círculos de brazos. Cuélgate de la barra 2 veces por 15 segundos para preparar las manos.",
         listOf(
             e("dominadas", "Dominadas (o negativas)", "4 × 3-6", "", 120,
-                "Si aún no subes, haz negativas: salta para quedar arriba y baja en 5 segundos. También sirve quedarte colgado 20 segundos."),
+                "Si aún no subes, haz negativas: salta para quedar arriba y baja en 5 segundos. También sirve quedarte colgado 20 segundos.", "dominadas negativas para principiantes"),
             e("fondos", "Fondos en paralelas", "3 × al máximo", "", 90,
                 "Baja hasta que el codo forme 90°. Si no puedes, apoya los pies en una banca para ayudarte."),
             e("remo_invertido", "Remo invertido en barra baja", "3 × 10", "", 75,
@@ -103,21 +116,66 @@ object Rutinas {
             e("rodillas_colgado", "Elevación de rodillas colgado", "3 × 10", "", 60,
                 "Colgado de la barra, sube las rodillas al pecho sin balancearte."),
             e("maquinas", "Máquinas biosaludables", "10 minutos seguidos", "", 0,
-                "Elíptica, remo o la máquina que esté libre, a un ritmo en el que puedas hablar."),
+                "Elíptica, remo o la máquina que esté libre, a un ritmo en el que puedas hablar.", "cómo usar máquinas biosaludables parque"),
         ),
     )
 
-    val TODAS = listOf(A, B, C, PARQUE)
+    /**
+     * Trote para empezar desde cero: intervalos que crecen cada semana de la ruta
+     * hasta 25 minutos seguidos en la semana 11. Cada sesión cabe entre 7:15 y 7:50.
+     */
+    private val PLAN_TROTE = listOf(
+        Intervalos(60, 120, 6),   // semana 1: 1 min trote, 2 min caminar
+        Intervalos(90, 120, 6),
+        Intervalos(120, 120, 5),
+        Intervalos(180, 120, 4),
+        Intervalos(300, 120, 3),
+        Intervalos(480, 120, 2),
+        Intervalos(600, 90, 2),
+        Intervalos(900, 0, 1),    // semana 8: 15 minutos seguidos
+        Intervalos(1200, 0, 1),
+        Intervalos(1200, 0, 1),
+        Intervalos(1500, 0, 1),
+        Intervalos(1500, 0, 1),
+    )
 
-    /** Lunes A, miércoles B, viernes C y domingo parque. Martes, jueves y sábado: descanso o caminata. */
+    fun intervalosDe(semana: Int) = PLAN_TROTE[(semana - 1).coerceIn(0, PLAN_TROTE.lastIndex)]
+
+    private fun texto(seg: Int) = if (seg % 60 == 0) "${seg / 60} min" else "${seg / 60}:${(seg % 60).toString().padStart(2, '0')} min"
+
+    fun trote(semana: Int): Rutina {
+        val iv = intervalosDe(semana)
+        val bloque = if (iv.caminarSeg == 0) "${texto(iv.troteSeg)} de trote seguido"
+        else "${iv.rondas} × (${texto(iv.troteSeg)} trotando + ${texto(iv.caminarSeg)} caminando)"
+        return Rutina(
+            "trote", "Trote · semana $semana", "Parque", "${iv.totalMin + 15} minutos",
+            "5 minutos de caminata rápida, 10 círculos de tobillo por pie y 10 elevaciones de rodilla. Hidrátate antes de salir.",
+            listOf(
+                e("trote_intervalos", "Intervalos de trote", bloque, "", 0,
+                    "Trota a un ritmo en el que puedas hablar en frases cortas. Pasos cortos, el pie cae debajo del cuerpo y los hombros sueltos. Usa el cronómetro de abajo: te avisa con un pitido cuándo cambiar.",
+                    "técnica correcta para correr principiantes"),
+                e("enfriamiento", "Caminata de enfriamiento", "5 minutos", "", 0,
+                    "Camina suave hasta que la respiración vuelva a la normalidad.", ""),
+                e("estiramientos", "Estiramientos", "30 segundos cada uno", "", 0,
+                    "Gemelos, cuádriceps, isquiotibiales y cadera. Sin rebotes.",
+                    "estiramientos después de correr"),
+            ),
+            iv,
+        )
+    }
+
+    fun todas(semana: Int) = listOf(A, B, C, trote(semana), PARQUE)
+
+    /** Lunes A, martes trote, miércoles B, jueves trote, viernes C, domingo parque. Sábado: descanso. */
     fun deHoy(d: LocalDate): Rutina? = when (Logica.dow(d)) {
         1 -> A
         3 -> B
         5 -> C
+        2, 4 -> trote(Logica.semanaPlan(d))
         0 -> PARQUE
         else -> null
     }
 
     const val PROGRESION =
-        "Cuando completes todas las series de un ejercicio con buena técnica, súbele 1 o 2 kg la próxima vez. Si la técnica se daña, baja el peso. El dolor de articulaciones no es normal: si aparece, para ese ejercicio."
+        "Trote: si una semana te cuesta mucho, repítela antes de pasar a la siguiente. Pesas: cuando completes todas las series de un ejercicio con buena técnica, súbele 1 o 2 kg la próxima vez. Si la técnica se daña, baja el peso. El dolor de articulaciones no es normal: si aparece, para ese ejercicio."
 }

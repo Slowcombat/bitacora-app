@@ -36,6 +36,10 @@ object Store {
             _estado.value = empezarDeCero(_estado.value)
             guardar(_estado.value)
         }
+        if (_estado.value.version < 4) {
+            _estado.value = agregarTrote(_estado.value)
+            guardar(_estado.value)
+        }
         if (_estado.value.fechaInicioApp.isBlank()) {
             _estado.value = _estado.value.copy(fechaInicioApp = java.time.LocalDate.now().toString())
             guardar(_estado.value)
@@ -46,8 +50,18 @@ object Store {
     private fun inicial() = Estado(
         alarmas = Plan.ALARMAS_INICIALES,
         postulaciones = Plan.POSTULACIONES_INICIALES,
-        version = 3,
+        version = 4,
         fechaInicioApp = java.time.LocalDate.now().toString(),
+    )
+
+    /** Martes y jueves ahora hay trote a las 7:15: la alarma de esos días pasa de 7:25 a 6:55. */
+    private fun agregarTrote(e: Estado) = e.copy(
+        alarmas = e.alarmas.map { a ->
+            if (a.fase == "f3" && a.dias == listOf(2, 4) && a.hora == 7 && a.minuto == 25)
+                a.copy(hora = 6, minuto = 55, etiqueta = Plan.TEXTO_ALARMA_TROTE)
+            else a
+        },
+        version = 4,
     )
 
     /**

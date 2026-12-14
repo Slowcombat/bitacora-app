@@ -160,11 +160,11 @@ object Plan {
 
     private fun diaSoloTrabajo(gym: Boolean, postular: Boolean): DiaBase {
         val bloques = mutableListOf<Bloque>()
+        bloques += b("7:00", "7:15", "rest", "Levantarse", "Luz y agua")
         if (gym) {
-            bloques += b("7:00", "7:15", "rest", "Levantarse", "Luz y agua")
             bloques += b("7:15", "7:50", "gym", "Ejercicio con mancuernas", "La rutina de hoy en la pestaña Ejercicio")
         } else {
-            bloques += b("7:30", "7:55", "rest", "Levantarse", "Luz y agua")
+            bloques += b("7:15", "7:50", "gym", "Trote en el parque", "Intervalos de trote y caminata en la pestaña Ejercicio")
         }
         bloques += b("8:00", "10:00", "study", "Lógica, algoritmos o SQL", "La lección del día, sin IA")
         bloques += b("10:15", "11:15", "study", if (gym) "Proyecto o backend" else "Simulacro o repaso", if (gym) "Construir, probar y hacer commit" else "Rehaz sin mirar lo que fallaste")
@@ -179,9 +179,7 @@ object Plan {
         bloques += b("14:00", "21:00", "work", "Trabajo")
         bloques += b("21:00", "22:00", "rest", "Camino a casa", "Descansa o escucha algo suave")
         bloques += b("23:00", "23:30", "rest", "Celular lejos", "Dormido antes de las 11:30")
-        val tareas = mutableListOf<String>()
-        if (gym) tareas += "ejercicio"
-        tareas += listOf("logica", "proyecto", "ingles")
+        val tareas = mutableListOf("ejercicio", "logica", "proyecto", "ingles")
         if (postular) tareas += "postular"
         tareas += "dormir"
         return DiaBase(tareas, bloques)
@@ -467,9 +465,10 @@ object Plan {
         ALARMA_F3_SUAVE,
     )
 
-    /** Solo trabajo: lunes, miércoles y viernes hay ejercicio; martes y jueves arrancas más tarde. */
+    /** Solo trabajo: lunes, miércoles y viernes mancuernas; martes y jueves trote. */
     val ALARMA_F3_FUERTE get() = Alarma(5, 6, 55, listOf(1, 3, 5), "Buenos días · ejercicio a las 7:15 y lógica a las 8:00", "f3")
-    val ALARMA_F3_SUAVE get() = Alarma(6, 7, 25, listOf(2, 4), "Buenos días · lógica a las 8:00", "f3")
+    val ALARMA_F3_SUAVE get() = Alarma(6, 6, 55, listOf(2, 4), TEXTO_ALARMA_TROTE, "f3")
+    const val TEXTO_ALARMA_TROTE = "Buenos días · trote a las 7:15 y lógica a las 8:00"
 
     val ESTADOS_POSTULACION = listOf(
         "por_postular" to "Por postular",
