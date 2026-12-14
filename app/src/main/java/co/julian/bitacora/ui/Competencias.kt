@@ -79,14 +79,25 @@ private fun FilaCompetencia(e: Estado, c: Competencia, mostrarSemana: Boolean) {
 /** En Hoy: lo de la hoja de vida que trabajas esta semana. */
 @Composable
 fun TarjetaCompetenciasSemana(e: Estado, fecha: LocalDate) {
-    val lista = Competencias.deSemana(Logica.semanaPlan(fecha))
+    val semana = Logica.semanaPlan(fecha)
+    var lista = Competencias.deSemana(semana)
+    var titulo = "Tu hoja de vida: esta semana"
+    var nota = "Toca cada habilidad para ver cómo demostrarla y marca tu nivel."
+    if (lista.isEmpty()) {
+        // Semanas sin habilidades propias (1 y 2, de lógica): muestra lo que viene.
+        val proxima = Competencias.LISTA.map { it.semana }.filter { it > semana }.minOrNull()
+        lista = proxima?.let { Competencias.deSemana(it) } ?: emptyList()
+        titulo = "Tu hoja de vida: lo que viene"
+        nota = "Esta semana es de lógica, la base para todo lo demás. En la semana $proxima empiezas a demostrar esto. Ya puedes abrirlas y ver cómo se demuestra cada una."
+    }
     if (lista.isEmpty()) return
-    Tarjeta("Para defender tu hoja de vida esta semana") {
+    val demostradas = Competencias.LISTA.count { Competencias.nivel(e, it.id) >= 3 }
+    Tarjeta(titulo) {
         Text(
-            "Toca cada habilidad para ver cómo demostrarla y marca tu nivel.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            "$demostradas de ${Competencias.LISTA.size} habilidades demostradas · la lista completa está en Progreso",
+            style = MaterialTheme.typography.bodyMedium,
         )
+        Text(nota, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         lista.forEach { FilaCompetencia(e, it, mostrarSemana = false) }
     }
 }

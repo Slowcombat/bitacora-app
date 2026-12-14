@@ -129,6 +129,8 @@ fun HoyScreen(
             }
         }
 
+        item { TarjetaCompetenciasSemana(e, fecha) }
+
         item {
             val c = LocalColoresTipo.current
             val pts = Logica.puntaje(e, fecha)
@@ -243,7 +245,6 @@ fun HoyScreen(
         }
 
         item { TarjetaNovedad(e, fecha) }
-        item { TarjetaCompetenciasSemana(e, fecha) }
 
         item {
             Tarjeta(
