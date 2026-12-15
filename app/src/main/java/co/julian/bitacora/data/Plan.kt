@@ -494,4 +494,28 @@ object Plan {
         Postulacion(5, "Cinte Colombia", "Desarrollador cloud junior (AWS/Java/DevOps)", "https://www.elempleo.com/co/ofertas-empleo/trabajo-desarrollador-junior-java", nota = "Híbrido en Bogotá, de 4 a 4,5 millones, obra o labor."),
         Postulacion(6, "ADL Digital Lab", "Desarrollador backend junior", "https://www.elempleo.com/co/ofertas-empleo/bogota/trabajo-desarrollador-backend-java-spring-boot", nota = "Híbrido, contrato indefinido. También publican aprendiz de desarrollo."),
     )
+
+    /** Ofertas encontradas el 14 de diciembre de 2026 en bancos, aseguradoras y otras empresas de Bogotá. */
+    val POSTULACIONES_DIC14 = listOf(
+        Postulacion(0, "Finanzauto", "Desarrollador en formación", "https://www.elempleo.com/co/ofertas-trabajo/desarrollador-en-formacion-1886784453",
+            nota = "Empleo indefinido, 2 a 2,5 millones, presencial. Pide Git, Docker, Postman, Jira y Scrum. Envía la HV de Java backend."),
+        Postulacion(0, "Banco de Occidente", "Practicante ingeniería de sistemas 2027-1", "https://www.elempleo.com/co/ofertas-trabajo/practicante-ingenieria-de-sistemas-bogota-1886787210",
+            nota = "20 cupos, 100 % presencial, sin experiencia. Piden Excel intermedio-avanzado. HV de practicante."),
+        Postulacion(0, "Banco (grupo Pichincha)", "Practicante universitario TI", "https://www.elempleo.com/co/ofertas-trabajo/practicante-universitario-ti-1886808814",
+            nota = "Publicada el 10 de diciembre. Híbrido, 1,5 a 2 millones. Piden 8.º semestre o más: aclara que en 2027-1 cursas 8.º. HV de practicante."),
+        Postulacion(0, "Transforma Mejora y Tecnología", "Practicante ingeniería de sistemas (ciberseguridad)", "https://www.elempleo.com/co/ofertas-trabajo/practicante-ingenieria-de-sistemas-bogota-hibrido-1886805770",
+            nota = "Publicada el 2 de diciembre. Híbrido con 3 días en casa, lunes a viernes de 8 a 5:30. Es de ciberseguridad. HV de practicante."),
+        Postulacion(0, "MINISO", "Practicante universitario 2027-01", "https://www.elempleo.com/co/ofertas-trabajo/practicante-universitario-202701-ing-de-sistemas-1886786923",
+            nota = "Híbrido según el área, 1,5 a 2 millones. HV de practicante."),
+        Postulacion(0, "TIVIT Colombia", "Practicante de ingeniería en sistemas", "https://www.elempleo.com/co/ofertas-trabajo/practicante-de-ingenieria-en-sistemas-bogota-1886788281",
+            nota = "Híbrido, 1,5 a 2 millones. Valoran conocimientos en nube pública. Verifica que siga abierta."),
+        Postulacion(0, "emtelco", "Practicante ingeniería de sistemas o software", "https://co.computrabajo.com/trabajo-de-practicante-de-ingenieria-en-sistemas-computacionales-en-bogota-dc-ciudad",
+            nota = "En Computrabajo, 2 millones, contrato de aprendizaje. Búscala por nombre."),
+        Postulacion(0, "Seguros Mundial", "Practicante universitario ingeniería de sistemas", "https://www.elempleo.com/co/ofertas-trabajo/practicante-universitario-ingenieria-de-sistemas-1886750849",
+            nota = "Aseguradora, híbrido. Publicada en agosto: puede estar cerrada."),
+        Postulacion(0, "Allianz", "Practicante de innovación y tecnología", "https://www.elempleo.com/co/ofertas-empleo/trabajo-practicante-ingenieria-de-sistemas",
+            nota = "Aseguradora, práctica de 12 meses. Búscala en elempleo como 'Practicante de innovación'."),
+        Postulacion(0, "ChevyPlan", "Practicante ingeniería de sistemas o software", "https://co.computrabajo.com/ofertas-de-trabajo/oferta-de-trabajo-de-practicante-ingenieria-de-sistemas-o-software-bogota-en-bogota-dc-37D81C01395F91F861373E686DCF3405",
+            nota = "Contrato de aprendizaje, desarrollo y soporte. Verifica que siga abierta."),
+    )
 }

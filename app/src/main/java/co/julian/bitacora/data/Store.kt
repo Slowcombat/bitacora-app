@@ -40,6 +40,10 @@ object Store {
             _estado.value = agregarTrote(_estado.value)
             guardar(_estado.value)
         }
+        if (_estado.value.version < 5) {
+            _estado.value = agregarOfertasDic14(_estado.value)
+            guardar(_estado.value)
+        }
         if (_estado.value.fechaInicioApp.isBlank()) {
             _estado.value = _estado.value.copy(fechaInicioApp = java.time.LocalDate.now().toString())
             guardar(_estado.value)
@@ -47,12 +51,30 @@ object Store {
         if (!f.exists()) guardar(_estado.value)
     }
 
-    private fun inicial() = Estado(
+    private fun inicial() = agregarOfertasDic14(Estado(
         alarmas = Plan.ALARMAS_INICIALES,
         postulaciones = Plan.POSTULACIONES_INICIALES,
         version = 4,
         fechaInicioApp = java.time.LocalDate.now().toString(),
-    )
+    ))
+
+    /**
+     * Ofertas del 14 de diciembre: agrega las nuevas al principio sin repetir y marca como
+     * descartadas Davivienda y Bancolombia, que ya cerraron (solo si seguían en "Por postular").
+     */
+    private fun agregarOfertasDic14(e: Estado): Estado {
+        var siguiente = (e.postulaciones.maxOfOrNull { it.id } ?: 0) + 1
+        val existentes = e.postulaciones.map { it.empresa.lowercase() to it.cargo.lowercase() }.toSet()
+        val nuevas = Plan.POSTULACIONES_DIC14
+            .filter { (it.empresa.lowercase() to it.cargo.lowercase()) !in existentes }
+            .map { it.copy(id = siguiente++) }
+        val actualizadas = e.postulaciones.map {
+            if (it.estado == "por_postular" && (it.empresa == "Davivienda" || it.empresa == "Bancolombia"))
+                it.copy(estado = "descartado", nota = "Convocatoria cerrada. " + it.nota)
+            else it
+        }
+        return e.copy(postulaciones = nuevas + actualizadas, version = 5)
+    }
 
     /** Martes y jueves ahora hay trote a las 7:15: la alarma de esos días pasa de 7:25 a 6:55. */
     private fun agregarTrote(e: Estado) = e.copy(
