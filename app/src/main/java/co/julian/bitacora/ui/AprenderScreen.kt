@@ -52,6 +52,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -97,12 +100,15 @@ fun AprenderScreen(e: Estado, irAAjustes: () -> Unit) {
             if (unidad == null || nivel == null) LaunchedEffect(id) { vista = "mapa" }
             else LeccionScreen(e, unidad, nivel, irAAjustes, salir = { vista = "mapa" })
         }
-        else -> MapaNiveles(e, curso, abrir = { vista = "n:$it" }, abrirExamen = { vista = "examen" })
+        vista == "repaso" -> RepasoScreen(e, salir = { vista = "mapa" })
+        vista == "simulacro" -> SimulacroScreen(e, curso, irAAjustes, salir = { vista = "mapa" })
+        else -> MapaNiveles(e, curso, abrir = { vista = "n:$it" }, abrirExamen = { vista = "examen" },
+            abrirRepaso = { vista = "repaso" }, abrirSimulacro = { vista = "simulacro" })
     }
 }
 
 @Composable
-private fun MapaNiveles(e: Estado, curso: Curso, abrir: (String) -> Unit, abrirExamen: () -> Unit) {
+private fun MapaNiveles(e: Estado, curso: Curso, abrir: (String) -> Unit, abrirExamen: () -> Unit, abrirRepaso: () -> Unit, abrirSimulacro: () -> Unit) {
     val ctx = LocalContext.current
     val siguiente = Niveles.siguiente(curso, e)
     val total = Niveles.todos(curso).size
@@ -136,6 +142,15 @@ private fun MapaNiveles(e: Estado, curso: Curso, abrir: (String) -> Unit, abrirE
                     }
                 }
                 OutlinedButton(onClick = abrirExamen, modifier = Modifier.weight(1f)) { Text("Examen del día") }
+            }
+        }
+        item {
+            val pendientes = Niveles.repasosPendientes(e).size
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = abrirRepaso, enabled = pendientes > 0, modifier = Modifier.weight(1f)) {
+                    Text(if (pendientes > 0) "Repaso ($pendientes)" else "Repaso al día")
+                }
+                OutlinedButton(onClick = abrirSimulacro, modifier = Modifier.weight(1f)) { Text("Prueba técnica") }
             }
         }
         curso.unidades.forEachIndexed { ui, u ->
@@ -247,6 +262,9 @@ private fun LeccionScreen(e: Estado, unidad: Unidad, nivel: Nivel, irAAjustes: (
     var aciertos by rememberSaveable(nivel.id) { mutableIntStateOf(0) }
     val puntosReto = remember(nivel.id) { mutableStateMapOf<String, Int>() }
     var guardado by rememberSaveable(nivel.id) { mutableStateOf(false) }
+    // Si hoy todavía no tenía XP, terminar este nivel suma un día a la racha.
+    val primeroDelDia = remember(nivel.id) { Niveles.xpHoy(e) == 0 }
+    val rachaAntes = remember(nivel.id) { Niveles.rachaAprender(e) }
     val nQuiz = nivel.quiz.size
     val nRetos = nivel.retos.size
     val totalPasos = 1 + nQuiz + nRetos
@@ -267,7 +285,7 @@ private fun LeccionScreen(e: Estado, unidad: Unidad, nivel: Nivel, irAAjustes: (
             when {
                 paso == 0 -> TeoriaNivel(e, nivel, color) { paso = 1 }
                 paso <= nQuiz -> PreguntaQuiz(nivel.quiz[paso - 1], paso, nQuiz, color, key = "${nivel.id}-$paso") { ok ->
-                    if (ok) aciertos += 1
+                    if (ok) aciertos += 1 else Niveles.agregarRepaso(ctx, nivel.quiz[paso - 1])
                     paso += 1
                 }
                 paso <= nQuiz + nRetos -> {
@@ -288,6 +306,7 @@ private fun LeccionScreen(e: Estado, unidad: Unidad, nivel: Nivel, irAAjustes: (
                         }
                     }
                     ResultadoNivel(nivel, pct, aciertos, nQuiz, puntosReto.values.count { it > 0 }, nRetos, color,
+                        rachaNueva = if (primeroDelDia && Niveles.estrellasDe(pct) > 0) rachaAntes + 1 else null,
                         repetir = { paso = 0; aciertos = 0; puntosReto.clear(); guardado = false },
                         salir = salir)
                 }
@@ -365,8 +384,22 @@ private fun TeoriaNivel(e: Estado, nivel: Nivel, color: Color, empezar: () -> Un
 }
 
 @Composable
-private fun PreguntaQuiz(q: Pregunta, numero: Int, total: Int, color: Color, key: String, siguiente: (Boolean) -> Unit) {
+fun PreguntaQuiz(q: Pregunta, numero: Int, total: Int, color: Color, key: String, siguiente: (Boolean) -> Unit) {
     var elegida by remember(key) { mutableStateOf<Int?>(null) }
+    val haptic = LocalHapticFeedback.current
+    val escala = remember(key) { androidx.compose.animation.core.Animatable(1f) }
+    LaunchedEffect(elegida) {
+        val i = elegida ?: return@LaunchedEffect
+        if (i == q.correcta) {
+            Sonidos.acierto()
+            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            escala.animateTo(1.06f, androidx.compose.animation.core.tween(120))
+            escala.animateTo(1f, androidx.compose.animation.core.spring(dampingRatio = 0.4f))
+        } else {
+            Sonidos.fallo()
+            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+        }
+    }
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item {
             Etiqueta("Pregunta $numero de $total")
@@ -392,9 +425,11 @@ private fun PreguntaQuiz(q: Pregunta, numero: Int, total: Int, color: Color, key
         elegida?.let { i ->
             item {
                 val bien = i == q.correcta
+                Box(Modifier.graphicsLayer { scaleX = escala.value; scaleY = escala.value }) {
                 Tarjeta(fondo = if (bien) Color(0xFF2EB67D).copy(alpha = 0.15f) else MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.5f)) {
                     Text(if (bien) "¡Correcto!" else "No era esa", fontWeight = FontWeight.Bold)
                     if (q.explicacion.isNotBlank()) Text(q.explicacion, style = MaterialTheme.typography.bodyMedium)
+                }
                 }
                 Spacer(Modifier.height(8.dp))
                 Button(
@@ -410,9 +445,16 @@ private fun PreguntaQuiz(q: Pregunta, numero: Int, total: Int, color: Color, key
 @Composable
 private fun ResultadoNivel(
     nivel: Nivel, pct: Int, aciertos: Int, nQuiz: Int, retosOk: Int, nRetos: Int, color: Color,
+    rachaNueva: Int? = null,
     repetir: () -> Unit, salir: () -> Unit,
 ) {
     val estrellas = Niveles.estrellasDe(pct)
+    val haptic = LocalHapticFeedback.current
+    LaunchedEffect(Unit) {
+        if (estrellas > 0) { Sonidos.victoria(); haptic.performHapticFeedback(HapticFeedbackType.LongPress) } else Sonidos.fallo()
+    }
+    Box(Modifier.fillMaxSize()) {
+    if (estrellas > 0) Confeti()
     Column(
         Modifier.fillMaxSize().padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -420,8 +462,10 @@ private fun ResultadoNivel(
     ) {
         Row {
             repeat(3) { i ->
-                Icon(Icons.Filled.Star, contentDescription = null, modifier = Modifier.size(56.dp),
-                    tint = if (i < estrellas) Color(0xFFFFC23D) else MaterialTheme.colorScheme.outlineVariant)
+                EstrellaAnimada(llena = i < estrellas, retraso = 250 + i * 300) {
+                    Icon(Icons.Filled.Star, contentDescription = null, modifier = Modifier.size(64.dp),
+                        tint = if (i < estrellas) Color(0xFFFFC23D) else MaterialTheme.colorScheme.outlineVariant)
+                }
             }
         }
         Spacer(Modifier.height(12.dp))
@@ -436,6 +480,16 @@ private fun ResultadoNivel(
         Text("Preguntas: $aciertos de $nQuiz", style = MaterialTheme.typography.bodyLarge)
         if (nRetos > 0) Text("Retos de código: $retosOk de $nRetos", style = MaterialTheme.typography.bodyLarge)
         Text("Puntaje: $pct %", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+        rachaNueva?.let {
+            Spacer(Modifier.height(12.dp))
+            Text(
+                "¡Racha de $it ${if (it == 1) "día" else "días"}! Vuelve mañana para no perderla.",
+                color = Color(0xFFFF8A3D),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+            )
+        }
         Spacer(Modifier.height(24.dp))
         Button(
             onClick = salir,
@@ -444,5 +498,6 @@ private fun ResultadoNivel(
         ) { Text("Volver al mapa") }
         Spacer(Modifier.height(8.dp))
         OutlinedButton(onClick = repetir, modifier = Modifier.fillMaxWidth()) { Text("Repetir el nivel") }
+    }
     }
 }

@@ -75,7 +75,20 @@ data class Reto(
     val soluciones: CodigoLenguajes = CodigoLenguajes(),
     val explicacion: String = "",
     val coderbyte: String = "",
+    /** "codigo" (función con casos) o "sql" (consulta sobre tablas de ejemplo). */
+    val tipo: String = "codigo",
+    val sqlSetup: String = "",
+    val sqlSolucion: String = "",
+    val sqlTablas: String = "",
+    val ordenImporta: Boolean = false,
 )
+
+/** Pregunta fallada que vuelve a salir a los 1, 3 y 7 días. */
+@Serializable
+data class ItemRepaso(val pregunta: Pregunta, val proxima: String, val paso: Int = 0)
+
+@Serializable
+data class ResultadoSimulacro(val fecha: String, val resueltos: Int, val total: Int, val minutos: Int, val retos: List<String> = emptyList())
 
 // ── Progreso guardado en Estado ──
 
@@ -130,6 +143,56 @@ object Niveles {
 
     fun siguiente(c: Curso, e: Estado): Nivel? =
         todos(c).firstOrNull { desbloqueado(c, e, it.id) && (e.niveles[it.id]?.estrellas ?: 0) == 0 }
+
+    // ── Repaso espaciado ──
+    private val INTERVALOS = listOf(1L, 3L, 7L)
+
+    fun repasosPendientes(e: Estado, hoy: LocalDate = LocalDate.now()) =
+        e.repasos.filter { it.proxima <= hoy.toString() }
+
+    fun agregarRepaso(ctx: Context, q: Pregunta) {
+        val manana = LocalDate.now().plusDays(1).toString()
+        Store.update(ctx) { e ->
+            if (e.repasos.any { it.pregunta.pregunta == q.pregunta }) e
+            else e.copy(repasos = e.repasos + ItemRepaso(q, manana, 0))
+        }
+    }
+
+    /** Acierto: pasa al siguiente intervalo (o sale del repaso tras 7 días). Fallo: vuelve mañana. */
+    fun responderRepaso(ctx: Context, item: ItemRepaso, ok: Boolean) {
+        val hoy = LocalDate.now()
+        Store.update(ctx) { e ->
+            val resto = e.repasos.filter { it.pregunta.pregunta != item.pregunta.pregunta }
+            val nuevo = when {
+                !ok -> item.copy(proxima = hoy.plusDays(1).toString(), paso = 0)
+                item.paso + 1 >= INTERVALOS.size -> null
+                else -> item.copy(proxima = hoy.plusDays(INTERVALOS[item.paso + 1]).toString(), paso = item.paso + 1)
+            }
+            val xp = if (ok) 5 else 0
+            e.copy(
+                repasos = resto + listOfNotNull(nuevo),
+                xp = e.xp + xp,
+                xpDias = if (xp > 0) e.xpDias + (hoy.toString() to ((e.xpDias[hoy.toString()] ?: 0) + xp)) else e.xpDias,
+            )
+        }
+    }
+
+    // ── Simulacro de prueba técnica ──
+    fun retosParaSimulacro(c: Curso): List<Reto> =
+        c.unidades.filter { it.id in setOf("u2", "u3", "u4", "u5") }.flatMap { u -> u.niveles.flatMap { it.retos } }
+            .filter { it.tipo == "codigo" && it.id != "intercalar_token" }
+
+    fun guardarSimulacro(ctx: Context, r: ResultadoSimulacro) {
+        val hoy = LocalDate.now().toString()
+        val xp = r.resueltos * 20
+        Store.update(ctx) { e ->
+            e.copy(
+                simulacros = (listOf(r) + e.simulacros).take(30),
+                xp = e.xp + xp,
+                xpDias = e.xpDias + (hoy to ((e.xpDias[hoy] ?: 0) + xp)),
+            )
+        }
+    }
 
     fun xpHoy(e: Estado, hoy: LocalDate = LocalDate.now()) = e.xpDias[hoy.toString()] ?: 0
 

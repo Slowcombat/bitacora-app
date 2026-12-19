@@ -121,6 +121,7 @@ object Store {
         _estado.value = nuevo
         guardar(nuevo)
         Scheduler.reprogramar(ctx)
+        co.julian.bitacora.widget.WidgetBitacora.actualizar(ctx)
     }
 
     fun editarEntrada(ctx: Context, fecha: String, cambio: (Entrada) -> Entrada) = update(ctx) { e ->

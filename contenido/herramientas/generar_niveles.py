@@ -518,7 +518,108 @@ nivel("u6n4", "Spring Boot y APIs REST", [
  q("¿Qué hace JpaRepository?", ["Dibuja pantallas", "Da métodos listos como save, findById y delete", "Compila el proyecto", "Crea la base de datos en la nube"], 1, "Spring genera la implementación de esos métodos por ti.")]),
 ]))
 
-data = dict(version=1, unidades=U)
+
+SQL_SETUP = """CREATE TABLE cliente (id INTEGER PRIMARY KEY, nombre TEXT, ciudad TEXT);
+CREATE TABLE pedido (id INTEGER PRIMARY KEY, cliente_id INTEGER, total INTEGER, fecha TEXT);
+INSERT INTO cliente VALUES (1,'Ana','Bogota'),(2,'Luis','Medellin'),(3,'Sofia','Bogota'),(4,'Carlos','Cali'),(5,'Valentina','Bogota');
+INSERT INTO pedido VALUES (1,1,50000,'2026-12-01'),(2,1,30000,'2026-12-03'),(3,2,120000,'2026-12-05'),(4,3,45000,'2026-12-07'),(5,2,15000,'2026-12-09'),(6,4,80000,'2026-12-10');"""
+
+SQL_TABLAS = """cliente (id, nombre, ciudad)
+ 1 Ana        Bogota
+ 2 Luis       Medellin
+ 3 Sofia      Bogota
+ 4 Carlos     Cali
+ 5 Valentina  Bogota
+
+pedido (id, cliente_id, total, fecha)
+ 1  1   50000  2026-12-01
+ 2  1   30000  2026-12-03
+ 3  2  120000  2026-12-05
+ 4  3   45000  2026-12-07
+ 5  2   15000  2026-12-09
+ 6  4   80000  2026-12-10"""
+
+def sql(id, titulo, enunciado, solucion, pista, explicacion, orden=False):
+    return dict(id=id, titulo=titulo, enunciado=enunciado, funcion="", params=[], retorno="", tests=[],
+                pista=pista, soluciones=dict(js=solucion, java="", python=""), explicacion=explicacion, coderbyte="",
+                tipo="sql", sqlSetup=SQL_SETUP, sqlSolucion=solucion, sqlTablas=SQL_TABLAS, ordenImporta=orden)
+
+RETOS_SQL = [
+ sql("sql_where", "Filtrar con WHERE", "Muestra el nombre de los clientes que viven en Bogota.",
+     "SELECT nombre FROM cliente WHERE ciudad = 'Bogota';",
+     "SELECT columna FROM tabla WHERE condición. El texto va entre comillas simples.",
+     "WHERE filtra filas antes de mostrarlas. Los textos se comparan entre comillas simples."),
+ sql("sql_join", "Unir tablas con JOIN", "Muestra el nombre del cliente y el total de cada pedido, del pedido más caro al más barato.",
+     "SELECT c.nombre, p.total FROM pedido p JOIN cliente c ON c.id = p.cliente_id ORDER BY p.total DESC;",
+     "Une pedido con cliente usando ON c.id = p.cliente_id y ordena con ORDER BY p.total DESC.",
+     "JOIN junta cada pedido con su cliente a través de la llave cliente_id. Los alias (c, p) acortan la consulta.", orden=True),
+ sql("sql_group", "Sumar por grupo", "Muestra el nombre de cada cliente que tenga pedidos y la suma de sus pedidos.",
+     "SELECT c.nombre, SUM(p.total) FROM cliente c JOIN pedido p ON p.cliente_id = c.id GROUP BY c.id, c.nombre;",
+     "JOIN entre las dos tablas, SUM(p.total) y GROUP BY por cliente.",
+     "GROUP BY junta las filas de cada cliente y SUM suma sus totales. Toda columna del SELECT que no esté en una función de agregación debe ir en el GROUP BY."),
+ sql("sql_left", "Clientes sin pedidos", "Muestra el nombre de los clientes que no tienen ningún pedido.",
+     "SELECT c.nombre FROM cliente c LEFT JOIN pedido p ON p.cliente_id = c.id WHERE p.id IS NULL;",
+     "LEFT JOIN conserva todos los clientes; los que no tienen pedido quedan con p.id en NULL.",
+     "Es un patrón clásico de prueba técnica: LEFT JOIN más WHERE ... IS NULL encuentra lo que no tiene pareja. Con = NULL no funciona: se escribe IS NULL."),
+ sql("sql_having", "Filtrar grupos con HAVING", "Muestra el nombre de los clientes con más de un pedido y cuántos pedidos tienen.",
+     "SELECT c.nombre, COUNT(*) FROM cliente c JOIN pedido p ON p.cliente_id = c.id GROUP BY c.id, c.nombre HAVING COUNT(*) > 1;",
+     "Agrupa por cliente, cuenta con COUNT(*) y filtra los grupos con HAVING.",
+     "WHERE filtra filas antes de agrupar; HAVING filtra los grupos ya formados, por eso la condición sobre COUNT(*) va en HAVING."),
+]
+
+# Los retos SQL van en el nivel de SQL
+for u in U:
+    for n in u["niveles"]:
+        if n["id"] == "u6n3":
+            n["retos"] = RETOS_SQL
+
+U.append(dict(id="u7", titulo="Inglés técnico", descripcion="El inglés que necesitas para leer enunciados, entender errores y presentarte en una entrevista.", color="#FF8A3D", niveles=[
+nivel("u7n1", "Vocabulario de programación", [
+    t("Palabras que vas a oír todos los días", "bug: error en el código · fix: arreglar · feature: funcionalidad nueva · deploy: publicar en un servidor · branch: rama · merge: unir ramas · pull request: solicitud para revisar y unir tu código · requirement: requisito · deadline: fecha límite."),
+    t("Cómo aprenderlas", "Agrégalas a Anki con una frase de ejemplo, no sola: \"I fixed a bug in the login\". Repasa 10 minutos al día; en la moto puedes escuchar podcasts de tecnología en inglés lento."),
+], [v("Vocabulario de programación en inglés", "vocabulario ingles para programadores español"),
+    v("Inglés técnico para desarrolladores", "ingles tecnico para desarrolladores principiantes")],
+[q("¿Qué es un bug?", ["Una funcionalidad nueva", "Un error en el programa", "Una rama de Git", "Un servidor"], 1, "bug = error o falla."),
+ q("\"I opened a pull request\" significa…", ["Abrí una solicitud para que revisen y unan mi código", "Borré una rama", "Publiqué la app", "Pedí vacaciones"], 0, "Un pull request propone unir tus cambios a la rama principal."),
+ q("¿Qué significa deploy?", ["Diseñar", "Publicar la aplicación en un servidor", "Probar", "Borrar"], 1, "deploy = desplegar o publicar."),
+ q("\"The deadline is on Friday\" significa…", ["La reunión es el viernes", "La fecha límite es el viernes", "El viernes es festivo", "El error es del viernes"], 1, "deadline = fecha límite."),
+ q("¿Cuál es la traducción de feature?", ["Error", "Funcionalidad", "Prueba", "Rama"], 1, "feature = característica o funcionalidad.")]),
+
+nivel("u7n2", "Leer errores en inglés", [
+    t("Los errores te dicen qué pasó", "Lee el mensaje despacio: casi siempre dice el tipo de error, el archivo y la línea. Busca la palabra clave del mensaje y tradúcela."),
+    t("Errores comunes", "NullPointerException (Java): usaste un objeto que es null. undefined is not a function (JavaScript): llamaste algo que no es una función, a menudo por un nombre mal escrito. cannot find symbol (Java): una variable o método no existe o tiene otro nombre. index out of bounds / out of range: pediste una posición que no existe. SyntaxError: unexpected token: falta o sobra un símbolo, como ) o }."),
+], [v("Cómo leer errores de programación", "como leer mensajes de error programacion principiantes"),
+    v("Errores comunes en Java", "errores comunes java principiantes NullPointerException")],
+[q("\"ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5\" significa…", ["El arreglo está vacío", "Pediste la posición 5 de un arreglo que va de 0 a 4", "Falta un punto y coma", "El 5 es negativo"], 1, "Con longitud 5, los índices válidos van de 0 a 4."),
+ q("\"cannot find symbol: variable totl\" en Java indica…", ["Que totl no existe; probablemente escribiste mal total", "Que no hay memoria", "Que el método es estático", "Que hay un ciclo infinito"], 0, "Es un error de nombre: revisa cómo se llama la variable."),
+ q("\"SyntaxError: Unexpected token '}'\" suele significar…", ["Que sobra o falta un símbolo cerca de esa llave", "Que el número es muy grande", "Que no hay internet", "Que la función está bien"], 0, "Revisa que cada { tenga su } y cada ( su )."),
+ q("\"TypeError: undefined is not a function\" en JavaScript…", ["Llamaste como función algo que no lo es, por ejemplo un nombre mal escrito", "Dividiste entre 0", "El arreglo está ordenado", "Falta inglés"], 0, "Pasa mucho con métodos mal escritos, como lenght en vez de length."),
+ q("NullPointerException en Java ocurre cuando…", ["Usas un objeto que vale null", "Un número es negativo", "Un String está vacío siempre", "Hay dos clases"], 0, "Inicializa el objeto antes de usarlo o revisa si es null.")]),
+
+nivel("u7n3", "Frases para la entrevista", [
+    t("Preséntate en 4 frases", "Plantilla: \"Hi, my name is Julian. I'm a systems engineering student in my last year at Politécnico Grancolombiano. I have built backend projects with Java, Spring Boot and MySQL. I'm looking for my first role as a developer, where I can keep learning.\" Apréndela de memoria y practícala en voz alta."),
+    t("Frases que te salvan", "\"Could you repeat that, please?\" (¿Podría repetirlo?) · \"Could you speak a little slower?\" (¿Podría hablar más despacio?) · \"Let me think for a moment.\" (Déjeme pensarlo un momento.) · \"I'm not sure, but I would…\" (No estoy seguro, pero haría…)."),
+    t("Hablar de tus proyectos", "\"I worked on a REST API with Spring Boot.\" · \"I used the Factory pattern to create products.\" · \"I'm currently learning SQL and data structures.\" Usa pasado (worked, built, used) para lo que hiciste y presente continuo (I'm learning) para lo que estás aprendiendo."),
+], [v("Tell me about yourself: respuesta para principiantes", "tell me about yourself respuesta ingles principiantes español"),
+    v("Frases en inglés para entrevistas de trabajo", "frases en ingles para entrevista de trabajo tecnologia")],
+[q("Si no entendiste la pregunta, dices…", ["Could you repeat that, please?", "I repeat you", "Say again me", "No understand"], 0, "Es la forma natural y amable de pedir que repitan."),
+ q("¿Cómo dices \"Trabajé en una API REST\"?", ["I work in a REST API yesterday", "I worked on a REST API", "I am work a REST API", "I working REST API"], 1, "Pasado simple: worked."),
+ q("\"I'm currently learning Spring Boot\" significa…", ["Ya terminé Spring Boot", "Actualmente estoy aprendiendo Spring Boot", "No me gusta Spring Boot", "Enseño Spring Boot"], 1, "currently = actualmente; I'm learning = estoy aprendiendo."),
+ q("Para ganar tiempo antes de responder, dices…", ["Let me think for a moment", "Stop", "I don't know nothing", "Next question"], 0, "Es normal y bien visto pensar antes de responder."),
+ q("¿Qué frase usas para presentarte como estudiante?", ["I'm a systems engineering student", "I'm study engineer", "I student of systems", "I am students"], 0, "I'm a ... student.")]),
+
+nivel("u7n4", "Enunciados de retos", [
+    t("Frases típicas de Coderbyte y HackerRank", "\"return the string\": devuelve la cadena · \"ignore punctuation\": ignora la puntuación · \"if there are two or more words that are the same length, return the first one\": si hay empate, devuelve la primera · \"the input will never be empty\": la entrada nunca estará vacía · \"separated by a colon\": separados por dos puntos · \"assume\": supón."),
+    t("Si dudas, mira los ejemplos", "Los ejemplos (Input / Output) no se traducen mal. Si el enunciado no te queda claro, deduce la regla comparando la entrada con la salida."),
+], [v("Inglés para leer problemas de programación", "ingles para leer problemas de programacion hackerrank")],
+[q("\"Return the largest word in the string\" pide…", ["Devolver la palabra más larga", "Devolver la palabra más corta", "Contar las palabras", "Invertir la frase"], 0, "largest = más grande, aquí la más larga."),
+ q("\"The input will always be a positive integer\" significa…", ["La entrada puede ser negativa", "La entrada siempre será un entero positivo", "La entrada es un texto", "No hay entrada"], 1, "always = siempre; integer = entero."),
+ q("\"Separate the hours and minutes with a colon\" pide usar…", [";", ":", ",", "."], 1, "colon = dos puntos; semicolon = punto y coma."),
+ q("\"Ignore punctuation\" significa…", ["Cuenta los signos", "No tengas en cuenta los signos de puntuación", "Borra las letras", "Usa mayúsculas"], 1, "ignore = ignorar; punctuation = puntuación."),
+ q("\"If two words have the same length, return the first one\" quiere decir…", ["Devuelve la última", "Si hay empate, devuelve la primera", "Devuelve las dos", "Devuelve null"], 1, "same length = misma longitud; the first one = la primera.")]),
+]))
+
+data = dict(version=2, unidades=U)
 json.dump(data, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 n_niv = sum(len(u["niveles"]) for u in U)
 n_ret = sum(len(n["retos"]) for u in U for n in u["niveles"])

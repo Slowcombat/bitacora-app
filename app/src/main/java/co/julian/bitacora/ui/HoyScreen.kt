@@ -23,6 +23,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,7 +51,9 @@ fun HoyScreen(
     setFecha: (LocalDate) -> Unit,
     irAHorario: () -> Unit,
     irAExamen: () -> Unit,
+    irAEjercicio: () -> Unit = {},
 ) {
+    var verTodo by rememberSaveable { mutableStateOf(false) }
     val ctx = LocalContext.current
     val k = fecha.toString()
     val p = Logica.plantilla(e, fecha)
@@ -84,6 +87,9 @@ fun HoyScreen(
             }
         }
         item { NavegadorFecha(fecha, setFecha) }
+        item { TarjetaAhora(e, fecha, p, irAAprender = irAExamen, irAEjercicio = irAEjercicio) }
+
+        if (verTodo) {
 
         e.planRemoto?.takeIf { it.mensaje.isNotBlank() && fecha == hoy }?.let { plan ->
             item {
@@ -142,6 +148,8 @@ fun HoyScreen(
 
         item { TarjetaCompetenciasSemana(e, fecha) }
 
+        }
+
         item {
             val c = LocalColoresTipo.current
             val pts = Logica.puntaje(e, fecha)
@@ -195,6 +203,13 @@ fun HoyScreen(
             }
         }
 
+        item {
+            OutlinedButton(onClick = { verTodo = !verTodo }, modifier = Modifier.fillMaxWidth()) {
+                Text(if (verTodo) "Mostrar menos" else "Ver el día completo: lección, estudio, sueño y agenda")
+            }
+        }
+
+        if (verTodo) {
         item {
             var nota by remember(k) { mutableStateOf(en.nota) }
             Tarjeta("Estudio") {
@@ -268,6 +283,7 @@ fun HoyScreen(
                 }
                 Column { p.bloques.forEach { FilaBloque(it) } }
             }
+        }
         }
     }
 }

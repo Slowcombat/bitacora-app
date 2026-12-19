@@ -1,6 +1,6 @@
 import json, subprocess, os, tempfile, sys
 d = json.load(open("niveles.json", encoding="utf-8"))
-retos = [r for u in d["unidades"] for n in u["niveles"] for r in n["retos"]]
+retos = [r for u in d["unidades"] for n in u["niveles"] for r in n["retos"] if r.get("tipo", "codigo") != "sql"]
 def norm(x):
     if isinstance(x, bool): return "true" if x else "false"
     return str(x)

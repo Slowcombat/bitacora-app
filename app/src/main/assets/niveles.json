@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "unidades": [
   {
    "id": "u1",
@@ -2895,7 +2895,118 @@
        "explicacion": "Ese es el orden en que se escribe una consulta."
       }
      ],
-     "retos": []
+     "retos": [
+      {
+       "id": "sql_where",
+       "titulo": "Filtrar con WHERE",
+       "enunciado": "Muestra el nombre de los clientes que viven en Bogota.",
+       "funcion": "",
+       "params": [],
+       "retorno": "",
+       "tests": [],
+       "pista": "SELECT columna FROM tabla WHERE condición. El texto va entre comillas simples.",
+       "soluciones": {
+        "js": "SELECT nombre FROM cliente WHERE ciudad = 'Bogota';",
+        "java": "",
+        "python": ""
+       },
+       "explicacion": "WHERE filtra filas antes de mostrarlas. Los textos se comparan entre comillas simples.",
+       "coderbyte": "",
+       "tipo": "sql",
+       "sqlSetup": "CREATE TABLE cliente (id INTEGER PRIMARY KEY, nombre TEXT, ciudad TEXT);\nCREATE TABLE pedido (id INTEGER PRIMARY KEY, cliente_id INTEGER, total INTEGER, fecha TEXT);\nINSERT INTO cliente VALUES (1,'Ana','Bogota'),(2,'Luis','Medellin'),(3,'Sofia','Bogota'),(4,'Carlos','Cali'),(5,'Valentina','Bogota');\nINSERT INTO pedido VALUES (1,1,50000,'2026-12-01'),(2,1,30000,'2026-12-03'),(3,2,120000,'2026-12-05'),(4,3,45000,'2026-12-07'),(5,2,15000,'2026-12-09'),(6,4,80000,'2026-12-10');",
+       "sqlSolucion": "SELECT nombre FROM cliente WHERE ciudad = 'Bogota';",
+       "sqlTablas": "cliente (id, nombre, ciudad)\n 1 Ana        Bogota\n 2 Luis       Medellin\n 3 Sofia      Bogota\n 4 Carlos     Cali\n 5 Valentina  Bogota\n\npedido (id, cliente_id, total, fecha)\n 1  1   50000  2026-12-01\n 2  1   30000  2026-12-03\n 3  2  120000  2026-12-05\n 4  3   45000  2026-12-07\n 5  2   15000  2026-12-09\n 6  4   80000  2026-12-10",
+       "ordenImporta": false
+      },
+      {
+       "id": "sql_join",
+       "titulo": "Unir tablas con JOIN",
+       "enunciado": "Muestra el nombre del cliente y el total de cada pedido, del pedido más caro al más barato.",
+       "funcion": "",
+       "params": [],
+       "retorno": "",
+       "tests": [],
+       "pista": "Une pedido con cliente usando ON c.id = p.cliente_id y ordena con ORDER BY p.total DESC.",
+       "soluciones": {
+        "js": "SELECT c.nombre, p.total FROM pedido p JOIN cliente c ON c.id = p.cliente_id ORDER BY p.total DESC;",
+        "java": "",
+        "python": ""
+       },
+       "explicacion": "JOIN junta cada pedido con su cliente a través de la llave cliente_id. Los alias (c, p) acortan la consulta.",
+       "coderbyte": "",
+       "tipo": "sql",
+       "sqlSetup": "CREATE TABLE cliente (id INTEGER PRIMARY KEY, nombre TEXT, ciudad TEXT);\nCREATE TABLE pedido (id INTEGER PRIMARY KEY, cliente_id INTEGER, total INTEGER, fecha TEXT);\nINSERT INTO cliente VALUES (1,'Ana','Bogota'),(2,'Luis','Medellin'),(3,'Sofia','Bogota'),(4,'Carlos','Cali'),(5,'Valentina','Bogota');\nINSERT INTO pedido VALUES (1,1,50000,'2026-12-01'),(2,1,30000,'2026-12-03'),(3,2,120000,'2026-12-05'),(4,3,45000,'2026-12-07'),(5,2,15000,'2026-12-09'),(6,4,80000,'2026-12-10');",
+       "sqlSolucion": "SELECT c.nombre, p.total FROM pedido p JOIN cliente c ON c.id = p.cliente_id ORDER BY p.total DESC;",
+       "sqlTablas": "cliente (id, nombre, ciudad)\n 1 Ana        Bogota\n 2 Luis       Medellin\n 3 Sofia      Bogota\n 4 Carlos     Cali\n 5 Valentina  Bogota\n\npedido (id, cliente_id, total, fecha)\n 1  1   50000  2026-12-01\n 2  1   30000  2026-12-03\n 3  2  120000  2026-12-05\n 4  3   45000  2026-12-07\n 5  2   15000  2026-12-09\n 6  4   80000  2026-12-10",
+       "ordenImporta": true
+      },
+      {
+       "id": "sql_group",
+       "titulo": "Sumar por grupo",
+       "enunciado": "Muestra el nombre de cada cliente que tenga pedidos y la suma de sus pedidos.",
+       "funcion": "",
+       "params": [],
+       "retorno": "",
+       "tests": [],
+       "pista": "JOIN entre las dos tablas, SUM(p.total) y GROUP BY por cliente.",
+       "soluciones": {
+        "js": "SELECT c.nombre, SUM(p.total) FROM cliente c JOIN pedido p ON p.cliente_id = c.id GROUP BY c.id, c.nombre;",
+        "java": "",
+        "python": ""
+       },
+       "explicacion": "GROUP BY junta las filas de cada cliente y SUM suma sus totales. Toda columna del SELECT que no esté en una función de agregación debe ir en el GROUP BY.",
+       "coderbyte": "",
+       "tipo": "sql",
+       "sqlSetup": "CREATE TABLE cliente (id INTEGER PRIMARY KEY, nombre TEXT, ciudad TEXT);\nCREATE TABLE pedido (id INTEGER PRIMARY KEY, cliente_id INTEGER, total INTEGER, fecha TEXT);\nINSERT INTO cliente VALUES (1,'Ana','Bogota'),(2,'Luis','Medellin'),(3,'Sofia','Bogota'),(4,'Carlos','Cali'),(5,'Valentina','Bogota');\nINSERT INTO pedido VALUES (1,1,50000,'2026-12-01'),(2,1,30000,'2026-12-03'),(3,2,120000,'2026-12-05'),(4,3,45000,'2026-12-07'),(5,2,15000,'2026-12-09'),(6,4,80000,'2026-12-10');",
+       "sqlSolucion": "SELECT c.nombre, SUM(p.total) FROM cliente c JOIN pedido p ON p.cliente_id = c.id GROUP BY c.id, c.nombre;",
+       "sqlTablas": "cliente (id, nombre, ciudad)\n 1 Ana        Bogota\n 2 Luis       Medellin\n 3 Sofia      Bogota\n 4 Carlos     Cali\n 5 Valentina  Bogota\n\npedido (id, cliente_id, total, fecha)\n 1  1   50000  2026-12-01\n 2  1   30000  2026-12-03\n 3  2  120000  2026-12-05\n 4  3   45000  2026-12-07\n 5  2   15000  2026-12-09\n 6  4   80000  2026-12-10",
+       "ordenImporta": false
+      },
+      {
+       "id": "sql_left",
+       "titulo": "Clientes sin pedidos",
+       "enunciado": "Muestra el nombre de los clientes que no tienen ningún pedido.",
+       "funcion": "",
+       "params": [],
+       "retorno": "",
+       "tests": [],
+       "pista": "LEFT JOIN conserva todos los clientes; los que no tienen pedido quedan con p.id en NULL.",
+       "soluciones": {
+        "js": "SELECT c.nombre FROM cliente c LEFT JOIN pedido p ON p.cliente_id = c.id WHERE p.id IS NULL;",
+        "java": "",
+        "python": ""
+       },
+       "explicacion": "Es un patrón clásico de prueba técnica: LEFT JOIN más WHERE ... IS NULL encuentra lo que no tiene pareja. Con = NULL no funciona: se escribe IS NULL.",
+       "coderbyte": "",
+       "tipo": "sql",
+       "sqlSetup": "CREATE TABLE cliente (id INTEGER PRIMARY KEY, nombre TEXT, ciudad TEXT);\nCREATE TABLE pedido (id INTEGER PRIMARY KEY, cliente_id INTEGER, total INTEGER, fecha TEXT);\nINSERT INTO cliente VALUES (1,'Ana','Bogota'),(2,'Luis','Medellin'),(3,'Sofia','Bogota'),(4,'Carlos','Cali'),(5,'Valentina','Bogota');\nINSERT INTO pedido VALUES (1,1,50000,'2026-12-01'),(2,1,30000,'2026-12-03'),(3,2,120000,'2026-12-05'),(4,3,45000,'2026-12-07'),(5,2,15000,'2026-12-09'),(6,4,80000,'2026-12-10');",
+       "sqlSolucion": "SELECT c.nombre FROM cliente c LEFT JOIN pedido p ON p.cliente_id = c.id WHERE p.id IS NULL;",
+       "sqlTablas": "cliente (id, nombre, ciudad)\n 1 Ana        Bogota\n 2 Luis       Medellin\n 3 Sofia      Bogota\n 4 Carlos     Cali\n 5 Valentina  Bogota\n\npedido (id, cliente_id, total, fecha)\n 1  1   50000  2026-12-01\n 2  1   30000  2026-12-03\n 3  2  120000  2026-12-05\n 4  3   45000  2026-12-07\n 5  2   15000  2026-12-09\n 6  4   80000  2026-12-10",
+       "ordenImporta": false
+      },
+      {
+       "id": "sql_having",
+       "titulo": "Filtrar grupos con HAVING",
+       "enunciado": "Muestra el nombre de los clientes con más de un pedido y cuántos pedidos tienen.",
+       "funcion": "",
+       "params": [],
+       "retorno": "",
+       "tests": [],
+       "pista": "Agrupa por cliente, cuenta con COUNT(*) y filtra los grupos con HAVING.",
+       "soluciones": {
+        "js": "SELECT c.nombre, COUNT(*) FROM cliente c JOIN pedido p ON p.cliente_id = c.id GROUP BY c.id, c.nombre HAVING COUNT(*) > 1;",
+        "java": "",
+        "python": ""
+       },
+       "explicacion": "WHERE filtra filas antes de agrupar; HAVING filtra los grupos ya formados, por eso la condición sobre COUNT(*) va en HAVING.",
+       "coderbyte": "",
+       "tipo": "sql",
+       "sqlSetup": "CREATE TABLE cliente (id INTEGER PRIMARY KEY, nombre TEXT, ciudad TEXT);\nCREATE TABLE pedido (id INTEGER PRIMARY KEY, cliente_id INTEGER, total INTEGER, fecha TEXT);\nINSERT INTO cliente VALUES (1,'Ana','Bogota'),(2,'Luis','Medellin'),(3,'Sofia','Bogota'),(4,'Carlos','Cali'),(5,'Valentina','Bogota');\nINSERT INTO pedido VALUES (1,1,50000,'2026-12-01'),(2,1,30000,'2026-12-03'),(3,2,120000,'2026-12-05'),(4,3,45000,'2026-12-07'),(5,2,15000,'2026-12-09'),(6,4,80000,'2026-12-10');",
+       "sqlSolucion": "SELECT c.nombre, COUNT(*) FROM cliente c JOIN pedido p ON p.cliente_id = c.id GROUP BY c.id, c.nombre HAVING COUNT(*) > 1;",
+       "sqlTablas": "cliente (id, nombre, ciudad)\n 1 Ana        Bogota\n 2 Luis       Medellin\n 3 Sofia      Bogota\n 4 Carlos     Cali\n 5 Valentina  Bogota\n\npedido (id, cliente_id, total, fecha)\n 1  1   50000  2026-12-01\n 2  1   30000  2026-12-03\n 3  2  120000  2026-12-05\n 4  3   45000  2026-12-07\n 5  2   15000  2026-12-09\n 6  4   80000  2026-12-10",
+       "ordenImporta": false
+      }
+     ]
     },
     {
      "id": "u6n4",
@@ -2985,6 +3096,382 @@
        ],
        "correcta": 1,
        "explicacion": "Spring genera la implementación de esos métodos por ti."
+      }
+     ],
+     "retos": []
+    }
+   ]
+  },
+  {
+   "id": "u7",
+   "titulo": "Inglés técnico",
+   "descripcion": "El inglés que necesitas para leer enunciados, entender errores y presentarte en una entrevista.",
+   "color": "#FF8A3D",
+   "niveles": [
+    {
+     "id": "u7n1",
+     "titulo": "Vocabulario de programación",
+     "teoria": [
+      {
+       "titulo": "Palabras que vas a oír todos los días",
+       "texto": "bug: error en el código · fix: arreglar · feature: funcionalidad nueva · deploy: publicar en un servidor · branch: rama · merge: unir ramas · pull request: solicitud para revisar y unir tu código · requirement: requisito · deadline: fecha límite."
+      },
+      {
+       "titulo": "Cómo aprenderlas",
+       "texto": "Agrégalas a Anki con una frase de ejemplo, no sola: \"I fixed a bug in the login\". Repasa 10 minutos al día; en la moto puedes escuchar podcasts de tecnología en inglés lento."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Vocabulario de programación en inglés",
+       "busqueda": "vocabulario ingles para programadores español"
+      },
+      {
+       "titulo": "Inglés técnico para desarrolladores",
+       "busqueda": "ingles tecnico para desarrolladores principiantes"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "¿Qué es un bug?",
+       "codigo": "",
+       "opciones": [
+        "Una funcionalidad nueva",
+        "Un error en el programa",
+        "Una rama de Git",
+        "Un servidor"
+       ],
+       "correcta": 1,
+       "explicacion": "bug = error o falla."
+      },
+      {
+       "tema": "",
+       "pregunta": "\"I opened a pull request\" significa…",
+       "codigo": "",
+       "opciones": [
+        "Abrí una solicitud para que revisen y unan mi código",
+        "Borré una rama",
+        "Publiqué la app",
+        "Pedí vacaciones"
+       ],
+       "correcta": 0,
+       "explicacion": "Un pull request propone unir tus cambios a la rama principal."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Qué significa deploy?",
+       "codigo": "",
+       "opciones": [
+        "Diseñar",
+        "Publicar la aplicación en un servidor",
+        "Probar",
+        "Borrar"
+       ],
+       "correcta": 1,
+       "explicacion": "deploy = desplegar o publicar."
+      },
+      {
+       "tema": "",
+       "pregunta": "\"The deadline is on Friday\" significa…",
+       "codigo": "",
+       "opciones": [
+        "La reunión es el viernes",
+        "La fecha límite es el viernes",
+        "El viernes es festivo",
+        "El error es del viernes"
+       ],
+       "correcta": 1,
+       "explicacion": "deadline = fecha límite."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Cuál es la traducción de feature?",
+       "codigo": "",
+       "opciones": [
+        "Error",
+        "Funcionalidad",
+        "Prueba",
+        "Rama"
+       ],
+       "correcta": 1,
+       "explicacion": "feature = característica o funcionalidad."
+      }
+     ],
+     "retos": []
+    },
+    {
+     "id": "u7n2",
+     "titulo": "Leer errores en inglés",
+     "teoria": [
+      {
+       "titulo": "Los errores te dicen qué pasó",
+       "texto": "Lee el mensaje despacio: casi siempre dice el tipo de error, el archivo y la línea. Busca la palabra clave del mensaje y tradúcela."
+      },
+      {
+       "titulo": "Errores comunes",
+       "texto": "NullPointerException (Java): usaste un objeto que es null. undefined is not a function (JavaScript): llamaste algo que no es una función, a menudo por un nombre mal escrito. cannot find symbol (Java): una variable o método no existe o tiene otro nombre. index out of bounds / out of range: pediste una posición que no existe. SyntaxError: unexpected token: falta o sobra un símbolo, como ) o }."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Cómo leer errores de programación",
+       "busqueda": "como leer mensajes de error programacion principiantes"
+      },
+      {
+       "titulo": "Errores comunes en Java",
+       "busqueda": "errores comunes java principiantes NullPointerException"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "\"ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5\" significa…",
+       "codigo": "",
+       "opciones": [
+        "El arreglo está vacío",
+        "Pediste la posición 5 de un arreglo que va de 0 a 4",
+        "Falta un punto y coma",
+        "El 5 es negativo"
+       ],
+       "correcta": 1,
+       "explicacion": "Con longitud 5, los índices válidos van de 0 a 4."
+      },
+      {
+       "tema": "",
+       "pregunta": "\"cannot find symbol: variable totl\" en Java indica…",
+       "codigo": "",
+       "opciones": [
+        "Que totl no existe; probablemente escribiste mal total",
+        "Que no hay memoria",
+        "Que el método es estático",
+        "Que hay un ciclo infinito"
+       ],
+       "correcta": 0,
+       "explicacion": "Es un error de nombre: revisa cómo se llama la variable."
+      },
+      {
+       "tema": "",
+       "pregunta": "\"SyntaxError: Unexpected token '}'\" suele significar…",
+       "codigo": "",
+       "opciones": [
+        "Que sobra o falta un símbolo cerca de esa llave",
+        "Que el número es muy grande",
+        "Que no hay internet",
+        "Que la función está bien"
+       ],
+       "correcta": 0,
+       "explicacion": "Revisa que cada { tenga su } y cada ( su )."
+      },
+      {
+       "tema": "",
+       "pregunta": "\"TypeError: undefined is not a function\" en JavaScript…",
+       "codigo": "",
+       "opciones": [
+        "Llamaste como función algo que no lo es, por ejemplo un nombre mal escrito",
+        "Dividiste entre 0",
+        "El arreglo está ordenado",
+        "Falta inglés"
+       ],
+       "correcta": 0,
+       "explicacion": "Pasa mucho con métodos mal escritos, como lenght en vez de length."
+      },
+      {
+       "tema": "",
+       "pregunta": "NullPointerException en Java ocurre cuando…",
+       "codigo": "",
+       "opciones": [
+        "Usas un objeto que vale null",
+        "Un número es negativo",
+        "Un String está vacío siempre",
+        "Hay dos clases"
+       ],
+       "correcta": 0,
+       "explicacion": "Inicializa el objeto antes de usarlo o revisa si es null."
+      }
+     ],
+     "retos": []
+    },
+    {
+     "id": "u7n3",
+     "titulo": "Frases para la entrevista",
+     "teoria": [
+      {
+       "titulo": "Preséntate en 4 frases",
+       "texto": "Plantilla: \"Hi, my name is Julian. I'm a systems engineering student in my last year at Politécnico Grancolombiano. I have built backend projects with Java, Spring Boot and MySQL. I'm looking for my first role as a developer, where I can keep learning.\" Apréndela de memoria y practícala en voz alta."
+      },
+      {
+       "titulo": "Frases que te salvan",
+       "texto": "\"Could you repeat that, please?\" (¿Podría repetirlo?) · \"Could you speak a little slower?\" (¿Podría hablar más despacio?) · \"Let me think for a moment.\" (Déjeme pensarlo un momento.) · \"I'm not sure, but I would…\" (No estoy seguro, pero haría…)."
+      },
+      {
+       "titulo": "Hablar de tus proyectos",
+       "texto": "\"I worked on a REST API with Spring Boot.\" · \"I used the Factory pattern to create products.\" · \"I'm currently learning SQL and data structures.\" Usa pasado (worked, built, used) para lo que hiciste y presente continuo (I'm learning) para lo que estás aprendiendo."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Tell me about yourself: respuesta para principiantes",
+       "busqueda": "tell me about yourself respuesta ingles principiantes español"
+      },
+      {
+       "titulo": "Frases en inglés para entrevistas de trabajo",
+       "busqueda": "frases en ingles para entrevista de trabajo tecnologia"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "Si no entendiste la pregunta, dices…",
+       "codigo": "",
+       "opciones": [
+        "Could you repeat that, please?",
+        "I repeat you",
+        "Say again me",
+        "No understand"
+       ],
+       "correcta": 0,
+       "explicacion": "Es la forma natural y amable de pedir que repitan."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Cómo dices \"Trabajé en una API REST\"?",
+       "codigo": "",
+       "opciones": [
+        "I work in a REST API yesterday",
+        "I worked on a REST API",
+        "I am work a REST API",
+        "I working REST API"
+       ],
+       "correcta": 1,
+       "explicacion": "Pasado simple: worked."
+      },
+      {
+       "tema": "",
+       "pregunta": "\"I'm currently learning Spring Boot\" significa…",
+       "codigo": "",
+       "opciones": [
+        "Ya terminé Spring Boot",
+        "Actualmente estoy aprendiendo Spring Boot",
+        "No me gusta Spring Boot",
+        "Enseño Spring Boot"
+       ],
+       "correcta": 1,
+       "explicacion": "currently = actualmente; I'm learning = estoy aprendiendo."
+      },
+      {
+       "tema": "",
+       "pregunta": "Para ganar tiempo antes de responder, dices…",
+       "codigo": "",
+       "opciones": [
+        "Let me think for a moment",
+        "Stop",
+        "I don't know nothing",
+        "Next question"
+       ],
+       "correcta": 0,
+       "explicacion": "Es normal y bien visto pensar antes de responder."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Qué frase usas para presentarte como estudiante?",
+       "codigo": "",
+       "opciones": [
+        "I'm a systems engineering student",
+        "I'm study engineer",
+        "I student of systems",
+        "I am students"
+       ],
+       "correcta": 0,
+       "explicacion": "I'm a ... student."
+      }
+     ],
+     "retos": []
+    },
+    {
+     "id": "u7n4",
+     "titulo": "Enunciados de retos",
+     "teoria": [
+      {
+       "titulo": "Frases típicas de Coderbyte y HackerRank",
+       "texto": "\"return the string\": devuelve la cadena · \"ignore punctuation\": ignora la puntuación · \"if there are two or more words that are the same length, return the first one\": si hay empate, devuelve la primera · \"the input will never be empty\": la entrada nunca estará vacía · \"separated by a colon\": separados por dos puntos · \"assume\": supón."
+      },
+      {
+       "titulo": "Si dudas, mira los ejemplos",
+       "texto": "Los ejemplos (Input / Output) no se traducen mal. Si el enunciado no te queda claro, deduce la regla comparando la entrada con la salida."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Inglés para leer problemas de programación",
+       "busqueda": "ingles para leer problemas de programacion hackerrank"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "\"Return the largest word in the string\" pide…",
+       "codigo": "",
+       "opciones": [
+        "Devolver la palabra más larga",
+        "Devolver la palabra más corta",
+        "Contar las palabras",
+        "Invertir la frase"
+       ],
+       "correcta": 0,
+       "explicacion": "largest = más grande, aquí la más larga."
+      },
+      {
+       "tema": "",
+       "pregunta": "\"The input will always be a positive integer\" significa…",
+       "codigo": "",
+       "opciones": [
+        "La entrada puede ser negativa",
+        "La entrada siempre será un entero positivo",
+        "La entrada es un texto",
+        "No hay entrada"
+       ],
+       "correcta": 1,
+       "explicacion": "always = siempre; integer = entero."
+      },
+      {
+       "tema": "",
+       "pregunta": "\"Separate the hours and minutes with a colon\" pide usar…",
+       "codigo": "",
+       "opciones": [
+        ";",
+        ":",
+        ",",
+        "."
+       ],
+       "correcta": 1,
+       "explicacion": "colon = dos puntos; semicolon = punto y coma."
+      },
+      {
+       "tema": "",
+       "pregunta": "\"Ignore punctuation\" significa…",
+       "codigo": "",
+       "opciones": [
+        "Cuenta los signos",
+        "No tengas en cuenta los signos de puntuación",
+        "Borra las letras",
+        "Usa mayúsculas"
+       ],
+       "correcta": 1,
+       "explicacion": "ignore = ignorar; punctuation = puntuación."
+      },
+      {
+       "tema": "",
+       "pregunta": "\"If two words have the same length, return the first one\" quiere decir…",
+       "codigo": "",
+       "opciones": [
+        "Devuelve la última",
+        "Si hay empate, devuelve la primera",
+        "Devuelve las dos",
+        "Devuelve null"
+       ],
+       "correcta": 1,
+       "explicacion": "same length = misma longitud; the first one = la primera."
       }
      ],
      "retos": []

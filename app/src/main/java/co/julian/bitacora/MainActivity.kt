@@ -58,11 +58,21 @@ class MainActivity : ComponentActivity() {
         Notifs.crearCanales(this)
         Scheduler.reprogramar(this)
         enableEdgeToEdge()
-        setContent { BitacoraTheme { AppRaiz() } }
+        pestanaPedida.intValue = intent?.getIntExtra("pestana", -1) ?: -1
+        setContent { BitacoraTheme { AppRaiz(pestanaPedida) } }
+    }
+
+    /** Pestaña pedida desde el widget. */
+    private val pestanaPedida = androidx.compose.runtime.mutableIntStateOf(-1)
+
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        pestanaPedida.intValue = intent.getIntExtra("pestana", -1)
     }
 
     override fun onResume() {
         super.onResume()
+        co.julian.bitacora.widget.WidgetBitacora.actualizar(this)
         Scheduler.reprogramar(this)
         // Sube el registro y baja el plan de Claude (como mucho cada 2 horas).
         lifecycleScope.launch { Sync.sincronizar(this@MainActivity) }
@@ -70,10 +80,13 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun AppRaiz() {
+private fun AppRaiz(pedida: androidx.compose.runtime.MutableIntState) {
     val ctx = LocalContext.current
     val estado by Store.estado.collectAsState()
     var pestana by rememberSaveable { mutableIntStateOf(0) }
+    LaunchedEffect(pedida.intValue) {
+        if (pedida.intValue >= 0) { pestana = pedida.intValue; pedida.intValue = -1 }
+    }
     var fechaTexto by rememberSaveable { mutableStateOf(LocalDate.now().toString()) }
     val fecha = LocalDate.parse(fechaTexto)
     val setFecha: (LocalDate) -> Unit = { fechaTexto = it.toString() }
@@ -114,7 +127,7 @@ private fun AppRaiz() {
     ) { relleno ->
         Box(Modifier.padding(relleno)) {
             when (pestana) {
-                0 -> HoyScreen(estado, fecha, setFecha, irAHorario = { pestana = 1 }, irAExamen = { pestana = 2 })
+                0 -> HoyScreen(estado, fecha, setFecha, irAHorario = { pestana = 1 }, irAExamen = { pestana = 2 }, irAEjercicio = { pestana = 3 })
                 1 -> HorarioScreen(estado, fecha, setFecha)
                 2 -> AprenderScreen(estado, irAAjustes = { pestana = 5 })
                 3 -> EjercicioScreen(estado)

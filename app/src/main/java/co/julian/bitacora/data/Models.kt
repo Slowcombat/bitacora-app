@@ -119,6 +119,10 @@ data class Estado(
     val lenguaje: String = "js",
     /** Borradores de código por reto y lenguaje: "id:lenguaje" → código. */
     val codigos: Map<String, String> = emptyMap(),
+    /** Preguntas falladas en los niveles, para el repaso espaciado. */
+    val repasos: List<ItemRepaso> = emptyList(),
+    /** Historial de simulacros de prueba técnica, el más reciente primero. */
+    val simulacros: List<ResultadoSimulacro> = emptyList(),
 )
 
 /**

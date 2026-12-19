@@ -43,6 +43,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import co.julian.bitacora.data.EjecutorJs
+import co.julian.bitacora.data.EjecutorSql
 import co.julian.bitacora.data.Estado
 import co.julian.bitacora.data.IA
 import co.julian.bitacora.data.Niveles
@@ -55,13 +56,22 @@ private val SIMBOLOS = listOf("⇥", "{", "}", "(", ")", "[", "]", ";", "=", "\"
 
 /** Reto de código: escribir, probar contra los casos y avanzar. puntos: 2 resuelto solo, 1 con la solución vista, 0 saltado. */
 @Composable
-fun EditorReto(e: Estado, r: Reto, irAAjustes: () -> Unit, terminar: (Int) -> Unit) {
+fun EditorReto(
+    e: Estado,
+    r: Reto,
+    irAAjustes: () -> Unit,
+    terminar: (Int) -> Unit,
+    /** Modo prueba técnica: sin pistas, sin solución y sin saltar. */
+    prueba: Boolean = false,
+    alResolver: () -> Unit = {},
+) {
     val ctx = LocalContext.current
     val alcance = rememberCoroutineScope()
-    val lenguaje = e.lenguaje
+    val esSql = r.tipo == "sql"
+    val lenguaje = if (esSql) "sql" else e.lenguaje
     val clave = "${r.id}:$lenguaje"
     var codigo by remember(clave) {
-        val inicial = e.codigos[clave] ?: Niveles.plantilla(r, lenguaje)
+        val inicial = e.codigos[clave] ?: if (esSql) "SELECT " else Niveles.plantilla(r, lenguaje)
         mutableStateOf(TextFieldValue(inicial, TextRange(inicial.length)))
     }
     var revision by remember(clave) { mutableStateOf<Revision?>(null) }
@@ -92,13 +102,18 @@ fun EditorReto(e: Estado, r: Reto, irAAjustes: () -> Unit, terminar: (Int) -> Un
         revision = null
         alcance.launch {
             revision = try {
-                if (lenguaje == "js") EjecutorJs.ejecutar(ctx, r, codigo.text)
+                if (esSql) EjecutorSql.ejecutar(ctx, r, codigo.text)
+                else if (lenguaje == "js") EjecutorJs.ejecutar(ctx, r, codigo.text)
                 else if (!IA.hayTexto(e.ajustes)) Revision(emptyList(), "Para revisar ${Niveles.nombreLenguaje(lenguaje)} hace falta tu clave gratuita de Gemini en Ajustes. JavaScript se revisa sin internet.")
                 else Niveles.revisionDe(r, IA.pedir(e.ajustes, Niveles.promptRevision(r, lenguaje, codigo.text), maxTokens = 1500))
             } catch (ex: Exception) {
                 Revision(emptyList(), ex.message ?: "No se pudo revisar. Intenta de nuevo.")
             }
             probando = false
+            if (revision?.todoBien == true) {
+                Sonidos.victoria()
+                alResolver()
+            } else Sonidos.fallo()
         }
     }
 
@@ -108,17 +123,21 @@ fun EditorReto(e: Estado, r: Reto, irAAjustes: () -> Unit, terminar: (Int) -> Un
             Text(r.titulo, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Text(r.enunciado, style = MaterialTheme.typography.bodyMedium)
         }
-        item {
-            Tarjeta("Ejemplos") {
-                r.tests.take(2).forEach { c ->
-                    Text("Entrada: ${Niveles.entrada(c)}\nSalida: ${Niveles.texto(c.esperado)}", fontFamily = FontFamily.Monospace, fontSize = 13.sp)
+        if (esSql) {
+            item { Tarjeta("Tablas de ejemplo") { BloqueCodigo(r.sqlTablas) } }
+        } else {
+            item {
+                Tarjeta("Ejemplos") {
+                    r.tests.take(2).forEach { c ->
+                        Text("Entrada: ${Niveles.entrada(c)}\nSalida: ${Niveles.texto(c.esperado)}", fontFamily = FontFamily.Monospace, fontSize = 13.sp)
+                    }
                 }
             }
-        }
-        item {
-            SelectorLenguaje(lenguaje) { l ->
-                guardar()
-                Store.update(ctx) { it.copy(lenguaje = l) }
+            item {
+                SelectorLenguaje(lenguaje) { l ->
+                    guardar()
+                    Store.update(ctx) { it.copy(lenguaje = l) }
+                }
             }
         }
         item {
@@ -155,17 +174,19 @@ fun EditorReto(e: Estado, r: Reto, irAAjustes: () -> Unit, terminar: (Int) -> Un
                     if (probando) CircularProgressIndicator(Modifier.height(20.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
                     else Text("Probar código")
                 }
-                OutlinedButton(onClick = { verPista = true }, modifier = Modifier.height(48.dp)) { Text("Pista") }
+                if (!prueba) OutlinedButton(onClick = { verPista = true }, modifier = Modifier.height(48.dp)) { Text("Pista") }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
+            if (!prueba) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
                 TextButton(onClick = { verSolucion = !verSolucion; vioSolucion = true }) { Text(if (verSolucion) "Ocultar solución" else "Ver solución") }
                 TextButton(onClick = {
-                    val p = Niveles.plantilla(r, lenguaje)
+                    val p = if (esSql) "SELECT " else Niveles.plantilla(r, lenguaje)
                     codigo = TextFieldValue(p, TextRange(p.length)); revision = null
                 }) { Text("Reiniciar") }
                 TextButton(onClick = { guardar(); terminar(0) }) { Text("Saltar") }
             }
-            if (lenguaje != "js") {
+            if (esSql) {
+                Text("SQL se ejecuta de verdad en el celular con SQLite, sin internet.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            } else if (lenguaje != "js") {
                 Text(
                     "${Niveles.nombreLenguaje(lenguaje)} lo revisa la IA, que puede equivocarse. JavaScript se ejecuta de verdad en el celular.",
                     style = MaterialTheme.typography.bodySmall,
@@ -200,6 +221,7 @@ fun EditorReto(e: Estado, r: Reto, irAAjustes: () -> Unit, terminar: (Int) -> Un
                     Tarjeta(fondo = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.6f)) {
                         Text("Error", fontWeight = FontWeight.Bold)
                         Text(rev.error, style = MaterialTheme.typography.bodyMedium)
+                        if (rev.comentario.isNotBlank()) BloqueCodigo(rev.comentario)
                         if (rev.error.contains("Ajustes")) TextButton(onClick = irAAjustes) { Text("Ir a Ajustes") }
                     }
                 } else {
@@ -208,7 +230,11 @@ fun EditorReto(e: Estado, r: Reto, irAAjustes: () -> Unit, terminar: (Int) -> Un
                         if (rev.todoBien) "¡Pasaste todos los casos!" else "Pasaste $bien de ${rev.casos.size} casos",
                         fondo = if (rev.todoBien) Color(0xFF2EB67D).copy(alpha = 0.15f) else MaterialTheme.colorScheme.surface,
                     ) {
-                        rev.casos.forEach { c ->
+                        if (esSql) rev.casos.firstOrNull()?.let { c ->
+                            Etiqueta("Tu resultado")
+                            BloqueCodigo(c.obtenido)
+                            if (!c.ok) { Etiqueta("Resultado esperado"); BloqueCodigo(c.esperado) }
+                        } else rev.casos.forEach { c ->
                             Text(
                                 (if (c.ok) "✓ " else "✗ ") + "${r.funcion}(${c.entrada})\n   esperado: ${c.esperado}" +
                                     if (!c.ok) "\n   obtenido: ${c.obtenido}${if (c.error.isNotBlank()) " (${c.error})" else ""}" else "",
@@ -218,20 +244,22 @@ fun EditorReto(e: Estado, r: Reto, irAAjustes: () -> Unit, terminar: (Int) -> Un
                             )
                         }
                         if (rev.comentario.isNotBlank() && !rev.todoBien) Text(rev.comentario, style = MaterialTheme.typography.bodyMedium)
-                        if (rev.todoBien) {
+                        if (rev.todoBien && !prueba) {
                             Text(r.explicacion, style = MaterialTheme.typography.bodyMedium)
                             Button(onClick = { terminar(if (vioSolucion) 1 else 2) }, modifier = Modifier.fillMaxWidth().height(48.dp)) {
                                 Text("Continuar")
                             }
+                        } else if (rev.todoBien) {
+                            Text("Resuelto. Pasa al siguiente reto o entrega la prueba.", fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
             }
         }
-        if (verSolucion) {
+        if (verSolucion && !prueba) {
             item {
-                Tarjeta("Solución en ${Niveles.nombreLenguaje(lenguaje)}") {
-                    BloqueCodigo(r.soluciones.de(lenguaje))
+                Tarjeta(if (esSql) "Solución en SQL" else "Solución en ${Niveles.nombreLenguaje(lenguaje)}") {
+                    BloqueCodigo(if (esSql) r.sqlSolucion else r.soluciones.de(lenguaje))
                     Text(r.explicacion, style = MaterialTheme.typography.bodyMedium)
                     Text(
                         "Escríbela tú mismo en el editor sin copiar y pruébala: así se te queda. Al haberla visto, el reto cuenta la mitad.",
