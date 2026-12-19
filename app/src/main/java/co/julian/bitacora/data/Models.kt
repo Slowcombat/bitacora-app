@@ -121,6 +121,9 @@ data class Estado(
     val codigos: Map<String, String> = emptyMap(),
     /** Preguntas falladas en los niveles, para el repaso espaciado. */
     val repasos: List<ItemRepaso> = emptyList(),
+    /** Ruta de inglés: XP y racha aparte de programación. */
+    val xpIngles: Int = 0,
+    val xpInglesDias: Map<String, Int> = emptyMap(),
     /** Historial de simulacros de prueba técnica, el más reciente primero. */
     val simulacros: List<ResultadoSimulacro> = emptyList(),
 )

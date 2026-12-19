@@ -81,8 +81,10 @@ fun colorDe(hex: String): Color = try {
 @Composable
 fun AprenderScreen(e: Estado, irAAjustes: () -> Unit) {
     val ctx = LocalContext.current
-    val curso = remember { Niveles.curso(ctx) }
-    var vista by rememberSaveable { mutableStateOf("mapa") }   // mapa | examen | n:<id>
+    var ruta by rememberSaveable { mutableStateOf("prog") }    // prog | ingles
+    val ingles = ruta == "ingles"
+    val curso = remember(ruta) { if (ingles) Niveles.cursoIngles(ctx) else Niveles.curso(ctx) }
+    var vista by rememberSaveable { mutableStateOf("mapa") }   // mapa | examen | repaso | simulacro | moto | n:<id>
 
     when {
         vista == "examen" -> Column(Modifier.fillMaxSize()) {
@@ -98,39 +100,56 @@ fun AprenderScreen(e: Estado, irAAjustes: () -> Unit) {
             val unidad = curso.unidades.firstOrNull { u -> u.niveles.any { it.id == id } }
             val nivel = unidad?.niveles?.firstOrNull { it.id == id }
             if (unidad == null || nivel == null) LaunchedEffect(id) { vista = "mapa" }
-            else LeccionScreen(e, unidad, nivel, irAAjustes, salir = { vista = "mapa" })
+            else LeccionScreen(e, unidad, nivel, irAAjustes, ingles, salir = { vista = "mapa" })
         }
         vista == "repaso" -> RepasoScreen(e, salir = { vista = "mapa" })
+        vista == "moto" -> MotoScreen(e, curso, salir = { vista = "mapa" })
         vista == "simulacro" -> SimulacroScreen(e, curso, irAAjustes, salir = { vista = "mapa" })
-        else -> MapaNiveles(e, curso, abrir = { vista = "n:$it" }, abrirExamen = { vista = "examen" },
-            abrirRepaso = { vista = "repaso" }, abrirSimulacro = { vista = "simulacro" })
+        else -> MapaNiveles(e, curso, ingles, cambiarRuta = { ruta = it }, abrir = { vista = "n:$it" }, abrirExamen = { vista = "examen" },
+            abrirRepaso = { vista = "repaso" }, abrirSimulacro = { vista = "simulacro" }, abrirMoto = { vista = "moto" })
     }
 }
 
 @Composable
-private fun MapaNiveles(e: Estado, curso: Curso, abrir: (String) -> Unit, abrirExamen: () -> Unit, abrirRepaso: () -> Unit, abrirSimulacro: () -> Unit) {
+private fun MapaNiveles(
+    e: Estado, curso: Curso, ingles: Boolean, cambiarRuta: (String) -> Unit,
+    abrir: (String) -> Unit, abrirExamen: () -> Unit, abrirRepaso: () -> Unit, abrirSimulacro: () -> Unit, abrirMoto: () -> Unit,
+) {
     val ctx = LocalContext.current
     val siguiente = Niveles.siguiente(curso, e)
     val total = Niveles.todos(curso).size
     val pasados = Niveles.todos(curso).count { (e.niveles[it.id]?.estrellas ?: 0) > 0 }
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("prog" to "Programación", "ingles" to "Inglés").forEach { (id, nombre) ->
+                    val sel = (id == "ingles") == ingles
+                    if (sel) Button(onClick = { cambiarRuta(id) }, modifier = Modifier.weight(1f).height(46.dp)) { Text(nombre) }
+                    else OutlinedButton(onClick = { cambiarRuta(id) }, modifier = Modifier.weight(1f).height(46.dp)) { Text(nombre) }
+                }
+            }
+        }
+        item {
             Tarjeta {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("${e.xp} XP", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                        Text("${Niveles.xpTotal(e, ingles)} XP" + if (ingles) " de inglés" else "", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                         Text(
-                            "Racha de aprendizaje: ${Niveles.rachaAprender(e)} días · $pasados de $total niveles",
+                            "Racha: ${Niveles.rachaAprender(e, ingles = ingles)} días · $pasados de $total niveles",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 }
-                val hoy = Niveles.xpHoy(e)
+                val hoy = Niveles.xpHoy(e, ingles = ingles)
                 Text("Meta de hoy: $hoy / $META_XP XP", style = MaterialTheme.typography.bodyMedium)
                 LinearProgressIndicator(progress = { (hoy.toFloat() / META_XP).coerceAtMost(1f) }, modifier = Modifier.fillMaxWidth())
-                Etiqueta("Lenguaje para teoría y retos")
-                SelectorLenguaje(e.lenguaje) { l -> Store.update(ctx) { it.copy(lenguaje = l) } }
+                if (!ingles) {
+                    Etiqueta("Lenguaje para teoría y retos")
+                    SelectorLenguaje(e.lenguaje) { l -> Store.update(ctx) { it.copy(lenguaje = l) } }
+                } else {
+                    Text("15 a 20 minutos al día más el modo moto en tus trayectos.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
         }
         item {
@@ -141,7 +160,8 @@ private fun MapaNiveles(e: Estado, curso: Curso, abrir: (String) -> Unit, abrirE
                         Text("Continuar", modifier = Modifier.padding(start = 6.dp))
                     }
                 }
-                OutlinedButton(onClick = abrirExamen, modifier = Modifier.weight(1f)) { Text("Examen del día") }
+                if (ingles) OutlinedButton(onClick = abrirMoto, modifier = Modifier.weight(1f)) { Text("Modo moto") }
+                else OutlinedButton(onClick = abrirExamen, modifier = Modifier.weight(1f)) { Text("Examen del día") }
             }
         }
         item {
@@ -150,7 +170,7 @@ private fun MapaNiveles(e: Estado, curso: Curso, abrir: (String) -> Unit, abrirE
                 OutlinedButton(onClick = abrirRepaso, enabled = pendientes > 0, modifier = Modifier.weight(1f)) {
                     Text(if (pendientes > 0) "Repaso ($pendientes)" else "Repaso al día")
                 }
-                OutlinedButton(onClick = abrirSimulacro, modifier = Modifier.weight(1f)) { Text("Prueba técnica") }
+                if (!ingles) OutlinedButton(onClick = abrirSimulacro, modifier = Modifier.weight(1f)) { Text("Prueba técnica") }
             }
         }
         curso.unidades.forEachIndexed { ui, u ->
@@ -255,7 +275,7 @@ private fun NodoNivel(
 // ─────────────── Lección ───────────────
 
 @Composable
-private fun LeccionScreen(e: Estado, unidad: Unidad, nivel: Nivel, irAAjustes: () -> Unit, salir: () -> Unit) {
+private fun LeccionScreen(e: Estado, unidad: Unidad, nivel: Nivel, irAAjustes: () -> Unit, ingles: Boolean, salir: () -> Unit) {
     val ctx = LocalContext.current
     // paso: 0 teoría · 1..quiz.size preguntas · luego retos · al final resultado
     var paso by rememberSaveable(nivel.id) { mutableIntStateOf(0) }
@@ -263,8 +283,8 @@ private fun LeccionScreen(e: Estado, unidad: Unidad, nivel: Nivel, irAAjustes: (
     val puntosReto = remember(nivel.id) { mutableStateMapOf<String, Int>() }
     var guardado by rememberSaveable(nivel.id) { mutableStateOf(false) }
     // Si hoy todavía no tenía XP, terminar este nivel suma un día a la racha.
-    val primeroDelDia = remember(nivel.id) { Niveles.xpHoy(e) == 0 }
-    val rachaAntes = remember(nivel.id) { Niveles.rachaAprender(e) }
+    val primeroDelDia = remember(nivel.id) { Niveles.xpHoy(e, ingles = ingles) == 0 }
+    val rachaAntes = remember(nivel.id) { Niveles.rachaAprender(e, ingles = ingles) }
     val nQuiz = nivel.quiz.size
     val nRetos = nivel.retos.size
     val totalPasos = 1 + nQuiz + nRetos
@@ -352,6 +372,9 @@ private fun TeoriaNivel(e: Estado, nivel: Nivel, color: Color, empezar: () -> Un
                 Text(b.texto, style = MaterialTheme.typography.bodyMedium)
                 b.codigo?.mostrar(e.lenguaje)?.takeIf { it.isNotBlank() }?.let { BloqueCodigo(it) }
             }
+        }
+        if (nivel.frases.isNotEmpty()) {
+            item { TarjetaFrases(nivel.frases) }
         }
         if (nivel.videos.isNotEmpty()) {
             item {

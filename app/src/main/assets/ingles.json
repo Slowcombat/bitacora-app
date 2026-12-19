@@ -1,0 +1,2145 @@
+{
+ "version": 1,
+ "unidades": [
+  {
+   "id": "e1",
+   "titulo": "Lo básico",
+   "descripcion": "Nivel A1: presentarte, el verbo to be, números y horas.",
+   "color": "#FF8A3D",
+   "niveles": [
+    {
+     "id": "e1n1",
+     "titulo": "Saludar y presentarte",
+     "teoria": [
+      {
+       "titulo": "Saludos",
+       "texto": "Hello / Hi: hola. Good morning: buenos días. Good afternoon: buenas tardes. Good evening: buenas noches (al llegar). Good night: buenas noches (al despedirte). Nice to meet you: mucho gusto."
+      },
+      {
+       "titulo": "Presentarte",
+       "texto": "My name is Julian: me llamo Julian. I'm from Colombia: soy de Colombia. I live in Bogotá: vivo en Bogotá. I'm 21 years old: tengo 21 años. En inglés la edad se dice con el verbo ser (I am), no con tener."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Saludos y presentaciones en inglés",
+       "busqueda": "saludos y presentaciones en ingles para principiantes"
+      },
+      {
+       "titulo": "Cómo presentarte en inglés",
+       "busqueda": "como presentarse en ingles facil"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "Inglés",
+       "pregunta": "¿Cómo dices \"mucho gusto\"?",
+       "codigo": "",
+       "opciones": [
+        "Nice to meet you",
+        "Good night",
+        "See you",
+        "How old are you"
+       ],
+       "correcta": 0,
+       "explicacion": "Nice to meet you se usa al conocer a alguien."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "Para despedirte de noche dices…",
+       "codigo": "",
+       "opciones": [
+        "Good evening",
+        "Good night",
+        "Good morning",
+        "Hello"
+       ],
+       "correcta": 1,
+       "explicacion": "Good night es para despedirse; good evening, para saludar."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "\"I'm 22 years old\" significa…",
+       "codigo": "",
+       "opciones": [
+        "Tengo 22 años",
+        "Vivo hace 22 años",
+        "Trabajo 22 horas",
+        "Soy de 22"
+       ],
+       "correcta": 0,
+       "explicacion": "La edad se dice con to be: I am ... years old."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "¿Cómo dices \"soy de Colombia\"?",
+       "codigo": "",
+       "opciones": [
+        "I live Colombia",
+        "I'm from Colombia",
+        "I have Colombia",
+        "My Colombia"
+       ],
+       "correcta": 1,
+       "explicacion": "I'm from + país."
+      }
+     ],
+     "retos": [],
+     "frases": [
+      {
+       "en": "Hello, my name is Julian.",
+       "es": "Hola, me llamo Julian."
+      },
+      {
+       "en": "Nice to meet you.",
+       "es": "Mucho gusto."
+      },
+      {
+       "en": "I'm from Colombia.",
+       "es": "Soy de Colombia."
+      },
+      {
+       "en": "I live in Bogotá.",
+       "es": "Vivo en Bogotá."
+      },
+      {
+       "en": "How are you?",
+       "es": "¿Cómo estás?"
+      },
+      {
+       "en": "I'm fine, thank you.",
+       "es": "Estoy bien, gracias."
+      }
+     ]
+    },
+    {
+     "id": "e1n2",
+     "titulo": "El verbo to be",
+     "teoria": [
+      {
+       "titulo": "Ser y estar en un solo verbo",
+       "texto": "I am (soy/estoy) · you are · he is · she is · it is · we are · they are. En conversación se contraen: I'm, you're, he's, she's, it's, we're, they're."
+      },
+      {
+       "titulo": "Negar y preguntar",
+       "texto": "Negativo: agrega not → I'm not tired, she isn't here. Pregunta: pon el verbo primero → Are you a student? Is he at home?"
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Verbo to be explicado fácil",
+       "busqueda": "verbo to be explicado facil español"
+      },
+      {
+       "titulo": "To be en preguntas y negativo",
+       "busqueda": "to be negativo y preguntas ingles"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "Inglés",
+       "pregunta": "Completa: She ___ a developer.",
+       "codigo": "",
+       "opciones": [
+        "am",
+        "is",
+        "are",
+        "be"
+       ],
+       "correcta": 1,
+       "explicacion": "Con he, she e it se usa is."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "¿Cuál es la forma negativa de \"They are ready\"?",
+       "codigo": "",
+       "opciones": [
+        "They not ready",
+        "They aren't ready",
+        "They isn't ready",
+        "They don't ready"
+       ],
+       "correcta": 1,
+       "explicacion": "are + not = aren't."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "¿Cómo preguntas \"¿Eres estudiante?\"?",
+       "codigo": "",
+       "opciones": [
+        "You are student?",
+        "Are you a student?",
+        "Is you a student?",
+        "Do you student?"
+       ],
+       "correcta": 1,
+       "explicacion": "En la pregunta el verbo va primero, y se usa a antes de la profesión."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "\"We're tired\" significa…",
+       "codigo": "",
+       "opciones": [
+        "Estamos cansados",
+        "Somos cansados",
+        "Fuimos cansados",
+        "Estaremos cansados"
+       ],
+       "correcta": 0,
+       "explicacion": "We're = we are."
+      }
+     ],
+     "retos": [],
+     "frases": [
+      {
+       "en": "I'm a systems engineering student.",
+       "es": "Soy estudiante de ingeniería de sistemas."
+      },
+      {
+       "en": "She is my supervisor.",
+       "es": "Ella es mi supervisora."
+      },
+      {
+       "en": "We are a small team.",
+       "es": "Somos un equipo pequeño."
+      },
+      {
+       "en": "I'm not tired.",
+       "es": "No estoy cansado."
+      },
+      {
+       "en": "Are you ready?",
+       "es": "¿Estás listo?"
+      },
+      {
+       "en": "Is it difficult?",
+       "es": "¿Es difícil?"
+      }
+     ]
+    },
+    {
+     "id": "e1n3",
+     "titulo": "Números, días y horas",
+     "teoria": [
+      {
+       "titulo": "Números",
+       "texto": "one, two, three, four, five, six, seven, eight, nine, ten · eleven, twelve · twenty, thirty, forty, fifty · one hundred · one thousand. Ojo: thirteen (13) suena parecido a thirty (30); en thirteen se marca el final: thir-TEEN."
+      },
+      {
+       "titulo": "Días y horas",
+       "texto": "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday. What time is it? → It's eight o'clock (8:00), It's eight thirty (8:30). In the morning: en la mañana; in the afternoon: en la tarde; at night: en la noche."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Números en inglés del 1 al 100",
+       "busqueda": "numeros en ingles del 1 al 100 pronunciacion"
+      },
+      {
+       "titulo": "Decir la hora en inglés",
+       "busqueda": "como decir la hora en ingles facil"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "Inglés",
+       "pregunta": "¿Cómo se dice 40?",
+       "codigo": "",
+       "opciones": [
+        "fourteen",
+        "forty",
+        "fourty",
+        "four zero"
+       ],
+       "correcta": 1,
+       "explicacion": "Se escribe forty, sin u."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "\"It's seven thirty\" es…",
+       "codigo": "",
+       "opciones": [
+        "7:30",
+        "7:13",
+        "3:07",
+        "7:03"
+       ],
+       "correcta": 0,
+       "explicacion": "thirty = treinta minutos."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "¿Qué día viene después de Tuesday?",
+       "codigo": "",
+       "opciones": [
+        "Monday",
+        "Thursday",
+        "Wednesday",
+        "Friday"
+       ],
+       "correcta": 2,
+       "explicacion": "Monday, Tuesday, Wednesday…"
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "\"I work in the afternoon\" significa…",
+       "codigo": "",
+       "opciones": [
+        "Trabajo en la mañana",
+        "Trabajo en la tarde",
+        "Trabajo de noche",
+        "Trabajo los domingos"
+       ],
+       "correcta": 1,
+       "explicacion": "afternoon = tarde."
+      }
+     ],
+     "retos": [],
+     "frases": [
+      {
+       "en": "I work from two to nine.",
+       "es": "Trabajo de dos a nueve."
+      },
+      {
+       "en": "What time is it?",
+       "es": "¿Qué hora es?"
+      },
+      {
+       "en": "It's eight o'clock.",
+       "es": "Son las ocho en punto."
+      },
+      {
+       "en": "I study in the morning.",
+       "es": "Estudio en la mañana."
+      },
+      {
+       "en": "See you on Monday.",
+       "es": "Nos vemos el lunes."
+      },
+      {
+       "en": "The meeting is at ten thirty.",
+       "es": "La reunión es a las diez y media."
+      }
+     ]
+    },
+    {
+     "id": "e1n4",
+     "titulo": "Pronombres y posesivos",
+     "teoria": [
+      {
+       "titulo": "Quién hace la acción",
+       "texto": "I, you, he, she, it, we, they. It se usa para cosas y animales: It's a good app."
+      },
+      {
+       "titulo": "De quién es",
+       "texto": "my (mi), your (tu), his (su, de él), her (su, de ella), its (su, de una cosa), our (nuestro), their (su, de ellos). My laptop, her project, their team."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Pronombres y adjetivos posesivos",
+       "busqueda": "adjetivos posesivos ingles my your his her"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "Inglés",
+       "pregunta": "Completa: This is Ana. ___ project is great.",
+       "codigo": "",
+       "opciones": [
+        "His",
+        "Her",
+        "Its",
+        "Their"
+       ],
+       "correcta": 1,
+       "explicacion": "Ana es mujer: her."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "¿Cómo se dice \"nuestro equipo\"?",
+       "codigo": "",
+       "opciones": [
+        "us team",
+        "our team",
+        "we team",
+        "ours team"
+       ],
+       "correcta": 1,
+       "explicacion": "our = nuestro."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "Para hablar de una aplicación usas…",
+       "codigo": "",
+       "opciones": [
+        "he",
+        "she",
+        "it",
+        "they"
+       ],
+       "correcta": 2,
+       "explicacion": "it para cosas."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "\"Their code works\" significa…",
+       "codigo": "",
+       "opciones": [
+        "Su código (de ellos) funciona",
+        "Ellos codifican",
+        "Allí funciona el código",
+        "Tu código funciona"
+       ],
+       "correcta": 0,
+       "explicacion": "their = de ellos."
+      }
+     ],
+     "retos": [],
+     "frases": [
+      {
+       "en": "This is my laptop.",
+       "es": "Este es mi portátil."
+      },
+      {
+       "en": "Her code is very clean.",
+       "es": "Su código es muy limpio."
+      },
+      {
+       "en": "Our team works remotely.",
+       "es": "Nuestro equipo trabaja a distancia."
+      },
+      {
+       "en": "It's a mobile app.",
+       "es": "Es una aplicación móvil."
+      },
+      {
+       "en": "Their office is in Bogotá.",
+       "es": "Su oficina está en Bogotá."
+      },
+      {
+       "en": "What's your name?",
+       "es": "¿Cuál es tu nombre?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "titulo": "El presente",
+   "descripcion": "Nivel A1–A2: rutinas, preguntas y lo que pasa ahora.",
+   "color": "#14A3C7",
+   "niveles": [
+    {
+     "id": "e2n1",
+     "titulo": "Presente simple: rutinas",
+     "teoria": [
+      {
+       "titulo": "Lo que haces normalmente",
+       "texto": "I work, you work, we work, they work. Con he, she e it se agrega -s: he works, she studies, it runs. Se usa para rutinas y hechos: I study every morning."
+      },
+      {
+       "titulo": "Palabras de frecuencia",
+       "texto": "always (siempre), usually (normalmente), sometimes (a veces), never (nunca). Van antes del verbo: I usually study at eight."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Presente simple en inglés",
+       "busqueda": "presente simple ingles explicado facil"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "Inglés",
+       "pregunta": "Completa: He ___ in a hub.",
+       "codigo": "",
+       "opciones": [
+        "work",
+        "works",
+        "working",
+        "is work"
+       ],
+       "correcta": 1,
+       "explicacion": "Con he se agrega -s."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "¿Dónde va usually? \"I ___ go to the park ___ on Sundays.\"",
+       "codigo": "",
+       "opciones": [
+        "I usually go",
+        "I go usually",
+        "Usually I goes",
+        "I am usually go"
+       ],
+       "correcta": 0,
+       "explicacion": "La palabra de frecuencia va antes del verbo principal."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "\"She never drinks coffee\" significa…",
+       "codigo": "",
+       "opciones": [
+        "Ella siempre toma café",
+        "Ella nunca toma café",
+        "Ella a veces toma café",
+        "Ella tomó café"
+       ],
+       "correcta": 1,
+       "explicacion": "never = nunca."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "¿Cuál está bien?",
+       "codigo": "",
+       "opciones": [
+        "She study English",
+        "She studies English",
+        "She studys English",
+        "She studing English"
+       ],
+       "correcta": 1,
+       "explicacion": "Verbos terminados en consonante + y cambian a -ies."
+      }
+     ],
+     "retos": [],
+     "frases": [
+      {
+       "en": "I wake up at seven.",
+       "es": "Me despierto a las siete."
+      },
+      {
+       "en": "I usually study in the morning.",
+       "es": "Normalmente estudio en la mañana."
+      },
+      {
+       "en": "She works from home.",
+       "es": "Ella trabaja desde casa."
+      },
+      {
+       "en": "I ride my motorcycle to work.",
+       "es": "Voy en moto al trabajo."
+      },
+      {
+       "en": "I never skip breakfast.",
+       "es": "Nunca me salto el desayuno."
+      },
+      {
+       "en": "He writes code every day.",
+       "es": "Él escribe código todos los días."
+      }
+     ]
+    },
+    {
+     "id": "e2n2",
+     "titulo": "Preguntas con do y does",
+     "teoria": [
+      {
+       "titulo": "Preguntar en presente",
+       "texto": "Do you work? Does she study? Con he, she e it se usa does y el verbo vuelve a la forma básica: Does he work? (no works)."
+      },
+      {
+       "titulo": "Negativo",
+       "texto": "I don't (do not) like it. She doesn't (does not) use Java. Después de doesn't tampoco va -s."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Do y does en preguntas",
+       "busqueda": "do does preguntas ingles explicado"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "Inglés",
+       "pregunta": "Completa: ___ you use Git?",
+       "codigo": "",
+       "opciones": [
+        "Does",
+        "Do",
+        "Are",
+        "Is"
+       ],
+       "correcta": 1,
+       "explicacion": "Con you se usa do."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "¿Cuál es correcta?",
+       "codigo": "",
+       "opciones": [
+        "Does she works here?",
+        "Does she work here?",
+        "Do she work here?",
+        "She does works here?"
+       ],
+       "correcta": 1,
+       "explicacion": "Después de does el verbo va sin -s."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "\"I don't know\" significa…",
+       "codigo": "",
+       "opciones": [
+        "No sé",
+        "Lo sé",
+        "No supe",
+        "No sabré"
+       ],
+       "correcta": 0,
+       "explicacion": "don't = do not."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "Negativo de \"He uses Python\":",
+       "codigo": "",
+       "opciones": [
+        "He doesn't uses Python",
+        "He don't use Python",
+        "He doesn't use Python",
+        "He not use Python"
+       ],
+       "correcta": 2,
+       "explicacion": "doesn't + verbo base."
+      }
+     ],
+     "retos": [],
+     "frases": [
+      {
+       "en": "Do you speak English?",
+       "es": "¿Hablas inglés?"
+      },
+      {
+       "en": "A little, I'm learning.",
+       "es": "Un poco, estoy aprendiendo."
+      },
+      {
+       "en": "Does the job require English?",
+       "es": "¿El trabajo requiere inglés?"
+      },
+      {
+       "en": "I don't understand.",
+       "es": "No entiendo."
+      },
+      {
+       "en": "What do you do?",
+       "es": "¿A qué te dedicas?"
+      },
+      {
+       "en": "Where do you work?",
+       "es": "¿Dónde trabajas?"
+      }
+     ]
+    },
+    {
+     "id": "e2n3",
+     "titulo": "Presente continuo",
+     "teoria": [
+      {
+       "titulo": "Lo que pasa ahora",
+       "texto": "to be + verbo con -ing: I'm studying, she's working, they're testing the app. También sirve para algo temporal: I'm learning Spring Boot this month."
+      },
+      {
+       "titulo": "Simple frente a continuo",
+       "texto": "I work in a hub (siempre, mi trabajo). I'm working on a new project (ahora, temporal)."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Presente continuo en inglés",
+       "busqueda": "presente continuo ingles explicado facil"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "Inglés",
+       "pregunta": "Completa: Right now I ___ a REST API.",
+       "codigo": "",
+       "opciones": [
+        "build",
+        "am building",
+        "builds",
+        "built"
+       ],
+       "correcta": 1,
+       "explicacion": "Right now pide presente continuo."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "\"I'm currently learning SQL\" significa…",
+       "codigo": "",
+       "opciones": [
+        "Actualmente estoy aprendiendo SQL",
+        "Aprendí SQL",
+        "Aprenderé SQL",
+        "Sé SQL"
+       ],
+       "correcta": 0,
+       "explicacion": "currently + presente continuo: algo en curso."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "¿Cuál es correcta?",
+       "codigo": "",
+       "opciones": [
+        "She working now",
+        "She is working now",
+        "She works now is",
+        "She are working"
+       ],
+       "correcta": 1,
+       "explicacion": "Falta el verbo to be: she is working."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "Para tu trabajo de siempre usas…",
+       "codigo": "",
+       "opciones": [
+        "I'm working in a hub",
+        "I work in a hub",
+        "I worked in a hub",
+        "I working in a hub"
+       ],
+       "correcta": 1,
+       "explicacion": "Para lo habitual, presente simple."
+      }
+     ],
+     "retos": [],
+     "frases": [
+      {
+       "en": "I'm learning Java and SQL.",
+       "es": "Estoy aprendiendo Java y SQL."
+      },
+      {
+       "en": "I'm working on a personal project.",
+       "es": "Estoy trabajando en un proyecto personal."
+      },
+      {
+       "en": "What are you doing?",
+       "es": "¿Qué estás haciendo?"
+      },
+      {
+       "en": "I'm fixing a bug.",
+       "es": "Estoy arreglando un error."
+      },
+      {
+       "en": "We're testing the new version.",
+       "es": "Estamos probando la nueva versión."
+      },
+      {
+       "en": "It's raining today.",
+       "es": "Hoy está lloviendo."
+      }
+     ]
+    },
+    {
+     "id": "e2n4",
+     "titulo": "There is y there are",
+     "teoria": [
+      {
+       "titulo": "Hay",
+       "texto": "There is + singular: There is a bug in this line. There are + plural: There are three tests. Pregunta: Is there…? Are there…?"
+      },
+      {
+       "titulo": "Some y any",
+       "texto": "some en afirmativo (There are some errors), any en negativo y preguntas (There aren't any errors. Are there any questions?)."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "There is y there are",
+       "busqueda": "there is there are explicado español"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "Inglés",
+       "pregunta": "Completa: There ___ two problems in the test.",
+       "codigo": "",
+       "opciones": [
+        "is",
+        "are",
+        "be",
+        "has"
+       ],
+       "correcta": 1,
+       "explicacion": "Plural: there are."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "\"Are there any questions?\" significa…",
+       "codigo": "",
+       "opciones": [
+        "¿Hay alguna pregunta?",
+        "¿Dónde están las preguntas?",
+        "Hay preguntas",
+        "No hay preguntas"
+       ],
+       "correcta": 0,
+       "explicacion": "Es una frase típica al final de una reunión."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "¿Cuál es correcta?",
+       "codigo": "",
+       "opciones": [
+        "There is some errors",
+        "There are some errors",
+        "There are any errors",
+        "It have errors"
+       ],
+       "correcta": 1,
+       "explicacion": "Plural afirmativo: there are some."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "Negativo: \"No hay errores\"",
+       "codigo": "",
+       "opciones": [
+        "There aren't any errors",
+        "There isn't some errors",
+        "There no errors are",
+        "Not there errors"
+       ],
+       "correcta": 0,
+       "explicacion": "Negativo plural con any."
+      }
+     ],
+     "retos": [],
+     "frases": [
+      {
+       "en": "There is a bug in the login.",
+       "es": "Hay un error en el inicio de sesión."
+      },
+      {
+       "en": "There are three challenges.",
+       "es": "Hay tres retos."
+      },
+      {
+       "en": "Are there any questions?",
+       "es": "¿Hay alguna pregunta?"
+      },
+      {
+       "en": "There isn't any coffee.",
+       "es": "No hay café."
+      },
+      {
+       "en": "Is there a test for this?",
+       "es": "¿Hay una prueba para esto?"
+      },
+      {
+       "en": "There are some new features.",
+       "es": "Hay algunas funcionalidades nuevas."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "titulo": "El pasado",
+   "descripcion": "Nivel A2: contar lo que hiciste, clave para la entrevista.",
+   "color": "#8E44EC",
+   "niveles": [
+    {
+     "id": "e3n1",
+     "titulo": "Was y were",
+     "teoria": [
+      {
+       "titulo": "El pasado de to be",
+       "texto": "I was, you were, he/she/it was, we were, they were. I was tired. The test was easy. We were a team of three."
+      },
+      {
+       "titulo": "Negar y preguntar",
+       "texto": "wasn't, weren't. Was it difficult? Were you nervous?"
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Was y were en inglés",
+       "busqueda": "was were pasado verbo to be ingles"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "Inglés",
+       "pregunta": "Completa: The interview ___ yesterday.",
+       "codigo": "",
+       "opciones": [
+        "is",
+        "was",
+        "were",
+        "be"
+       ],
+       "correcta": 1,
+       "explicacion": "Singular en pasado: was."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "Completa: We ___ in the same project.",
+       "codigo": "",
+       "opciones": [
+        "was",
+        "were",
+        "are being",
+        "been"
+       ],
+       "correcta": 1,
+       "explicacion": "Con we: were."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "\"Was it difficult?\" significa…",
+       "codigo": "",
+       "opciones": [
+        "¿Fue difícil?",
+        "¿Es difícil?",
+        "¿Será difícil?",
+        "Fue difícil"
+       ],
+       "correcta": 0,
+       "explicacion": "was en pregunta: pasado."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "Negativo de \"I was ready\":",
+       "codigo": "",
+       "opciones": [
+        "I wasn't ready",
+        "I weren't ready",
+        "I didn't ready",
+        "I not was ready"
+       ],
+       "correcta": 0,
+       "explicacion": "was + not = wasn't."
+      }
+     ],
+     "retos": [],
+     "frases": [
+      {
+       "en": "The test was hard but interesting.",
+       "es": "La prueba fue difícil pero interesante."
+      },
+      {
+       "en": "I was a customer support agent.",
+       "es": "Fui agente de soporte al cliente."
+      },
+      {
+       "en": "We were a team of three.",
+       "es": "Éramos un equipo de tres."
+      },
+      {
+       "en": "It wasn't easy.",
+       "es": "No fue fácil."
+      },
+      {
+       "en": "Were you nervous?",
+       "es": "¿Estabas nervioso?"
+      },
+      {
+       "en": "Yes, a little.",
+       "es": "Sí, un poco."
+      }
+     ]
+    },
+    {
+     "id": "e3n2",
+     "titulo": "Pasado simple: verbos regulares",
+     "teoria": [
+      {
+       "titulo": "Agrega -ed",
+       "texto": "work → worked, use → used, study → studied, fix → fixed, implement → implemented. Sirve para acciones terminadas: I worked at MercadoLibre for one year."
+      },
+      {
+       "titulo": "Cómo suena -ed",
+       "texto": "Después de t o d suena como \"id\": wanted, needed, tested. En los demás casos casi no se oye: worked (workt), used (yuzd)."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Pasado simple verbos regulares",
+       "busqueda": "pasado simple verbos regulares ingles ed pronunciacion"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "Inglés",
+       "pregunta": "Pasado de \"study\":",
+       "codigo": "",
+       "opciones": [
+        "studyed",
+        "studied",
+        "studed",
+        "studing"
+       ],
+       "correcta": 1,
+       "explicacion": "Consonante + y → ied."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "Completa: I ___ the Factory pattern in that project.",
+       "codigo": "",
+       "opciones": [
+        "use",
+        "used",
+        "uses",
+        "using"
+       ],
+       "correcta": 1,
+       "explicacion": "Acción terminada: pasado."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "¿En cuál -ed suena como \"id\"?",
+       "codigo": "",
+       "opciones": [
+        "worked",
+        "tested",
+        "fixed",
+        "called"
+       ],
+       "correcta": 1,
+       "explicacion": "Después de t: tes-tid."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "\"I implemented a REST API\" significa…",
+       "codigo": "",
+       "opciones": [
+        "Implementé una API REST",
+        "Implemento una API REST",
+        "Implementaré una API REST",
+        "Estoy implementando"
+       ],
+       "correcta": 0,
+       "explicacion": "implemented = pasado."
+      }
+     ],
+     "retos": [],
+     "frases": [
+      {
+       "en": "I worked in customer support for one year.",
+       "es": "Trabajé en soporte al cliente durante un año."
+      },
+      {
+       "en": "I implemented the Observer pattern.",
+       "es": "Implementé el patrón Observer."
+      },
+      {
+       "en": "We used Docker and MySQL.",
+       "es": "Usamos Docker y MySQL."
+      },
+      {
+       "en": "I fixed many bugs.",
+       "es": "Arreglé muchos errores."
+      },
+      {
+       "en": "I helped about thirty sellers a day.",
+       "es": "Ayudaba a unos treinta vendedores al día."
+      },
+      {
+       "en": "I tested the API with Postman.",
+       "es": "Probé la API con Postman."
+      }
+     ]
+    },
+    {
+     "id": "e3n3",
+     "titulo": "Verbos irregulares comunes",
+     "teoria": [
+      {
+       "titulo": "Los que más vas a usar",
+       "texto": "do → did, make → made, build → built, write → wrote, go → went, have → had, get → got, learn → learned (o learnt), take → took, find → found, think → thought, begin → began."
+      },
+      {
+       "titulo": "Cómo aprenderlos",
+       "texto": "No los memorices en lista: aprende cada uno en una frase tuya, como I built a mobile app. Agrégalos a tu repaso."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Verbos irregulares más usados",
+       "busqueda": "verbos irregulares mas usados en ingles pronunciacion"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "Inglés",
+       "pregunta": "Pasado de \"build\":",
+       "codigo": "",
+       "opciones": [
+        "builded",
+        "built",
+        "build",
+        "builted"
+       ],
+       "correcta": 1,
+       "explicacion": "build es irregular: built."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "Pasado de \"write\":",
+       "codigo": "",
+       "opciones": [
+        "writed",
+        "wrote",
+        "written",
+        "writ"
+       ],
+       "correcta": 1,
+       "explicacion": "write → wrote (written es el participio)."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "\"I went to the university\" significa…",
+       "codigo": "",
+       "opciones": [
+        "Voy a la universidad",
+        "Fui a la universidad",
+        "Iré a la universidad",
+        "Estoy en la universidad"
+       ],
+       "correcta": 1,
+       "explicacion": "went = pasado de go."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "Completa: I ___ a lot from that project.",
+       "codigo": "",
+       "opciones": [
+        "learn",
+        "learned",
+        "learning",
+        "learns"
+       ],
+       "correcta": 1,
+       "explicacion": "Pasado: learned."
+      }
+     ],
+     "retos": [],
+     "frases": [
+      {
+       "en": "I built a web application with Spring Boot.",
+       "es": "Construí una aplicación web con Spring Boot."
+      },
+      {
+       "en": "I wrote the database queries.",
+       "es": "Escribí las consultas de la base de datos."
+      },
+      {
+       "en": "I learned a lot from my team.",
+       "es": "Aprendí mucho de mi equipo."
+      },
+      {
+       "en": "I took a technical test last week.",
+       "es": "Presenté una prueba técnica la semana pasada."
+      },
+      {
+       "en": "I found the error in the loop.",
+       "es": "Encontré el error en el ciclo."
+      },
+      {
+       "en": "We made a game for tablets.",
+       "es": "Hicimos un juego para tabletas."
+      }
+     ]
+    },
+    {
+     "id": "e3n4",
+     "titulo": "Preguntas en pasado",
+     "teoria": [
+      {
+       "titulo": "Did + verbo base",
+       "texto": "Did you finish? Did she use Java? En la pregunta y el negativo, did ya marca el pasado: el verbo vuelve a su forma básica (Did you build…?, no Did you built…?)."
+      },
+      {
+       "titulo": "Negativo",
+       "texto": "I didn't finish the last challenge. We didn't use frameworks."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Did en preguntas y negativo",
+       "busqueda": "did didn't preguntas pasado ingles"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "Inglés",
+       "pregunta": "¿Cuál es correcta?",
+       "codigo": "",
+       "opciones": [
+        "Did you finished?",
+        "Did you finish?",
+        "You did finish?",
+        "Do you finished?"
+       ],
+       "correcta": 1,
+       "explicacion": "Después de did, verbo base."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "Negativo de \"I used Python\":",
+       "codigo": "",
+       "opciones": [
+        "I didn't used Python",
+        "I didn't use Python",
+        "I don't used Python",
+        "I no use Python"
+       ],
+       "correcta": 1,
+       "explicacion": "didn't + verbo base."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "\"What did you learn?\" significa…",
+       "codigo": "",
+       "opciones": [
+        "¿Qué aprendiste?",
+        "¿Qué aprendes?",
+        "¿Qué aprenderás?",
+        "¿Qué estás aprendiendo?"
+       ],
+       "correcta": 0,
+       "explicacion": "did → pasado."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "Completa: ___ they like the project?",
+       "codigo": "",
+       "opciones": [
+        "Did",
+        "Was",
+        "Were",
+        "Do they"
+       ],
+       "correcta": 0,
+       "explicacion": "Pregunta en pasado con un verbo normal: did."
+      }
+     ],
+     "retos": [],
+     "frases": [
+      {
+       "en": "What did you do in that project?",
+       "es": "¿Qué hiciste en ese proyecto?"
+      },
+      {
+       "en": "I designed the data access layer.",
+       "es": "Diseñé la capa de acceso a datos."
+      },
+      {
+       "en": "Did you work in a team?",
+       "es": "¿Trabajaste en equipo?"
+      },
+      {
+       "en": "Yes, we used Scrum.",
+       "es": "Sí, usamos Scrum."
+      },
+      {
+       "en": "I didn't finish the last challenge.",
+       "es": "No terminé el último reto."
+      },
+      {
+       "en": "Why did you choose that pattern?",
+       "es": "¿Por qué elegiste ese patrón?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "titulo": "Futuro y más",
+   "descripcion": "Nivel A2–B1: planes, consejos, comparar y experiencia.",
+   "color": "#2EB67D",
+   "niveles": [
+    {
+     "id": "e4n1",
+     "titulo": "Planes: going to y will",
+     "teoria": [
+      {
+       "titulo": "going to: planes",
+       "texto": "I'm going to apply for an internship. Se usa para lo que ya decidiste."
+      },
+      {
+       "titulo": "will: decisiones y promesas",
+       "texto": "I'll send you my CV today. I think it will be difficult. I'll = I will; won't = will not."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Going to vs will",
+       "busqueda": "going to vs will diferencia explicada"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "Inglés",
+       "pregunta": "Para un plan decidido: \"Voy a postularme a Pragma\"",
+       "codigo": "",
+       "opciones": [
+        "I will to apply to Pragma",
+        "I'm going to apply to Pragma",
+        "I go apply to Pragma",
+        "I applying to Pragma"
+       ],
+       "correcta": 1,
+       "explicacion": "Plan: be going to + verbo."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "\"I'll send it today\" significa…",
+       "codigo": "",
+       "opciones": [
+        "Lo envié hoy",
+        "Lo enviaré hoy",
+        "Lo envío siempre",
+        "Lo estoy enviando"
+       ],
+       "correcta": 1,
+       "explicacion": "I'll = I will."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "Negativo de will:",
+       "codigo": "",
+       "opciones": [
+        "willn't",
+        "won't",
+        "don't will",
+        "not will"
+       ],
+       "correcta": 1,
+       "explicacion": "will not = won't."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "Completa: I think the test ___ be easy.",
+       "codigo": "",
+       "opciones": [
+        "is going",
+        "will",
+        "going",
+        "does"
+       ],
+       "correcta": 1,
+       "explicacion": "Predicción con I think: will."
+      }
+     ],
+     "retos": [],
+     "frases": [
+      {
+       "en": "I'm going to apply for an internship.",
+       "es": "Voy a postularme a una práctica."
+      },
+      {
+       "en": "I'll send you my CV today.",
+       "es": "Te enviaré mi hoja de vida hoy."
+      },
+      {
+       "en": "I'm going to graduate at the end of 2027.",
+       "es": "Me voy a graduar a finales de 2027."
+      },
+      {
+       "en": "I won't give up.",
+       "es": "No me voy a rendir."
+      },
+      {
+       "en": "What are you going to do next year?",
+       "es": "¿Qué vas a hacer el próximo año?"
+      },
+      {
+       "en": "I'll call you tomorrow.",
+       "es": "Te llamaré mañana."
+      }
+     ]
+    },
+    {
+     "id": "e4n2",
+     "titulo": "Can, could y should",
+     "teoria": [
+      {
+       "titulo": "Poder y deber",
+       "texto": "can: poder o saber (I can use Git). could: podría o pudo (Could you repeat that?). should: debería (You should add tests)."
+      },
+      {
+       "titulo": "Siempre con el verbo base",
+       "texto": "Después de can, could y should no va to ni -s: She can code (no She cans to code)."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Can could should en inglés",
+       "busqueda": "can could should explicado español"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "Inglés",
+       "pregunta": "\"Could you repeat that, please?\" es…",
+       "codigo": "",
+       "opciones": [
+        "Una orden",
+        "Una petición amable",
+        "Una pregunta sobre el pasado",
+        "Un error"
+       ],
+       "correcta": 1,
+       "explicacion": "could hace la petición más educada."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "¿Cuál es correcta?",
+       "codigo": "",
+       "opciones": [
+        "She can to speak English",
+        "She cans speak English",
+        "She can speak English",
+        "She can speaks English"
+       ],
+       "correcta": 2,
+       "explicacion": "can + verbo base."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "Para dar un consejo usas…",
+       "codigo": "",
+       "opciones": [
+        "can",
+        "should",
+        "will",
+        "did"
+       ],
+       "correcta": 1,
+       "explicacion": "should = debería."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "\"I can't come\" significa…",
+       "codigo": "",
+       "opciones": [
+        "No puedo ir",
+        "Puedo ir",
+        "No pude ir",
+        "No iré nunca"
+       ],
+       "correcta": 0,
+       "explicacion": "can't = no puedo."
+      }
+     ],
+     "retos": [],
+     "frases": [
+      {
+       "en": "I can work with Java and SQL.",
+       "es": "Puedo trabajar con Java y SQL."
+      },
+      {
+       "en": "Could you repeat that, please?",
+       "es": "¿Podría repetirlo, por favor?"
+      },
+      {
+       "en": "Could you speak a little slower?",
+       "es": "¿Podría hablar un poco más despacio?"
+      },
+      {
+       "en": "You should add more tests.",
+       "es": "Deberías agregar más pruebas."
+      },
+      {
+       "en": "Can I ask a question?",
+       "es": "¿Puedo hacer una pregunta?"
+      },
+      {
+       "en": "I can start in January.",
+       "es": "Puedo empezar en enero."
+      }
+     ]
+    },
+    {
+     "id": "e4n3",
+     "titulo": "Comparar",
+     "teoria": [
+      {
+       "titulo": "Palabras cortas: -er y -est",
+       "texto": "fast → faster → the fastest. easy → easier → the easiest. This solution is faster than that one."
+      },
+      {
+       "titulo": "Palabras largas: more y most",
+       "texto": "difficult → more difficult → the most difficult. important → more important. Irregulares: good → better → the best; bad → worse → the worst."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Comparativos y superlativos",
+       "busqueda": "comparativos y superlativos ingles explicado"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "Inglés",
+       "pregunta": "Comparativo de \"fast\":",
+       "codigo": "",
+       "opciones": [
+        "more fast",
+        "faster",
+        "fastest",
+        "fastly"
+       ],
+       "correcta": 1,
+       "explicacion": "Palabra corta: -er."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "Completa: This test was ___ than the first one.",
+       "codigo": "",
+       "opciones": [
+        "more difficult",
+        "difficulter",
+        "most difficult",
+        "difficult more"
+       ],
+       "correcta": 0,
+       "explicacion": "Palabra larga: more."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "Superlativo de \"good\":",
+       "codigo": "",
+       "opciones": [
+        "the goodest",
+        "the best",
+        "the better",
+        "the most good"
+       ],
+       "correcta": 1,
+       "explicacion": "Irregular: good, better, the best."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "\"Java is more popular than Kotlin in banks\" significa…",
+       "codigo": "",
+       "opciones": [
+        "Java es más popular que Kotlin en los bancos",
+        "Java es el más popular",
+        "Kotlin es más popular",
+        "Java es tan popular como Kotlin"
+       ],
+       "correcta": 0,
+       "explicacion": "more ... than = más ... que."
+      }
+     ],
+     "retos": [],
+     "frases": [
+      {
+       "en": "This solution is faster.",
+       "es": "Esta solución es más rápida."
+      },
+      {
+       "en": "The second challenge was more difficult.",
+       "es": "El segundo reto fue más difícil."
+      },
+      {
+       "en": "This is the best option.",
+       "es": "Esta es la mejor opción."
+      },
+      {
+       "en": "My English is better than last month.",
+       "es": "Mi inglés está mejor que el mes pasado."
+      },
+      {
+       "en": "A hash map is faster than two loops.",
+       "es": "Un mapa hash es más rápido que dos ciclos."
+      },
+      {
+       "en": "It's the most important part.",
+       "es": "Es la parte más importante."
+      }
+     ]
+    },
+    {
+     "id": "e4n4",
+     "titulo": "Presente perfecto: experiencia",
+     "teoria": [
+      {
+       "titulo": "have / has + participio",
+       "texto": "I have worked with Docker (he trabajado con Docker). She has finished. Sirve para experiencia sin decir cuándo: Have you ever used Spring Boot?"
+      },
+      {
+       "titulo": "ever, never, already, yet",
+       "texto": "Have you ever…? (¿alguna vez…?). I've never used AWS. I've already sent my CV. I haven't finished yet (todavía no)."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Presente perfecto explicado fácil",
+       "busqueda": "presente perfecto ingles explicado facil have has"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "Inglés",
+       "pregunta": "\"Have you ever used Docker?\" significa…",
+       "codigo": "",
+       "opciones": [
+        "¿Alguna vez has usado Docker?",
+        "¿Usaste Docker ayer?",
+        "¿Usarás Docker?",
+        "¿Usas Docker?"
+       ],
+       "correcta": 0,
+       "explicacion": "ever = alguna vez."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "Completa: I ___ never worked with AWS.",
+       "codigo": "",
+       "opciones": [
+        "has",
+        "have",
+        "am",
+        "did"
+       ],
+       "correcta": 1,
+       "explicacion": "Con I: have."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "\"I haven't finished yet\" significa…",
+       "codigo": "",
+       "opciones": [
+        "Ya terminé",
+        "Todavía no he terminado",
+        "Nunca terminé",
+        "Terminaré pronto"
+       ],
+       "correcta": 1,
+       "explicacion": "yet en negativo = todavía."
+      },
+      {
+       "tema": "Inglés",
+       "pregunta": "Completa: She has ___ three projects.",
+       "codigo": "",
+       "opciones": [
+        "build",
+        "built",
+        "builded",
+        "building"
+       ],
+       "correcta": 1,
+       "explicacion": "Participio de build: built."
+      }
+     ],
+     "retos": [],
+     "frases": [
+      {
+       "en": "I have worked with Spring Boot and MySQL.",
+       "es": "He trabajado con Spring Boot y MySQL."
+      },
+      {
+       "en": "Have you ever used AWS?",
+       "es": "¿Alguna vez has usado AWS?"
+      },
+      {
+       "en": "No, I haven't, but I'm learning.",
+       "es": "No, no lo he hecho, pero estoy aprendiendo."
+      },
+      {
+       "en": "I've already sent my CV.",
+       "es": "Ya envié mi hoja de vida."
+      },
+      {
+       "en": "I haven't finished yet.",
+       "es": "Todavía no he terminado."
+      },
+      {
+       "en": "I've learned a lot this year.",
+       "es": "He aprendido mucho este año."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u7",
+   "titulo": "Inglés para el trabajo",
+   "descripcion": "Nivel B1: vocabulario técnico, errores, entrevista y enunciados de pruebas.",
+   "color": "#FF8A3D",
+   "niveles": [
+    {
+     "id": "u7n1",
+     "titulo": "Vocabulario de programación",
+     "teoria": [
+      {
+       "titulo": "Palabras que vas a oír todos los días",
+       "texto": "bug: error en el código · fix: arreglar · feature: funcionalidad nueva · deploy: publicar en un servidor · branch: rama · merge: unir ramas · pull request: solicitud para revisar y unir tu código · requirement: requisito · deadline: fecha límite."
+      },
+      {
+       "titulo": "Cómo aprenderlas",
+       "texto": "Agrégalas a Anki con una frase de ejemplo, no sola: \"I fixed a bug in the login\". Repasa 10 minutos al día; en la moto puedes escuchar podcasts de tecnología en inglés lento."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Vocabulario de programación en inglés",
+       "busqueda": "vocabulario ingles para programadores español"
+      },
+      {
+       "titulo": "Inglés técnico para desarrolladores",
+       "busqueda": "ingles tecnico para desarrolladores principiantes"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "¿Qué es un bug?",
+       "codigo": "",
+       "opciones": [
+        "Una funcionalidad nueva",
+        "Un error en el programa",
+        "Una rama de Git",
+        "Un servidor"
+       ],
+       "correcta": 1,
+       "explicacion": "bug = error o falla."
+      },
+      {
+       "tema": "",
+       "pregunta": "\"I opened a pull request\" significa…",
+       "codigo": "",
+       "opciones": [
+        "Abrí una solicitud para que revisen y unan mi código",
+        "Borré una rama",
+        "Publiqué la app",
+        "Pedí vacaciones"
+       ],
+       "correcta": 0,
+       "explicacion": "Un pull request propone unir tus cambios a la rama principal."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Qué significa deploy?",
+       "codigo": "",
+       "opciones": [
+        "Diseñar",
+        "Publicar la aplicación en un servidor",
+        "Probar",
+        "Borrar"
+       ],
+       "correcta": 1,
+       "explicacion": "deploy = desplegar o publicar."
+      },
+      {
+       "tema": "",
+       "pregunta": "\"The deadline is on Friday\" significa…",
+       "codigo": "",
+       "opciones": [
+        "La reunión es el viernes",
+        "La fecha límite es el viernes",
+        "El viernes es festivo",
+        "El error es del viernes"
+       ],
+       "correcta": 1,
+       "explicacion": "deadline = fecha límite."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Cuál es la traducción de feature?",
+       "codigo": "",
+       "opciones": [
+        "Error",
+        "Funcionalidad",
+        "Prueba",
+        "Rama"
+       ],
+       "correcta": 1,
+       "explicacion": "feature = característica o funcionalidad."
+      }
+     ],
+     "retos": [],
+     "frases": [
+      {
+       "en": "I fixed a bug in the login.",
+       "es": "Arreglé un error en el inicio de sesión."
+      },
+      {
+       "en": "I opened a pull request.",
+       "es": "Abrí un pull request."
+      },
+      {
+       "en": "We deploy every Friday.",
+       "es": "Publicamos todos los viernes."
+      },
+      {
+       "en": "The deadline is next week.",
+       "es": "La fecha límite es la próxima semana."
+      },
+      {
+       "en": "I merged my branch.",
+       "es": "Uní mi rama."
+      },
+      {
+       "en": "This feature is ready.",
+       "es": "Esta funcionalidad está lista."
+      }
+     ]
+    },
+    {
+     "id": "u7n2",
+     "titulo": "Leer errores en inglés",
+     "teoria": [
+      {
+       "titulo": "Los errores te dicen qué pasó",
+       "texto": "Lee el mensaje despacio: casi siempre dice el tipo de error, el archivo y la línea. Busca la palabra clave del mensaje y tradúcela."
+      },
+      {
+       "titulo": "Errores comunes",
+       "texto": "NullPointerException (Java): usaste un objeto que es null. undefined is not a function (JavaScript): llamaste algo que no es una función, a menudo por un nombre mal escrito. cannot find symbol (Java): una variable o método no existe o tiene otro nombre. index out of bounds / out of range: pediste una posición que no existe. SyntaxError: unexpected token: falta o sobra un símbolo, como ) o }."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Cómo leer errores de programación",
+       "busqueda": "como leer mensajes de error programacion principiantes"
+      },
+      {
+       "titulo": "Errores comunes en Java",
+       "busqueda": "errores comunes java principiantes NullPointerException"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "\"ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5\" significa…",
+       "codigo": "",
+       "opciones": [
+        "El arreglo está vacío",
+        "Pediste la posición 5 de un arreglo que va de 0 a 4",
+        "Falta un punto y coma",
+        "El 5 es negativo"
+       ],
+       "correcta": 1,
+       "explicacion": "Con longitud 5, los índices válidos van de 0 a 4."
+      },
+      {
+       "tema": "",
+       "pregunta": "\"cannot find symbol: variable totl\" en Java indica…",
+       "codigo": "",
+       "opciones": [
+        "Que totl no existe; probablemente escribiste mal total",
+        "Que no hay memoria",
+        "Que el método es estático",
+        "Que hay un ciclo infinito"
+       ],
+       "correcta": 0,
+       "explicacion": "Es un error de nombre: revisa cómo se llama la variable."
+      },
+      {
+       "tema": "",
+       "pregunta": "\"SyntaxError: Unexpected token '}'\" suele significar…",
+       "codigo": "",
+       "opciones": [
+        "Que sobra o falta un símbolo cerca de esa llave",
+        "Que el número es muy grande",
+        "Que no hay internet",
+        "Que la función está bien"
+       ],
+       "correcta": 0,
+       "explicacion": "Revisa que cada { tenga su } y cada ( su )."
+      },
+      {
+       "tema": "",
+       "pregunta": "\"TypeError: undefined is not a function\" en JavaScript…",
+       "codigo": "",
+       "opciones": [
+        "Llamaste como función algo que no lo es, por ejemplo un nombre mal escrito",
+        "Dividiste entre 0",
+        "El arreglo está ordenado",
+        "Falta inglés"
+       ],
+       "correcta": 0,
+       "explicacion": "Pasa mucho con métodos mal escritos, como lenght en vez de length."
+      },
+      {
+       "tema": "",
+       "pregunta": "NullPointerException en Java ocurre cuando…",
+       "codigo": "",
+       "opciones": [
+        "Usas un objeto que vale null",
+        "Un número es negativo",
+        "Un String está vacío siempre",
+        "Hay dos clases"
+       ],
+       "correcta": 0,
+       "explicacion": "Inicializa el objeto antes de usarlo o revisa si es null."
+      }
+     ],
+     "retos": [],
+     "frases": [
+      {
+       "en": "I got a null pointer exception.",
+       "es": "Me salió una excepción de puntero nulo."
+      },
+      {
+       "en": "The index is out of bounds.",
+       "es": "El índice está fuera de rango."
+      },
+      {
+       "en": "There's a syntax error on line ten.",
+       "es": "Hay un error de sintaxis en la línea diez."
+      },
+      {
+       "en": "It cannot find the symbol.",
+       "es": "No encuentra el símbolo."
+      },
+      {
+       "en": "Let me check the logs.",
+       "es": "Déjame revisar los registros."
+      },
+      {
+       "en": "I'll debug it.",
+       "es": "Lo voy a depurar."
+      }
+     ]
+    },
+    {
+     "id": "u7n3",
+     "titulo": "Frases para la entrevista",
+     "teoria": [
+      {
+       "titulo": "Preséntate en 4 frases",
+       "texto": "Plantilla: \"Hi, my name is Julian. I'm a systems engineering student in my last year at Politécnico Grancolombiano. I have built backend projects with Java, Spring Boot and MySQL. I'm looking for my first role as a developer, where I can keep learning.\" Apréndela de memoria y practícala en voz alta."
+      },
+      {
+       "titulo": "Frases que te salvan",
+       "texto": "\"Could you repeat that, please?\" (¿Podría repetirlo?) · \"Could you speak a little slower?\" (¿Podría hablar más despacio?) · \"Let me think for a moment.\" (Déjeme pensarlo un momento.) · \"I'm not sure, but I would…\" (No estoy seguro, pero haría…)."
+      },
+      {
+       "titulo": "Hablar de tus proyectos",
+       "texto": "\"I worked on a REST API with Spring Boot.\" · \"I used the Factory pattern to create products.\" · \"I'm currently learning SQL and data structures.\" Usa pasado (worked, built, used) para lo que hiciste y presente continuo (I'm learning) para lo que estás aprendiendo."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Tell me about yourself: respuesta para principiantes",
+       "busqueda": "tell me about yourself respuesta ingles principiantes español"
+      },
+      {
+       "titulo": "Frases en inglés para entrevistas de trabajo",
+       "busqueda": "frases en ingles para entrevista de trabajo tecnologia"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "Si no entendiste la pregunta, dices…",
+       "codigo": "",
+       "opciones": [
+        "Could you repeat that, please?",
+        "I repeat you",
+        "Say again me",
+        "No understand"
+       ],
+       "correcta": 0,
+       "explicacion": "Es la forma natural y amable de pedir que repitan."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Cómo dices \"Trabajé en una API REST\"?",
+       "codigo": "",
+       "opciones": [
+        "I work in a REST API yesterday",
+        "I worked on a REST API",
+        "I am work a REST API",
+        "I working REST API"
+       ],
+       "correcta": 1,
+       "explicacion": "Pasado simple: worked."
+      },
+      {
+       "tema": "",
+       "pregunta": "\"I'm currently learning Spring Boot\" significa…",
+       "codigo": "",
+       "opciones": [
+        "Ya terminé Spring Boot",
+        "Actualmente estoy aprendiendo Spring Boot",
+        "No me gusta Spring Boot",
+        "Enseño Spring Boot"
+       ],
+       "correcta": 1,
+       "explicacion": "currently = actualmente; I'm learning = estoy aprendiendo."
+      },
+      {
+       "tema": "",
+       "pregunta": "Para ganar tiempo antes de responder, dices…",
+       "codigo": "",
+       "opciones": [
+        "Let me think for a moment",
+        "Stop",
+        "I don't know nothing",
+        "Next question"
+       ],
+       "correcta": 0,
+       "explicacion": "Es normal y bien visto pensar antes de responder."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Qué frase usas para presentarte como estudiante?",
+       "codigo": "",
+       "opciones": [
+        "I'm a systems engineering student",
+        "I'm study engineer",
+        "I student of systems",
+        "I am students"
+       ],
+       "correcta": 0,
+       "explicacion": "I'm a ... student."
+      }
+     ],
+     "retos": [],
+     "frases": [
+      {
+       "en": "Hi, my name is Julian.",
+       "es": "Hola, me llamo Julian."
+      },
+      {
+       "en": "I'm a systems engineering student in my last year.",
+       "es": "Soy estudiante de ingeniería de sistemas en mi último año."
+      },
+      {
+       "en": "I have built backend projects with Java, Spring Boot and MySQL.",
+       "es": "He construido proyectos backend con Java, Spring Boot y MySQL."
+      },
+      {
+       "en": "I'm looking for my first role as a developer.",
+       "es": "Busco mi primer trabajo como desarrollador."
+      },
+      {
+       "en": "Let me think for a moment.",
+       "es": "Déjeme pensarlo un momento."
+      },
+      {
+       "en": "Could you repeat that, please?",
+       "es": "¿Podría repetirlo, por favor?"
+      }
+     ]
+    },
+    {
+     "id": "u7n4",
+     "titulo": "Enunciados de retos",
+     "teoria": [
+      {
+       "titulo": "Frases típicas de Coderbyte y HackerRank",
+       "texto": "\"return the string\": devuelve la cadena · \"ignore punctuation\": ignora la puntuación · \"if there are two or more words that are the same length, return the first one\": si hay empate, devuelve la primera · \"the input will never be empty\": la entrada nunca estará vacía · \"separated by a colon\": separados por dos puntos · \"assume\": supón."
+      },
+      {
+       "titulo": "Si dudas, mira los ejemplos",
+       "texto": "Los ejemplos (Input / Output) no se traducen mal. Si el enunciado no te queda claro, deduce la regla comparando la entrada con la salida."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Inglés para leer problemas de programación",
+       "busqueda": "ingles para leer problemas de programacion hackerrank"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "\"Return the largest word in the string\" pide…",
+       "codigo": "",
+       "opciones": [
+        "Devolver la palabra más larga",
+        "Devolver la palabra más corta",
+        "Contar las palabras",
+        "Invertir la frase"
+       ],
+       "correcta": 0,
+       "explicacion": "largest = más grande, aquí la más larga."
+      },
+      {
+       "tema": "",
+       "pregunta": "\"The input will always be a positive integer\" significa…",
+       "codigo": "",
+       "opciones": [
+        "La entrada puede ser negativa",
+        "La entrada siempre será un entero positivo",
+        "La entrada es un texto",
+        "No hay entrada"
+       ],
+       "correcta": 1,
+       "explicacion": "always = siempre; integer = entero."
+      },
+      {
+       "tema": "",
+       "pregunta": "\"Separate the hours and minutes with a colon\" pide usar…",
+       "codigo": "",
+       "opciones": [
+        ";",
+        ":",
+        ",",
+        "."
+       ],
+       "correcta": 1,
+       "explicacion": "colon = dos puntos; semicolon = punto y coma."
+      },
+      {
+       "tema": "",
+       "pregunta": "\"Ignore punctuation\" significa…",
+       "codigo": "",
+       "opciones": [
+        "Cuenta los signos",
+        "No tengas en cuenta los signos de puntuación",
+        "Borra las letras",
+        "Usa mayúsculas"
+       ],
+       "correcta": 1,
+       "explicacion": "ignore = ignorar; punctuation = puntuación."
+      },
+      {
+       "tema": "",
+       "pregunta": "\"If two words have the same length, return the first one\" quiere decir…",
+       "codigo": "",
+       "opciones": [
+        "Devuelve la última",
+        "Si hay empate, devuelve la primera",
+        "Devuelve las dos",
+        "Devuelve null"
+       ],
+       "correcta": 1,
+       "explicacion": "same length = misma longitud; the first one = la primera."
+      }
+     ],
+     "retos": [],
+     "frases": [
+      {
+       "en": "Return the longest word.",
+       "es": "Devuelve la palabra más larga."
+      },
+      {
+       "en": "Ignore punctuation.",
+       "es": "Ignora la puntuación."
+      },
+      {
+       "en": "The input will never be empty.",
+       "es": "La entrada nunca estará vacía."
+      },
+      {
+       "en": "Separate them with a colon.",
+       "es": "Sepáralos con dos puntos."
+      },
+      {
+       "en": "Return true if it's a palindrome.",
+       "es": "Devuelve true si es un palíndromo."
+      },
+      {
+       "en": "Assume the number is positive.",
+       "es": "Supón que el número es positivo."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

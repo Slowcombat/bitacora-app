@@ -35,7 +35,12 @@ data class Nivel(
     val videos: List<Video> = emptyList(),
     val quiz: List<Pregunta> = emptyList(),
     val retos: List<Reto> = emptyList(),
+    /** Frases para escuchar y repetir (ruta de inglés). */
+    val frases: List<Frase> = emptyList(),
 )
+
+@Serializable
+data class Frase(val en: String, val es: String)
 
 @Serializable
 data class BloqueTeoria(val titulo: String = "", val texto: String = "", val codigo: CodigoLenguajes? = null)
@@ -121,6 +126,7 @@ data class Revision(
 object Niveles {
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
     private var cache: Curso? = null
+    private var cacheIngles: Curso? = null
 
     val LENGUAJES = listOf("js" to "JavaScript", "java" to "Java", "python" to "Python")
 
@@ -129,6 +135,22 @@ object Niveles {
     fun curso(ctx: Context): Curso = cache ?: run {
         val texto = ctx.assets.open("niveles.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
         json.decodeFromString(Curso.serializer(), texto).also { cache = it }
+    }
+
+    fun cursoIngles(ctx: Context): Curso = cacheIngles ?: run {
+        val texto = ctx.assets.open("ingles.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
+        json.decodeFromString(Curso.serializer(), texto).also { cacheIngles = it }
+    }
+
+    fun esIngles(nivelId: String) = nivelId.startsWith("e") || nivelId.startsWith("u7")
+
+    /** Frases de los niveles abiertos, empezando por el actual, para el modo moto. */
+    fun frasesParaMoto(c: Curso, e: Estado): List<Frase> {
+        val abiertos = todos(c).filter { desbloqueado(c, e, it.id) }
+        val actual = abiertos.lastOrNull()
+        val recientes = abiertos.takeLast(3).flatMap { it.frases }
+        val viejas = abiertos.dropLast(3).flatMap { it.frases }.shuffled().take(20)
+        return (actual?.frases.orEmpty() + recientes + viejas).distinct()
     }
 
     fun todos(c: Curso): List<Nivel> = c.unidades.flatMap { it.niveles }
@@ -194,14 +216,23 @@ object Niveles {
         }
     }
 
-    fun xpHoy(e: Estado, hoy: LocalDate = LocalDate.now()) = e.xpDias[hoy.toString()] ?: 0
+    private fun dias(e: Estado, ingles: Boolean) = if (ingles) e.xpInglesDias else e.xpDias
+    fun xpTotal(e: Estado, ingles: Boolean = false) = if (ingles) e.xpIngles else e.xp
 
-    /** Días seguidos con al menos un nivel o reto completado. */
-    fun rachaAprender(e: Estado, hoy: LocalDate = LocalDate.now()): Int {
-        var d = if (xpHoy(e, hoy) > 0) hoy else hoy.minusDays(1)
+    fun xpHoy(e: Estado, hoy: LocalDate = LocalDate.now(), ingles: Boolean = false) = dias(e, ingles)[hoy.toString()] ?: 0
+
+    /** Días seguidos con al menos un nivel o reto completado (cada ruta lleva su racha). */
+    fun rachaAprender(e: Estado, hoy: LocalDate = LocalDate.now(), ingles: Boolean = false): Int {
+        val m = dias(e, ingles)
+        var d = if ((m[hoy.toString()] ?: 0) > 0) hoy else hoy.minusDays(1)
         var n = 0
-        while ((e.xpDias[d.toString()] ?: 0) > 0) { n++; d = d.minusDays(1) }
+        while ((m[d.toString()] ?: 0) > 0) { n++; d = d.minusDays(1) }
         return n
+    }
+
+    fun sumarXpIngles(ctx: Context, xp: Int) {
+        val hoy = LocalDate.now().toString()
+        Store.update(ctx) { e -> e.copy(xpIngles = e.xpIngles + xp, xpInglesDias = e.xpInglesDias + (hoy to ((e.xpInglesDias[hoy] ?: 0) + xp))) }
     }
 
     fun estrellasDe(pct: Int) = when {
@@ -218,8 +249,11 @@ object Niveles {
             val antes = e.niveles[nivel.id] ?: ProgresoNivel()
             val estrellas = maxOf(antes.estrellas, estrellasDe(pct))
             val xp = if (antes.estrellas == 0) puntos * 10 else puntos * 5
-            e.copy(
-                niveles = e.niveles + (nivel.id to ProgresoNivel(estrellas, maxOf(antes.mejorPct, pct), antes.veces + 1, hoy)),
+            val conNivel = e.copy(niveles = e.niveles + (nivel.id to ProgresoNivel(estrellas, maxOf(antes.mejorPct, pct), antes.veces + 1, hoy)))
+            if (esIngles(nivel.id)) conNivel.copy(
+                xpIngles = e.xpIngles + xp,
+                xpInglesDias = e.xpInglesDias + (hoy to ((e.xpInglesDias[hoy] ?: 0) + xp)),
+            ) else conNivel.copy(
                 xp = e.xp + xp,
                 xpDias = e.xpDias + (hoy to ((e.xpDias[hoy] ?: 0) + xp)),
             )
