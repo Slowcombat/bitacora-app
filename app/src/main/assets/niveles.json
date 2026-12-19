@@ -1,0 +1,2995 @@
+{
+ "version": 1,
+ "unidades": [
+  {
+   "id": "u1",
+   "titulo": "Bases de la lógica",
+   "descripcion": "Variables, condicionales, ciclos y funciones: lo que usa cualquier prueba técnica.",
+   "color": "#4F7CFF",
+   "niveles": [
+    {
+     "id": "u1n1",
+     "titulo": "Variables y operaciones",
+     "teoria": [
+      {
+       "titulo": "Qué es una variable",
+       "texto": "Una variable es una caja con nombre donde guardas un valor para usarlo después. En PSeInt escribías x <- 5; en los lenguajes reales se escribe con = y, según el lenguaje, se declara el tipo."
+      },
+      {
+       "titulo": "La misma idea en tres lenguajes",
+       "texto": "JavaScript usa let o const, Java exige el tipo (int, double, String, boolean) y Python no pide declarar nada.",
+       "codigo": {
+        "js": "let edad = 20;\nconst nombre = \"Julian\";\nlet total = edad * 2 + 1; // 41",
+        "java": "int edad = 20;\nString nombre = \"Julian\";\nint total = edad * 2 + 1; // 41",
+        "python": "edad = 20\nnombre = \"Julian\"\ntotal = edad * 2 + 1  # 41"
+       }
+      },
+      {
+       "titulo": "El operador de residuo",
+       "texto": "El MOD de PSeInt se escribe % en los tres lenguajes. n % 2 da 0 si n es par y 1 si es impar. Es de los operadores más usados en pruebas técnicas: pares, múltiplos, dígitos y horas.",
+       "codigo": {
+        "js": "console.log(17 % 5);  // 2\nconsole.log(10 % 2);  // 0 → par",
+        "java": "System.out.println(17 % 5);  // 2\nSystem.out.println(10 % 2);  // 0 → par",
+        "python": "print(17 % 5)  # 2\nprint(10 % 2)  # 0 → par"
+       }
+      },
+      {
+       "titulo": "División entera",
+       "texto": "Cuidado: en Java, 7 / 2 da 3 porque los dos son int. En JavaScript da 3.5, y para quedarte con la parte entera usas Math.floor(7 / 2). En Python, 7 / 2 da 3.5 y 7 // 2 da 3."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Variables y tipos de datos en JavaScript",
+       "busqueda": "variables javascript desde cero español"
+      },
+      {
+       "titulo": "Variables en Java (Programación ATS)",
+       "busqueda": "Programación ATS java variables tipos de datos"
+      },
+      {
+       "titulo": "Variables en Python (MoureDev)",
+       "busqueda": "MoureDev python desde cero variables"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "¿Cuánto vale total?",
+       "codigo": "let total = 2 + 4 * 5;",
+       "opciones": [
+        "22",
+        "13",
+        "26",
+        "10"
+       ],
+       "correcta": 0,
+       "explicacion": "Primero se multiplica: 4 × 5 = 20, y luego se suma 2."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Qué da 25 % 7 ?",
+       "codigo": "",
+       "opciones": [
+        "3",
+        "4",
+        "18",
+        "3,57"
+       ],
+       "correcta": 1,
+       "explicacion": "25 = 7 × 3 + 4. El residuo es 4."
+      },
+      {
+       "tema": "",
+       "pregunta": "En Java, ¿qué imprime System.out.println(9 / 2); ?",
+       "codigo": "",
+       "opciones": [
+        "4.5",
+        "4",
+        "5",
+        "Error"
+       ],
+       "correcta": 1,
+       "explicacion": "Entre dos int la división es entera: se descarta el ,5."
+      }
+     ],
+     "retos": [
+      {
+       "id": "es_par",
+       "titulo": "¿Es par?",
+       "enunciado": "Escribe una función que reciba un número entero n y devuelva true si es par o false si es impar.",
+       "funcion": "esPar",
+       "params": [
+        {
+         "nombre": "n",
+         "tipo": "int"
+        }
+       ],
+       "retorno": "boolean",
+       "tests": [
+        {
+         "args": [
+          4
+         ],
+         "esperado": true
+        },
+        {
+         "args": [
+          7
+         ],
+         "esperado": false
+        },
+        {
+         "args": [
+          0
+         ],
+         "esperado": true
+        },
+        {
+         "args": [
+          -3
+         ],
+         "esperado": false
+        },
+        {
+         "args": [
+          100
+         ],
+         "esperado": true
+        }
+       ],
+       "pista": "Usa el residuo: n % 2 == 0 significa par.",
+       "soluciones": {
+        "js": "function esPar(n) {\n  return n % 2 === 0;\n}",
+        "java": "public static boolean esPar(int n) {\n    return n % 2 == 0;\n}",
+        "python": "def esPar(n):\n    return n % 2 == 0"
+       },
+       "explicacion": "Un número es par cuando al dividirlo entre 2 el residuo es 0. La comparación n % 2 === 0 ya es true o false, así que se devuelve directamente, sin if.",
+       "coderbyte": ""
+      }
+     ]
+    },
+    {
+     "id": "u1n2",
+     "titulo": "Condicionales",
+     "teoria": [
+      {
+       "titulo": "Tomar decisiones",
+       "texto": "Un condicional ejecuta un bloque solo si una condición es verdadera. Es el Si…Entonces de PSeInt.",
+       "codigo": {
+        "js": "if (nota >= 3) {\n  console.log(\"Aprobó\");\n} else {\n  console.log(\"Reprobó\");\n}",
+        "java": "if (nota >= 3) {\n    System.out.println(\"Aprobó\");\n} else {\n    System.out.println(\"Reprobó\");\n}",
+        "python": "if nota >= 3:\n    print(\"Aprobó\")\nelse:\n    print(\"Reprobó\")"
+       }
+      },
+      {
+       "titulo": "Comparar y combinar",
+       "texto": "Compara con == (en JavaScript usa === para que no convierta tipos), !=, <, >, <=, >=. Combina condiciones con && (y) y || (o) en JavaScript y Java; en Python se escriben and y or."
+      },
+      {
+       "titulo": "Varias opciones",
+       "texto": "Para más de dos caminos encadena else if (en Python elif). El orden importa: la primera condición verdadera gana."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Condicionales if else en JavaScript",
+       "busqueda": "if else javascript explicado español"
+      },
+      {
+       "titulo": "Condicionales en Java",
+       "busqueda": "Programación ATS java condicionales if else"
+      },
+      {
+       "titulo": "Condicionales en Python",
+       "busqueda": "condicionales if elif else python español"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "Si edad vale 17, ¿qué se muestra?",
+       "codigo": "if (edad >= 18) { console.log(\"Mayor\"); } else { console.log(\"Menor\"); }",
+       "opciones": [
+        "Mayor",
+        "Menor",
+        "Nada",
+        "Error"
+       ],
+       "correcta": 1,
+       "explicacion": "17 >= 18 es falso, así que entra al else."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Cuándo es verdadera la condición a > 0 && b > 0 ?",
+       "codigo": "",
+       "opciones": [
+        "Cuando alguno es positivo",
+        "Cuando los dos son positivos",
+        "Cuando los dos son negativos",
+        "Siempre"
+       ],
+       "correcta": 1,
+       "explicacion": "&& exige que las dos partes sean verdaderas."
+      },
+      {
+       "tema": "",
+       "pregunta": "En JavaScript, ¿qué devuelve 5 === \"5\" ?",
+       "codigo": "",
+       "opciones": [
+        "true",
+        "false",
+        "Error",
+        "undefined"
+       ],
+       "correcta": 1,
+       "explicacion": "=== compara valor y tipo: número y texto no son iguales. Con == daría true porque convierte el texto."
+      }
+     ],
+     "retos": [
+      {
+       "id": "mayor_tres",
+       "titulo": "El mayor de tres",
+       "enunciado": "Recibe tres números enteros a, b y c, y devuelve el mayor.",
+       "funcion": "mayorDeTres",
+       "params": [
+        {
+         "nombre": "a",
+         "tipo": "int"
+        },
+        {
+         "nombre": "b",
+         "tipo": "int"
+        },
+        {
+         "nombre": "c",
+         "tipo": "int"
+        }
+       ],
+       "retorno": "int",
+       "tests": [
+        {
+         "args": [
+          3,
+          9,
+          5
+         ],
+         "esperado": 9
+        },
+        {
+         "args": [
+          10,
+          2,
+          7
+         ],
+         "esperado": 10
+        },
+        {
+         "args": [
+          -1,
+          -8,
+          -3
+         ],
+         "esperado": -1
+        },
+        {
+         "args": [
+          4,
+          4,
+          2
+         ],
+         "esperado": 4
+        },
+        {
+         "args": [
+          1,
+          2,
+          3
+         ],
+         "esperado": 3
+        }
+       ],
+       "pista": "Guarda a como el mayor y compáralo con b y luego con c.",
+       "soluciones": {
+        "js": "function mayorDeTres(a, b, c) {\n  let mayor = a;\n  if (b > mayor) mayor = b;\n  if (c > mayor) mayor = c;\n  return mayor;\n}",
+        "java": "public static int mayorDeTres(int a, int b, int c) {\n    int mayor = a;\n    if (b > mayor) mayor = b;\n    if (c > mayor) mayor = c;\n    return mayor;\n}",
+        "python": "def mayorDeTres(a, b, c):\n    mayor = a\n    if b > mayor:\n        mayor = b\n    if c > mayor:\n        mayor = c\n    return mayor"
+       },
+       "explicacion": "Suponer que el primero es el mayor y corregir cuando aparece uno más grande es el mismo patrón que usarás con arreglos enteros. En la práctica también existe Math.max(a, Math.max(b, c)) o max(a, b, c) en Python.",
+       "coderbyte": ""
+      }
+     ]
+    },
+    {
+     "id": "u1n3",
+     "titulo": "Ciclos",
+     "teoria": [
+      {
+       "titulo": "Repetir con for",
+       "texto": "El ciclo for repite un bloque una cantidad conocida de veces. Tiene tres partes: inicio, condición y paso. Es el Para de PSeInt.",
+       "codigo": {
+        "js": "for (let i = 1; i <= 5; i++) {\n  console.log(i); // 1 2 3 4 5\n}",
+        "java": "for (int i = 1; i <= 5; i++) {\n    System.out.println(i);\n}",
+        "python": "for i in range(1, 6):  # el 6 no entra\n    print(i)"
+       }
+      },
+      {
+       "titulo": "Repetir con while",
+       "texto": "while repite mientras la condición sea verdadera. Úsalo cuando no sabes cuántas vueltas habrá. Asegúrate de que algo cambie adentro o tendrás un ciclo infinito."
+      },
+      {
+       "titulo": "Acumuladores",
+       "texto": "Para sumar valores dentro de un ciclo, crea una variable en 0 antes del ciclo y súmale en cada vuelta. Para contar, súmale 1 cuando se cumpla la condición."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Ciclos for y while en JavaScript",
+       "busqueda": "ciclos for while javascript español principiantes"
+      },
+      {
+       "titulo": "Ciclos en Java",
+       "busqueda": "Programación ATS java ciclo for while"
+      },
+      {
+       "titulo": "Ciclos en Python",
+       "busqueda": "bucles for while python español range"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "¿Cuántas veces se ejecuta el cuerpo?",
+       "codigo": "for (let i = 0; i < 4; i++) { ... }",
+       "opciones": [
+        "5",
+        "4",
+        "6",
+        "3"
+       ],
+       "correcta": 1,
+       "explicacion": "i toma 0, 1, 2 y 3. Con i < 4 el 4 no entra."
+      },
+      {
+       "tema": "",
+       "pregunta": "En Python, ¿qué números da range(2, 8, 2) ?",
+       "codigo": "",
+       "opciones": [
+        "2 4 6 8",
+        "2 4 6",
+        "2 8",
+        "4 6 8"
+       ],
+       "correcta": 1,
+       "explicacion": "Empieza en 2, salta de 2 en 2 y el 8 no se incluye."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Qué valor tiene s al final?",
+       "codigo": "let s = 0;\nfor (let i = 1; i < 4; i++) s += i;",
+       "opciones": [
+        "10",
+        "6",
+        "4",
+        "0"
+       ],
+       "correcta": 1,
+       "explicacion": "Suma 1 + 2 + 3 = 6. El 4 no entra porque i < 4."
+      }
+     ],
+     "retos": [
+      {
+       "id": "suma_hasta",
+       "titulo": "Suma del 1 hasta n",
+       "enunciado": "Recibe un entero n (1 a 1000) y devuelve la suma 1 + 2 + … + n. En Coderbyte se llama SimpleAdding.",
+       "funcion": "sumaHasta",
+       "params": [
+        {
+         "nombre": "n",
+         "tipo": "int"
+        }
+       ],
+       "retorno": "int",
+       "tests": [
+        {
+         "args": [
+          4
+         ],
+         "esperado": 10
+        },
+        {
+         "args": [
+          1
+         ],
+         "esperado": 1
+        },
+        {
+         "args": [
+          12
+         ],
+         "esperado": 78
+        },
+        {
+         "args": [
+          140
+         ],
+         "esperado": 9870
+        },
+        {
+         "args": [
+          1000
+         ],
+         "esperado": 500500
+        }
+       ],
+       "pista": "Crea suma = 0 y recorre de 1 hasta n sumando i.",
+       "soluciones": {
+        "js": "function sumaHasta(n) {\n  let suma = 0;\n  for (let i = 1; i <= n; i++) {\n    suma += i;\n  }\n  return suma;\n}",
+        "java": "public static int sumaHasta(int n) {\n    int suma = 0;\n    for (int i = 1; i <= n; i++) {\n        suma += i;\n    }\n    return suma;\n}",
+        "python": "def sumaHasta(n):\n    suma = 0\n    for i in range(1, n + 1):\n        suma += i\n    return suma"
+       },
+       "explicacion": "Es un acumulador clásico. Dato para la entrevista: existe la fórmula n * (n + 1) / 2, que da el resultado sin ciclo. Si la mencionas, muestras que conoces la complejidad O(1) frente a O(n).",
+       "coderbyte": "SimpleAdding"
+      }
+     ]
+    },
+    {
+     "id": "u1n4",
+     "titulo": "Funciones y return",
+     "teoria": [
+      {
+       "titulo": "Para qué sirve una función",
+       "texto": "Una función recibe datos (parámetros), hace un trabajo y devuelve un resultado con return. En las pruebas tipo Coderbyte siempre te dan una función vacía y tú la completas."
+      },
+      {
+       "titulo": "Escribir una función",
+       "texto": "Mira la diferencia: Java pide el tipo de cada parámetro y del resultado; JavaScript y Python no.",
+       "codigo": {
+        "js": "function cuadrado(x) {\n  return x * x;\n}\nconsole.log(cuadrado(4)); // 16",
+        "java": "public static int cuadrado(int x) {\n    return x * x;\n}\n// cuadrado(4) → 16",
+        "python": "def cuadrado(x):\n    return x * x\n\nprint(cuadrado(4))  # 16"
+       }
+      },
+      {
+       "titulo": "return termina la función",
+       "texto": "Cuando se ejecuta return, la función se acaba ahí mismo. Por eso puedes salir antes cuando ya sabes la respuesta (por ejemplo, al encontrar un divisor)."
+      },
+      {
+       "titulo": "Imprimir no es devolver",
+       "texto": "console.log o print solo muestran en pantalla. La prueba revisa lo que devuelves con return, así que no olvides devolver el resultado."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Funciones en JavaScript",
+       "busqueda": "funciones javascript return parametros español"
+      },
+      {
+       "titulo": "Métodos en Java",
+       "busqueda": "Programación ATS java métodos parámetros return"
+      },
+      {
+       "titulo": "Funciones en Python",
+       "busqueda": "funciones python def return español"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "¿Qué imprime este código?",
+       "codigo": "function f(x) { return x + x; }\nconsole.log(f(3) + 3);",
+       "opciones": [
+        "3",
+        "6",
+        "9",
+        "undefined"
+       ],
+       "correcta": 2,
+       "explicacion": "f(3) devuelve 3 + 3 = 6 y luego se le suma 3."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Qué pasa con las líneas que hay después de un return?",
+       "codigo": "",
+       "opciones": [
+        "Se ejecutan al final",
+        "No se ejecutan",
+        "Dan error de compilación siempre",
+        "Se ejecutan dos veces"
+       ],
+       "correcta": 1,
+       "explicacion": "return termina la función en ese punto."
+      },
+      {
+       "tema": "",
+       "pregunta": "Una función de JavaScript sin return devuelve…",
+       "codigo": "",
+       "opciones": [
+        "0",
+        "null",
+        "undefined",
+        "\"\""
+       ],
+       "correcta": 2,
+       "explicacion": "Si no hay return, JavaScript devuelve undefined. En Python sería None."
+      }
+     ],
+     "retos": [
+      {
+       "id": "fizzbuzz",
+       "titulo": "FizzBuzz",
+       "enunciado": "Recibe un entero n. Devuelve \"FizzBuzz\" si es múltiplo de 3 y de 5, \"Fizz\" si solo es múltiplo de 3, \"Buzz\" si solo es múltiplo de 5, y si no, el número como texto. Es la pregunta de entrevista más famosa.",
+       "funcion": "fizzBuzz",
+       "params": [
+        {
+         "nombre": "n",
+         "tipo": "int"
+        }
+       ],
+       "retorno": "String",
+       "tests": [
+        {
+         "args": [
+          15
+         ],
+         "esperado": "FizzBuzz"
+        },
+        {
+         "args": [
+          9
+         ],
+         "esperado": "Fizz"
+        },
+        {
+         "args": [
+          10
+         ],
+         "esperado": "Buzz"
+        },
+        {
+         "args": [
+          7
+         ],
+         "esperado": "7"
+        },
+        {
+         "args": [
+          30
+         ],
+         "esperado": "FizzBuzz"
+        },
+        {
+         "args": [
+          1
+         ],
+         "esperado": "1"
+        }
+       ],
+       "pista": "Revisa primero el caso de 15 (múltiplo de 3 y de 5); si lo dejas de último, nunca llega.",
+       "soluciones": {
+        "js": "function fizzBuzz(n) {\n  if (n % 15 === 0) return \"FizzBuzz\";\n  if (n % 3 === 0) return \"Fizz\";\n  if (n % 5 === 0) return \"Buzz\";\n  return String(n);\n}",
+        "java": "public static String fizzBuzz(int n) {\n    if (n % 15 == 0) return \"FizzBuzz\";\n    if (n % 3 == 0) return \"Fizz\";\n    if (n % 5 == 0) return \"Buzz\";\n    return String.valueOf(n);\n}",
+        "python": "def fizzBuzz(n):\n    if n % 15 == 0:\n        return \"FizzBuzz\"\n    if n % 3 == 0:\n        return \"Fizz\"\n    if n % 5 == 0:\n        return \"Buzz\"\n    return str(n)"
+       },
+       "explicacion": "El orden de los if es la clave: el caso más específico (múltiplo de 15) va primero. Cada return termina la función, así que no hace falta else.",
+       "coderbyte": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "titulo": "Cadenas de texto",
+   "descripcion": "El tema que más sale en Coderbyte: recorrer, limpiar, transformar y comprimir texto.",
+   "color": "#2EB67D",
+   "niveles": [
+    {
+     "id": "u2n1",
+     "titulo": "Recorrer una cadena",
+     "teoria": [
+      {
+       "titulo": "Una cadena es una lista de caracteres",
+       "texto": "Cada carácter tiene una posición (índice) que empieza en 0. \"hola\" tiene longitud 4: h está en 0 y a en 3."
+      },
+      {
+       "titulo": "Acceder y recorrer",
+       "texto": "Así obtienes la longitud, un carácter y recorres la cadena completa.",
+       "codigo": {
+        "js": "const s = \"hola\";\nconsole.log(s.length); // 4\nconsole.log(s[0]);     // h\nfor (const c of s) console.log(c);",
+        "java": "String s = \"hola\";\nSystem.out.println(s.length());  // 4\nSystem.out.println(s.charAt(0)); // h\nfor (char c : s.toCharArray()) System.out.println(c);",
+        "python": "s = \"hola\"\nprint(len(s))  # 4\nprint(s[0])    # h\nfor c in s:\n    print(c)"
+       }
+      },
+      {
+       "titulo": "Las cadenas no se modifican",
+       "texto": "No puedes cambiar un carácter en su lugar. Se construye una cadena nueva: concatenas con + (en Java, para muchas uniones, StringBuilder es más rápido)."
+      },
+      {
+       "titulo": "Invertir una cadena",
+       "texto": "Opción manual: recorrer desde el final hasta el inicio. Opción corta: en JavaScript s.split(\"\").reverse().join(\"\"), en Java new StringBuilder(s).reverse().toString() y en Python s[::-1]."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Strings en JavaScript",
+       "busqueda": "métodos de strings javascript español split join"
+      },
+      {
+       "titulo": "La clase String en Java",
+       "busqueda": "Programación ATS java String charAt length"
+      },
+      {
+       "titulo": "Strings en Python",
+       "busqueda": "strings python slicing español"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "¿Qué imprime?",
+       "codigo": "const s = \"hola\";\nconsole.log(s[3]);",
+       "opciones": [
+        "o",
+        "l",
+        "a",
+        "h"
+       ],
+       "correcta": 2,
+       "explicacion": "Los índices empiezan en 0: h=0, o=1, l=2, a=3."
+      },
+      {
+       "tema": "",
+       "pregunta": "En Python, ¿qué da \"abcdef\"[1:4] ?",
+       "codigo": "",
+       "opciones": [
+        "\"abcd\"",
+        "\"bcd\"",
+        "\"bcde\"",
+        "\"cde\""
+       ],
+       "correcta": 1,
+       "explicacion": "Toma desde el índice 1 hasta antes del 4: b, c, d."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Qué método da la longitud de un String en Java?",
+       "codigo": "",
+       "opciones": [
+        "s.length",
+        "s.length()",
+        "s.size()",
+        "len(s)"
+       ],
+       "correcta": 1,
+       "explicacion": "En Java es un método: length(). En JavaScript es una propiedad sin paréntesis."
+      }
+     ],
+     "retos": [
+      {
+       "id": "invertir",
+       "titulo": "Invertir una cadena",
+       "enunciado": "Recibe una cadena y devuélvela al revés. En Coderbyte se llama FirstReverse: \"coderbyte\" → \"etybredoc\".",
+       "funcion": "invertir",
+       "params": [
+        {
+         "nombre": "str",
+         "tipo": "String"
+        }
+       ],
+       "retorno": "String",
+       "tests": [
+        {
+         "args": [
+          "coderbyte"
+         ],
+         "esperado": "etybredoc"
+        },
+        {
+         "args": [
+          "I Love Code"
+         ],
+         "esperado": "edoC evoL I"
+        },
+        {
+         "args": [
+          "a"
+         ],
+         "esperado": "a"
+        },
+        {
+         "args": [
+          "hola mundo"
+         ],
+         "esperado": "odnum aloh"
+        }
+       ],
+       "pista": "Recorre desde el último índice (longitud - 1) hasta el 0 y ve sumando cada carácter.",
+       "soluciones": {
+        "js": "function invertir(str) {\n  let res = \"\";\n  for (let i = str.length - 1; i >= 0; i--) {\n    res += str[i];\n  }\n  return res;\n}",
+        "java": "public static String invertir(String str) {\n    StringBuilder res = new StringBuilder();\n    for (int i = str.length() - 1; i >= 0; i--) {\n        res.append(str.charAt(i));\n    }\n    return res.toString();\n}",
+        "python": "def invertir(str):\n    return str[::-1]"
+       },
+       "explicacion": "El ciclo va desde el final hacia atrás. En una prueba puedes usar la versión corta (split/reverse/join), pero saber hacerlo a mano demuestra que entiendes índices.",
+       "coderbyte": "FirstReverse"
+      }
+     ]
+    },
+    {
+     "id": "u2n2",
+     "titulo": "Palabras: la más larga",
+     "teoria": [
+      {
+       "titulo": "Partir en palabras",
+       "texto": "split separa una cadena en una lista usando un separador. \"Me gustan los perros\".split(\" \") da [\"Me\", \"gustan\", \"los\", \"perros\"]. En Python es s.split()."
+      },
+      {
+       "titulo": "Limpiar la puntuación",
+       "texto": "Muchos retos dicen \"ignora la puntuación\". Lo más rápido es quitar todo lo que no sea letra, número o espacio con una expresión regular.",
+       "codigo": {
+        "js": "const limpio = \"fun&!! time\".replace(/[^a-zA-Z0-9 ]/g, \"\");\n// \"fun time\"",
+        "java": "String limpio = \"fun&!! time\".replaceAll(\"[^a-zA-Z0-9 ]\", \"\");",
+        "python": "import re\nlimpio = re.sub(r\"[^a-zA-Z0-9 ]\", \"\", \"fun&!! time\")"
+       }
+      },
+      {
+       "titulo": "Quedarse con la más larga",
+       "texto": "Recorre las palabras guardando la más larga hasta ahora. Usa > y no >= para que, si hay empate, gane la primera, como pide el enunciado."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Expresiones regulares en JavaScript",
+       "busqueda": "expresiones regulares javascript replace español"
+      },
+      {
+       "titulo": "split en Java",
+       "busqueda": "java split string palabras español"
+      },
+      {
+       "titulo": "split en Python",
+       "busqueda": "python split palabras listas español"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "¿Qué devuelve \"a b  c\".split(\" \").length en JavaScript?",
+       "codigo": "",
+       "opciones": [
+        "3",
+        "4",
+        "2",
+        "5"
+       ],
+       "correcta": 1,
+       "explicacion": "Hay dos espacios seguidos entre b y c, así que aparece una cadena vacía: [\"a\", \"b\", \"\", \"c\"]."
+      },
+      {
+       "tema": "",
+       "pregunta": "Para que gane la primera palabra en caso de empate, al comparar longitudes usas…",
+       "codigo": "",
+       "opciones": [
+        ">",
+        ">=",
+        "==",
+        "<"
+       ],
+       "correcta": 0,
+       "explicacion": "Con > solo cambias cuando la nueva es estrictamente más larga."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Qué hace /[^a-zA-Z0-9 ]/g ?",
+       "codigo": "",
+       "opciones": [
+        "Busca solo letras",
+        "Busca todo lo que NO sea letra, número o espacio",
+        "Busca espacios",
+        "Busca números"
+       ],
+       "correcta": 1,
+       "explicacion": "El ^ dentro de los corchetes significa \"cualquier cosa menos\". La g aplica a todas las coincidencias."
+      }
+     ],
+     "retos": [
+      {
+       "id": "palabra_larga",
+       "titulo": "La palabra más larga (Pragma)",
+       "enunciado": "Recibe una frase y devuelve la palabra más larga. Si hay empate, devuelve la primera. Ignora la puntuación. Las palabras pueden tener números. Es el reto LongestWord de tu prueba.",
+       "funcion": "palabraMasLarga",
+       "params": [
+        {
+         "nombre": "sen",
+         "tipo": "String"
+        }
+       ],
+       "retorno": "String",
+       "tests": [
+        {
+         "args": [
+          "fun&!! time"
+         ],
+         "esperado": "time"
+        },
+        {
+         "args": [
+          "I love dogs"
+         ],
+         "esperado": "love"
+        },
+        {
+         "args": [
+          "Hola mundo123 567"
+         ],
+         "esperado": "mundo123"
+        },
+        {
+         "args": [
+          "a confusing /:sentence:/[ this is not!!!!!!!~"
+         ],
+         "esperado": "confusing"
+        },
+        {
+         "args": [
+          "a bb cc"
+         ],
+         "esperado": "bb"
+        }
+       ],
+       "pista": "1) Limpia la frase con una expresión regular. 2) Pártela con split. 3) Recorre guardando la más larga con >.",
+       "soluciones": {
+        "js": "function palabraMasLarga(sen) {\n  const palabras = sen.replace(/[^a-zA-Z0-9 ]/g, \"\").split(\" \");\n  let mayor = \"\";\n  for (const p of palabras) {\n    if (p.length > mayor.length) mayor = p;\n  }\n  return mayor;\n}",
+        "java": "public static String palabraMasLarga(String sen) {\n    String[] palabras = sen.replaceAll(\"[^a-zA-Z0-9 ]\", \"\").split(\" \");\n    String mayor = \"\";\n    for (String p : palabras) {\n        if (p.length() > mayor.length()) mayor = p;\n    }\n    return mayor;\n}",
+        "python": "import re\n\ndef palabraMasLarga(sen):\n    palabras = re.sub(r\"[^a-zA-Z0-9 ]\", \"\", sen).split()\n    mayor = \"\"\n    for p in palabras:\n        if len(p) > len(mayor):\n            mayor = p\n    return mayor"
+       },
+       "explicacion": "Tres pasos que se repiten en muchos retos: limpiar, partir y recorrer. Ojo con \"fun&!!\": al quitar & y ! queda \"fun\" (3 letras), y \"time\" (4) gana.",
+       "coderbyte": "LongestWord"
+      }
+     ]
+    },
+    {
+     "id": "u2n3",
+     "titulo": "Transformar letras",
+     "teoria": [
+      {
+       "titulo": "Cada letra es un número",
+       "texto": "Las computadoras guardan cada carácter como un código (ASCII/Unicode). La a es 97, la b 98… la z 122. La A mayúscula es 65. Sumar 1 al código da la letra siguiente.",
+       "codigo": {
+        "js": "\"a\".charCodeAt(0);          // 97\nString.fromCharCode(98);   // \"b\"",
+        "java": "int codigo = 'a';         // 97\nchar sig = (char) ('a' + 1); // 'b'",
+        "python": "ord(\"a\")   # 97\nchr(98)    # \"b\""
+       }
+      },
+      {
+       "titulo": "El caso de la z",
+       "texto": "La letra que sigue a la z es la a. Ese caso hay que tratarlo aparte, porque el código siguiente (123) no es una letra."
+      },
+      {
+       "titulo": "Mayúsculas",
+       "texto": "toUpperCase() en JavaScript y Java, upper() en Python. Para saber si un carácter es vocal: \"aeiou\".includes(c) en JavaScript, \"aeiou\".indexOf(c) >= 0 en Java, c in \"aeiou\" en Python."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "charCodeAt y fromCharCode",
+       "busqueda": "charCodeAt fromCharCode javascript español"
+      },
+      {
+       "titulo": "char y ASCII en Java",
+       "busqueda": "java char ascii sumar letras español"
+      },
+      {
+       "titulo": "ord y chr en Python",
+       "busqueda": "python ord chr ascii español"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "Si \"a\" es 97, ¿qué letra es el código 100?",
+       "codigo": "",
+       "opciones": [
+        "c",
+        "d",
+        "e",
+        "b"
+       ],
+       "correcta": 1,
+       "explicacion": "97=a, 98=b, 99=c, 100=d."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Qué letra sigue a la z en el reto LetterChanges?",
+       "codigo": "",
+       "opciones": [
+        "{",
+        "a",
+        "z",
+        "A"
+       ],
+       "correcta": 1,
+       "explicacion": "Se vuelve al inicio del alfabeto."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Qué imprime?",
+       "codigo": "console.log(\"hola\".toUpperCase());",
+       "opciones": [
+        "hola",
+        "HOLA",
+        "Hola",
+        "Error"
+       ],
+       "correcta": 1,
+       "explicacion": "toUpperCase convierte todo a mayúsculas."
+      }
+     ],
+     "retos": [
+      {
+       "id": "letter_changes",
+       "titulo": "Cambio de letras (Pragma)",
+       "enunciado": "Reemplaza cada letra por la siguiente del alfabeto (c→d, z→a). Después convierte en mayúscula cada vocal de la nueva cadena (a, e, i, o, u). Lo que no sea letra queda igual. Es el reto LetterChanges de tu prueba.",
+       "funcion": "cambioDeLetras",
+       "params": [
+        {
+         "nombre": "str",
+         "tipo": "String"
+        }
+       ],
+       "retorno": "String",
+       "tests": [
+        {
+         "args": [
+          "hello*3"
+         ],
+         "esperado": "Ifmmp*3"
+        },
+        {
+         "args": [
+          "fun times!"
+         ],
+         "esperado": "gvO Ujnft!"
+        },
+        {
+         "args": [
+          "zoo"
+         ],
+         "esperado": "App"
+        },
+        {
+         "args": [
+          "abc"
+         ],
+         "esperado": "bcd"
+        },
+        {
+         "args": [
+          "coderbyte"
+         ],
+         "esperado": "dpEfsczUf"
+        }
+       ],
+       "pista": "Primero haz solo el corrimiento y pruébalo. Cuando funcione, recorre otra vez y pasa a mayúscula las vocales.",
+       "soluciones": {
+        "js": "function cambioDeLetras(str) {\n  let res = \"\";\n  for (const c of str) {\n    let n = c;\n    if (c >= \"a\" && c <= \"z\") n = c === \"z\" ? \"a\" : String.fromCharCode(c.charCodeAt(0) + 1);\n    else if (c >= \"A\" && c <= \"Z\") n = c === \"Z\" ? \"A\" : String.fromCharCode(c.charCodeAt(0) + 1);\n    if (\"aeiou\".includes(n)) n = n.toUpperCase();\n    res += n;\n  }\n  return res;\n}",
+        "java": "public static String cambioDeLetras(String str) {\n    StringBuilder res = new StringBuilder();\n    for (char c : str.toCharArray()) {\n        char n = c;\n        if (c >= 'a' && c <= 'z') n = (c == 'z') ? 'a' : (char) (c + 1);\n        else if (c >= 'A' && c <= 'Z') n = (c == 'Z') ? 'A' : (char) (c + 1);\n        if (\"aeiou\".indexOf(n) >= 0) n = Character.toUpperCase(n);\n        res.append(n);\n    }\n    return res.toString();\n}",
+        "python": "def cambioDeLetras(str):\n    res = \"\"\n    for c in str:\n        n = c\n        if \"a\" <= c <= \"z\":\n            n = \"a\" if c == \"z\" else chr(ord(c) + 1)\n        elif \"A\" <= c <= \"Z\":\n            n = \"A\" if c == \"Z\" else chr(ord(c) + 1)\n        if n in \"aeiou\":\n            n = n.upper()\n        res += n\n    return res"
+       },
+       "explicacion": "Se recorre una sola vez: para cada carácter se calcula la letra siguiente y, si resulta vocal, se pasa a mayúscula. Los caracteres que no son letras (*, 3, espacios, !) se copian tal cual. El caso z→a se trata con un if aparte.",
+       "coderbyte": "LetterChanges"
+      }
+     ]
+    },
+    {
+     "id": "u2n4",
+     "titulo": "Palíndromos",
+     "teoria": [
+      {
+       "titulo": "Qué es un palíndromo",
+       "texto": "Una palabra o frase que se lee igual de izquierda a derecha que al revés: \"oso\", \"reconocer\", \"Anita lava la tina\"."
+      },
+      {
+       "titulo": "Normalizar antes de comparar",
+       "texto": "Las frases traen mayúsculas, espacios y signos que no cuentan. Primero pasas todo a minúsculas y quitas lo que no sea letra o número; después comparas la cadena con su versión invertida.",
+       "codigo": {
+        "js": "const limpio = str.toLowerCase().replace(/[^a-z0-9]/g, \"\");\nreturn limpio === limpio.split(\"\").reverse().join(\"\");",
+        "java": "String limpio = str.toLowerCase().replaceAll(\"[^a-z0-9]\", \"\");\nreturn limpio.equals(new StringBuilder(limpio).reverse().toString());",
+        "python": "import re\nlimpio = re.sub(r\"[^a-z0-9]\", \"\", str.lower())\nreturn limpio == limpio[::-1]"
+       }
+      },
+      {
+       "titulo": "Dos punteros",
+       "texto": "Otra forma, muy apreciada en entrevistas: un índice al inicio y otro al final, que avanzan hacia el centro comparando. Si alguna pareja es distinta, no es palíndromo."
+      },
+      {
+       "titulo": "Strings en Java se comparan con equals",
+       "texto": "En Java, == compara si son el mismo objeto, no el contenido. Para comparar texto usa a.equals(b)."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Palíndromo en JavaScript",
+       "busqueda": "palindromo javascript ejercicio español"
+      },
+      {
+       "titulo": "Palíndromo en Java",
+       "busqueda": "palindromo java ejercicio StringBuilder reverse"
+      },
+      {
+       "titulo": "Palíndromo en Python",
+       "busqueda": "palindromo python ejercicio español"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "Después de normalizar \"Noel - sees Leon\", ¿qué cadena queda?",
+       "codigo": "",
+       "opciones": [
+        "noelseesleon",
+        "Noel-seesLeon",
+        "noel sees leon",
+        "noelsees"
+       ],
+       "correcta": 0,
+       "explicacion": "Minúsculas y sin espacios ni guiones."
+      },
+      {
+       "tema": "",
+       "pregunta": "En Java, ¿cómo comparas si dos String tienen el mismo texto?",
+       "codigo": "",
+       "opciones": [
+        "a == b",
+        "a.equals(b)",
+        "a = b",
+        "a.compare(b)"
+       ],
+       "correcta": 1,
+       "explicacion": "equals compara el contenido; == compara referencias."
+      },
+      {
+       "tema": "",
+       "pregunta": "Con dos punteros en \"radar\", ¿qué se compara primero?",
+       "codigo": "",
+       "opciones": [
+        "r con r",
+        "a con a",
+        "d con d",
+        "r con a"
+       ],
+       "correcta": 0,
+       "explicacion": "El primer carácter con el último."
+      }
+     ],
+     "retos": [
+      {
+       "id": "palindromo_dos",
+       "titulo": "Palíndromo con signos (Pragma)",
+       "enunciado": "Devuelve true si la cadena es un palíndromo y false si no. Los signos de puntuación, espacios y mayúsculas no cuentan. Es PalindromeTwo de tu prueba.",
+       "funcion": "esPalindromo",
+       "params": [
+        {
+         "nombre": "str",
+         "tipo": "String"
+        }
+       ],
+       "retorno": "boolean",
+       "tests": [
+        {
+         "args": [
+          "Noel - sees Leon"
+         ],
+         "esperado": true
+        },
+        {
+         "args": [
+          "A war at Tarawa!"
+         ],
+         "esperado": true
+        },
+        {
+         "args": [
+          "Anne, I vote more cars race Rome-to-Vienna"
+         ],
+         "esperado": true
+        },
+        {
+         "args": [
+          "hello"
+         ],
+         "esperado": false
+        },
+        {
+         "args": [
+          "No, no!"
+         ],
+         "esperado": false
+        },
+        {
+         "args": [
+          "Ana"
+         ],
+         "esperado": true
+        }
+       ],
+       "pista": "Pasa a minúsculas, quita lo que no sea a-z o 0-9 y compara con la cadena invertida.",
+       "soluciones": {
+        "js": "function esPalindromo(str) {\n  const limpio = str.toLowerCase().replace(/[^a-z0-9]/g, \"\");\n  return limpio === limpio.split(\"\").reverse().join(\"\");\n}",
+        "java": "public static boolean esPalindromo(String str) {\n    String limpio = str.toLowerCase().replaceAll(\"[^a-z0-9]\", \"\");\n    return limpio.equals(new StringBuilder(limpio).reverse().toString());\n}",
+        "python": "import re\n\ndef esPalindromo(str):\n    limpio = re.sub(r\"[^a-z0-9]\", \"\", str.lower())\n    return limpio == limpio[::-1]"
+       },
+       "explicacion": "Normalizar primero y comparar después es la idea que resuelve casi todos los retos de palíndromos. Cuidado: \"No, no!\" queda \"nono\", que al revés es \"onon\": no es palíndromo.",
+       "coderbyte": "PalindromeTwo"
+      }
+     ]
+    },
+    {
+     "id": "u2n5",
+     "titulo": "Contar y comprimir",
+     "teoria": [
+      {
+       "titulo": "Comparar con el anterior",
+       "texto": "Muchos retos piden agrupar caracteres iguales que están seguidos. La técnica es recorrer la cadena y comparar cada carácter con el anterior: si es igual, sumas al contador; si cambia, guardas el grupo y reinicias."
+      },
+      {
+       "titulo": "No olvides el último grupo",
+       "texto": "Cuando el ciclo termina, el último grupo todavía no se ha guardado. Es el error más común en este tipo de retos: agrega el grupo final después del ciclo."
+      },
+      {
+       "titulo": "La idea en código",
+       "texto": "Esqueleto de Run-length encoding: contador y carácter actual.",
+       "codigo": {
+        "js": "let res = \"\", cuenta = 1;\nfor (let i = 1; i <= str.length; i++) {\n  if (str[i] === str[i - 1]) cuenta++;\n  else { res += cuenta + str[i - 1]; cuenta = 1; }\n}",
+        "java": "StringBuilder res = new StringBuilder();\nint cuenta = 1;\nfor (int i = 1; i <= str.length(); i++) {\n    if (i < str.length() && str.charAt(i) == str.charAt(i - 1)) cuenta++;\n    else { res.append(cuenta).append(str.charAt(i - 1)); cuenta = 1; }\n}",
+        "python": "res, cuenta = \"\", 1\nfor i in range(1, len(str) + 1):\n    if i < len(str) and str[i] == str[i - 1]:\n        cuenta += 1\n    else:\n        res += f\"{cuenta}{str[i - 1]}\"\n        cuenta = 1"
+       }
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Run-length encoding explicado",
+       "busqueda": "run length encoding algoritmo explicado español"
+      },
+      {
+       "titulo": "Contar caracteres con un ciclo",
+       "busqueda": "contar caracteres repetidos string javascript"
+      },
+      {
+       "titulo": "Ejercicios de strings para entrevistas",
+       "busqueda": "ejercicios strings entrevista técnica programación español"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "¿Qué da comprimir \"aaab\"?",
+       "codigo": "",
+       "opciones": [
+        "3a1b",
+        "a3b1",
+        "3ab",
+        "4ab"
+       ],
+       "correcta": 0,
+       "explicacion": "Tres a seguidas y una b: primero el número y luego la letra."
+      },
+      {
+       "tema": "",
+       "pregunta": "En el esqueleto, ¿por qué el ciclo llega hasta i <= longitud?",
+       "codigo": "",
+       "opciones": [
+        "Para dar una vuelta extra que guarde el último grupo",
+        "Por error",
+        "Para contar el espacio",
+        "Para invertir la cadena"
+       ],
+       "correcta": 0,
+       "explicacion": "En la última vuelta str[i] no existe, es distinto del anterior y se guarda el grupo final."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Qué da comprimir \"abab\"?",
+       "codigo": "",
+       "opciones": [
+        "2a2b",
+        "1a1b1a1b",
+        "4ab",
+        "ab2"
+       ],
+       "correcta": 1,
+       "explicacion": "Solo se agrupan caracteres seguidos; aquí ninguno se repite seguido."
+      }
+     ],
+     "retos": [
+      {
+       "id": "run_length",
+       "titulo": "Run-length encoding (Pragma)",
+       "enunciado": "Comprime la cadena escribiendo cuántas veces se repite cada carácter seguido y luego el carácter: \"wwwggopp\" → \"3w2g1o2p\". La entrada solo tiene letras. Es RunLength de tu prueba.",
+       "funcion": "comprimir",
+       "params": [
+        {
+         "nombre": "str",
+         "tipo": "String"
+        }
+       ],
+       "retorno": "String",
+       "tests": [
+        {
+         "args": [
+          "aabbcde"
+         ],
+         "esperado": "2a2b1c1d1e"
+        },
+        {
+         "args": [
+          "wwwbbbw"
+         ],
+         "esperado": "3w3b1w"
+        },
+        {
+         "args": [
+          "wwwggopp"
+         ],
+         "esperado": "3w2g1o2p"
+        },
+        {
+         "args": [
+          "a"
+         ],
+         "esperado": "1a"
+        },
+        {
+         "args": [
+          "zzzzzz"
+         ],
+         "esperado": "6z"
+        }
+       ],
+       "pista": "Recorre comparando cada carácter con el anterior y no olvides guardar el último grupo al final.",
+       "soluciones": {
+        "js": "function comprimir(str) {\n  let res = \"\";\n  let cuenta = 1;\n  for (let i = 1; i <= str.length; i++) {\n    if (str[i] === str[i - 1]) {\n      cuenta++;\n    } else {\n      res += cuenta + str[i - 1];\n      cuenta = 1;\n    }\n  }\n  return res;\n}",
+        "java": "public static String comprimir(String str) {\n    StringBuilder res = new StringBuilder();\n    int cuenta = 1;\n    for (int i = 1; i <= str.length(); i++) {\n        if (i < str.length() && str.charAt(i) == str.charAt(i - 1)) {\n            cuenta++;\n        } else {\n            res.append(cuenta).append(str.charAt(i - 1));\n            cuenta = 1;\n        }\n    }\n    return res.toString();\n}",
+        "python": "def comprimir(str):\n    res = \"\"\n    cuenta = 1\n    for i in range(1, len(str) + 1):\n        if i < len(str) and str[i] == str[i - 1]:\n            cuenta += 1\n        else:\n            res += f\"{cuenta}{str[i - 1]}\"\n            cuenta = 1\n    return res"
+       },
+       "explicacion": "La vuelta extra (i <= longitud) es el truco para guardar el último grupo sin repetir código. En JavaScript, str[str.length] es undefined, distinto de cualquier letra.",
+       "coderbyte": "RunLength"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "titulo": "Números y recursión",
+   "descripcion": "Factoriales, residuos, horas y primos.",
+   "color": "#F2A541",
+   "niveles": [
+    {
+     "id": "u3n1",
+     "titulo": "Recursión",
+     "teoria": [
+      {
+       "titulo": "Una función que se llama a sí misma",
+       "texto": "La recursión resuelve un problema usando la solución del mismo problema más pequeño. El factorial es el ejemplo clásico: 4! = 4 × 3!, y 3! = 3 × 2!, hasta llegar a 1! = 1."
+      },
+      {
+       "titulo": "Caso base y caso recursivo",
+       "texto": "Toda recursión necesita un caso base que no se llame a sí mismo (si no, nunca termina) y un caso recursivo que se acerque al caso base.",
+       "codigo": {
+        "js": "function factorial(n) {\n  if (n <= 1) return 1;          // caso base\n  return n * factorial(n - 1);   // caso recursivo\n}",
+        "java": "public static long factorial(int n) {\n    if (n <= 1) return 1;\n    return n * factorial(n - 1);\n}",
+        "python": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)"
+       }
+      },
+      {
+       "titulo": "Números grandes",
+       "texto": "18! = 6.402.373.705.728.000. En Java un int solo llega a unos 2.147 millones, así que se desborda: usa long. En JavaScript y Python este tamaño funciona bien."
+      },
+      {
+       "titulo": "La pila de llamadas",
+       "texto": "Cada llamada espera a la siguiente. factorial(4) espera a factorial(3), que espera a factorial(2)… Cuando llega al caso base, los resultados se multiplican de regreso: 1, 2, 6, 24."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Recursividad explicada fácil",
+       "busqueda": "recursividad explicada fácil programación español"
+      },
+      {
+       "titulo": "Recursividad en Java (Programación ATS)",
+       "busqueda": "Programación ATS java recursividad factorial"
+      },
+      {
+       "titulo": "Recursión en Python",
+       "busqueda": "recursividad python factorial español"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "¿Qué pasa si una función recursiva no tiene caso base?",
+       "codigo": "",
+       "opciones": [
+        "Devuelve 0",
+        "Se llama sin fin hasta que se llena la pila",
+        "Devuelve null",
+        "Nada"
+       ],
+       "correcta": 1,
+       "explicacion": "Se produce un desbordamiento de pila (stack overflow)."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Cuánto es 5! ?",
+       "codigo": "",
+       "opciones": [
+        "25",
+        "120",
+        "60",
+        "720"
+       ],
+       "correcta": 1,
+       "explicacion": "5 × 4 × 3 × 2 × 1 = 120."
+      },
+      {
+       "tema": "",
+       "pregunta": "En Java, ¿qué tipo usarías para 18! ?",
+       "codigo": "",
+       "opciones": [
+        "int",
+        "long",
+        "short",
+        "char"
+       ],
+       "correcta": 1,
+       "explicacion": "Supera el máximo de int; long llega hasta 9,2 × 10¹⁸."
+      }
+     ],
+     "retos": [
+      {
+       "id": "factorial",
+       "titulo": "Factorial (Pragma)",
+       "enunciado": "Recibe un entero num (1 a 18) y devuelve su factorial. Por ejemplo, 4 → 24. Es FirstFactorial de tu prueba; el enunciado pedía recursión.",
+       "funcion": "factorial",
+       "params": [
+        {
+         "nombre": "num",
+         "tipo": "int"
+        }
+       ],
+       "retorno": "long",
+       "tests": [
+        {
+         "args": [
+          4
+         ],
+         "esperado": 24
+        },
+        {
+         "args": [
+          8
+         ],
+         "esperado": 40320
+        },
+        {
+         "args": [
+          1
+         ],
+         "esperado": 1
+        },
+        {
+         "args": [
+          5
+         ],
+         "esperado": 120
+        },
+        {
+         "args": [
+          18
+         ],
+         "esperado": 6402373705728000
+        }
+       ],
+       "pista": "Caso base: si num es 1, devuelve 1. Si no, devuelve num multiplicado por factorial(num - 1).",
+       "soluciones": {
+        "js": "function factorial(num) {\n  if (num <= 1) return 1;\n  return num * factorial(num - 1);\n}",
+        "java": "public static long factorial(int num) {\n    if (num <= 1) return 1;\n    return num * factorial(num - 1);\n}",
+        "python": "def factorial(num):\n    if num <= 1:\n        return 1\n    return num * factorial(num - 1)"
+       },
+       "explicacion": "Son dos líneas: el caso base y la llamada a sí misma con un número menor. En Java el tipo de retorno debe ser long para que 18! no se desborde.",
+       "coderbyte": "FirstFactorial"
+      }
+     ]
+    },
+    {
+     "id": "u3n2",
+     "titulo": "División y residuo",
+     "teoria": [
+      {
+       "titulo": "Horas y minutos",
+       "texto": "Para pasar minutos a horas: las horas son la división entera entre 60 y los minutos que sobran son el residuo. 126 minutos = 2 horas (126 / 60) y 6 minutos (126 % 60)."
+      },
+      {
+       "titulo": "División entera en cada lenguaje",
+       "texto": "Aquí es donde más se equivoca la gente en JavaScript.",
+       "codigo": {
+        "js": "const horas = Math.floor(126 / 60); // 2\nconst minutos = 126 % 60;           // 6",
+        "java": "int horas = 126 / 60;   // 2 (entre int ya es entera)\nint minutos = 126 % 60; // 6",
+        "python": "horas = 126 // 60   # 2\nminutos = 126 % 60  # 6"
+       }
+      },
+      {
+       "titulo": "Unir texto y números",
+       "texto": "Para devolver \"2:6\" concatenas: horas + \":\" + minutos. En Python usa f\"{horas}:{minutos}\" o str()."
+      },
+      {
+       "titulo": "Separar dígitos",
+       "texto": "El mismo truco sirve para los dígitos de un número: n % 10 da el último dígito y n / 10 (entero) quita ese dígito."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Math.floor y división entera en JavaScript",
+       "busqueda": "Math.floor division entera javascript"
+      },
+      {
+       "titulo": "Operadores aritméticos en Java",
+       "busqueda": "operadores aritmeticos java division modulo"
+      },
+      {
+       "titulo": "División entera y módulo en Python",
+       "busqueda": "python division entera modulo // %"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "¿Cuánto es 200 minutos en horas y minutos?",
+       "codigo": "",
+       "opciones": [
+        "3:2",
+        "3:20",
+        "2:20",
+        "3:33"
+       ],
+       "correcta": 1,
+       "explicacion": "200 / 60 = 3 y 200 % 60 = 20."
+      },
+      {
+       "tema": "",
+       "pregunta": "En JavaScript, ¿qué da 7 / 2 ?",
+       "codigo": "",
+       "opciones": [
+        "3",
+        "3.5",
+        "4",
+        "Error"
+       ],
+       "correcta": 1,
+       "explicacion": "JavaScript no tiene división entera: usa Math.floor(7 / 2) para obtener 3."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Qué da 4729 % 10 ?",
+       "codigo": "",
+       "opciones": [
+        "4",
+        "9",
+        "472",
+        "29"
+       ],
+       "correcta": 1,
+       "explicacion": "El residuo entre 10 es el último dígito."
+      }
+     ],
+     "retos": [
+      {
+       "id": "time_convert",
+       "titulo": "Convertir minutos (Pragma)",
+       "enunciado": "Recibe un número de minutos y devuelve las horas y minutos separados por dos puntos. 63 → \"1:3\", 126 → \"2:6\", 45 → \"0:45\". Es TimeConvert de tu prueba.",
+       "funcion": "convertirTiempo",
+       "params": [
+        {
+         "nombre": "num",
+         "tipo": "int"
+        }
+       ],
+       "retorno": "String",
+       "tests": [
+        {
+         "args": [
+          126
+         ],
+         "esperado": "2:6"
+        },
+        {
+         "args": [
+          45
+         ],
+         "esperado": "0:45"
+        },
+        {
+         "args": [
+          63
+         ],
+         "esperado": "1:3"
+        },
+        {
+         "args": [
+          60
+         ],
+         "esperado": "1:0"
+        },
+        {
+         "args": [
+          0
+         ],
+         "esperado": "0:0"
+        },
+        {
+         "args": [
+          1439
+         ],
+         "esperado": "23:59"
+        }
+       ],
+       "pista": "Horas = división entera entre 60. Minutos = residuo entre 60. Únelos con \":\".",
+       "soluciones": {
+        "js": "function convertirTiempo(num) {\n  const horas = Math.floor(num / 60);\n  const minutos = num % 60;\n  return horas + \":\" + minutos;\n}",
+        "java": "public static String convertirTiempo(int num) {\n    int horas = num / 60;\n    int minutos = num % 60;\n    return horas + \":\" + minutos;\n}",
+        "python": "def convertirTiempo(num):\n    horas = num // 60\n    minutos = num % 60\n    return f\"{horas}:{minutos}\""
+       },
+       "explicacion": "Se resuelve con dos operaciones: / y %. Fíjate que el resultado no lleva ceros a la izquierda: 63 da \"1:3\", no \"1:03\".",
+       "coderbyte": "TimeConvert"
+      }
+     ]
+    },
+    {
+     "id": "u3n3",
+     "titulo": "Primos y divisores",
+     "teoria": [
+      {
+       "titulo": "Qué es un número primo",
+       "texto": "Un primo es mayor que 1 y solo es divisible entre 1 y sí mismo: 2, 3, 5, 7, 11, 13… El 1 no es primo."
+      },
+      {
+       "titulo": "Hasta la raíz cuadrada",
+       "texto": "Para saber si n es primo basta probar divisores desde 2 hasta la raíz de n. Si n tuviera un divisor más grande, tendría otro más pequeño que ya habrías encontrado.",
+       "codigo": {
+        "js": "for (let d = 2; d * d <= n; d++) {\n  if (n % d === 0) return false;\n}\nreturn n > 1;",
+        "java": "for (int d = 2; d * d <= n; d++) {\n    if (n % d == 0) return false;\n}\nreturn n > 1;",
+        "python": "d = 2\nwhile d * d <= n:\n    if n % d == 0:\n        return False\n    d += 1\nreturn n > 1"
+       }
+      },
+      {
+       "titulo": "Salir apenas sabes",
+       "texto": "En cuanto encuentras un divisor, devuelves false. No necesitas seguir buscando. Es más rápido y más fácil de leer."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Números primos en programación",
+       "busqueda": "como saber si un numero es primo programacion explicacion"
+      },
+      {
+       "titulo": "Primos en Java",
+       "busqueda": "numero primo java ejercicio"
+      },
+      {
+       "titulo": "Primos en Python",
+       "busqueda": "numero primo python ejercicio"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "¿Cuál de estos es primo?",
+       "codigo": "",
+       "opciones": [
+        "21",
+        "51",
+        "29",
+        "1"
+       ],
+       "correcta": 2,
+       "explicacion": "29 solo es divisible entre 1 y 29. 21 = 3 × 7 y 51 = 3 × 17."
+      },
+      {
+       "tema": "",
+       "pregunta": "Para saber si 97 es primo, ¿hasta qué divisor basta probar?",
+       "codigo": "",
+       "opciones": [
+        "96",
+        "48",
+        "9",
+        "97"
+       ],
+       "correcta": 2,
+       "explicacion": "La raíz de 97 es casi 9,8, así que basta llegar a 9."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Por qué la condición es d * d <= n?",
+       "codigo": "",
+       "opciones": [
+        "Para no usar una función de raíz",
+        "Porque d debe ser par",
+        "Por estilo",
+        "Para incluir a n"
+       ],
+       "correcta": 0,
+       "explicacion": "d * d <= n equivale a d <= raíz(n), sin calcular la raíz."
+      }
+     ],
+     "retos": [
+      {
+       "id": "es_primo",
+       "titulo": "¿Es primo?",
+       "enunciado": "Recibe un entero n (puede ser 0, 1 o negativo) y devuelve true si es primo o false si no.",
+       "funcion": "esPrimo",
+       "params": [
+        {
+         "nombre": "n",
+         "tipo": "int"
+        }
+       ],
+       "retorno": "boolean",
+       "tests": [
+        {
+         "args": [
+          2
+         ],
+         "esperado": true
+        },
+        {
+         "args": [
+          17
+         ],
+         "esperado": true
+        },
+        {
+         "args": [
+          1
+         ],
+         "esperado": false
+        },
+        {
+         "args": [
+          0
+         ],
+         "esperado": false
+        },
+        {
+         "args": [
+          21
+         ],
+         "esperado": false
+        },
+        {
+         "args": [
+          97
+         ],
+         "esperado": true
+        },
+        {
+         "args": [
+          -7
+         ],
+         "esperado": false
+        },
+        {
+         "args": [
+          49
+         ],
+         "esperado": false
+        }
+       ],
+       "pista": "Si n es menor que 2 devuelve false. Después prueba divisores de 2 hasta la raíz.",
+       "soluciones": {
+        "js": "function esPrimo(n) {\n  if (n < 2) return false;\n  for (let d = 2; d * d <= n; d++) {\n    if (n % d === 0) return false;\n  }\n  return true;\n}",
+        "java": "public static boolean esPrimo(int n) {\n    if (n < 2) return false;\n    for (int d = 2; d * d <= n; d++) {\n        if (n % d == 0) return false;\n    }\n    return true;\n}",
+        "python": "def esPrimo(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True"
+       },
+       "explicacion": "Primero se descartan los casos borde (menores que 2) y luego se buscan divisores solo hasta la raíz. 49 es un buen caso de prueba: 7 × 7 = 49, por eso la condición es <= y no <.",
+       "coderbyte": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "titulo": "Arreglos y mapas",
+   "descripcion": "Listas, conteos y la búsqueda de parejas: estructuras de datos de entrevista.",
+   "color": "#9B6BFF",
+   "niveles": [
+    {
+     "id": "u4n1",
+     "titulo": "Arreglos",
+     "teoria": [
+      {
+       "titulo": "Una lista de valores",
+       "texto": "Un arreglo guarda varios valores en orden, con índices desde 0. En Java tiene tamaño fijo (int[]); para algo que crece usas ArrayList. En JavaScript y Python las listas crecen solas.",
+       "codigo": {
+        "js": "const nums = [4, 8, 15];\nconsole.log(nums.length); // 3\nnums.push(16);            // agrega al final",
+        "java": "int[] nums = {4, 8, 15};\nSystem.out.println(nums.length); // 3\nList<Integer> lista = new ArrayList<>(List.of(4, 8, 15));\nlista.add(16);",
+        "python": "nums = [4, 8, 15]\nprint(len(nums))  # 3\nnums.append(16)"
+       }
+      },
+      {
+       "titulo": "Recorrer y acumular",
+       "texto": "El patrón para mayor, menor o suma es el mismo que con tres números: una variable que se actualiza en cada vuelta."
+      },
+      {
+       "titulo": "Empieza con el primer elemento",
+       "texto": "Para buscar el mayor, empieza con el primer elemento del arreglo y no con 0: si todos los números fueran negativos, 0 sería una respuesta incorrecta."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Arrays en JavaScript",
+       "busqueda": "arrays javascript desde cero español"
+      },
+      {
+       "titulo": "Arreglos y ArrayList en Java",
+       "busqueda": "Programación ATS java arreglos ArrayList"
+      },
+      {
+       "titulo": "Listas en Python",
+       "busqueda": "listas python desde cero español"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "Si nums = [3, 6, 9], ¿qué es nums[nums.length - 1] ?",
+       "codigo": "",
+       "opciones": [
+        "3",
+        "6",
+        "9",
+        "Error"
+       ],
+       "correcta": 2,
+       "explicacion": "length - 1 es el índice del último elemento."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Por qué el mayor debe empezar en nums[0] y no en 0?",
+       "codigo": "",
+       "opciones": [
+        "Por velocidad",
+        "Porque con todos negativos 0 sería un resultado falso",
+        "Porque Java lo exige",
+        "No importa"
+       ],
+       "correcta": 1,
+       "explicacion": "Con [-5, -2] la respuesta es -2, no 0."
+      },
+      {
+       "tema": "",
+       "pregunta": "En Java, ¿qué estructura usas si la lista debe crecer?",
+       "codigo": "",
+       "opciones": [
+        "int[]",
+        "ArrayList",
+        "String",
+        "char"
+       ],
+       "correcta": 1,
+       "explicacion": "Los arreglos tienen tamaño fijo; ArrayList crece."
+      }
+     ],
+     "retos": [
+      {
+       "id": "mayor_arreglo",
+       "titulo": "El mayor del arreglo",
+       "enunciado": "Recibe un arreglo de enteros (al menos uno) y devuelve el número mayor.",
+       "funcion": "mayorDelArreglo",
+       "params": [
+        {
+         "nombre": "arr",
+         "tipo": "int[]"
+        }
+       ],
+       "retorno": "int",
+       "tests": [
+        {
+         "args": [
+          [
+           3,
+           9,
+           2
+          ]
+         ],
+         "esperado": 9
+        },
+        {
+         "args": [
+          [
+           -5,
+           -2,
+           -9
+          ]
+         ],
+         "esperado": -2
+        },
+        {
+         "args": [
+          [
+           7
+          ]
+         ],
+         "esperado": 7
+        },
+        {
+         "args": [
+          [
+           1,
+           2,
+           3,
+           4,
+           100,
+           5
+          ]
+         ],
+         "esperado": 100
+        }
+       ],
+       "pista": "Empieza con mayor = arr[0] y compara con cada elemento.",
+       "soluciones": {
+        "js": "function mayorDelArreglo(arr) {\n  let mayor = arr[0];\n  for (const x of arr) {\n    if (x > mayor) mayor = x;\n  }\n  return mayor;\n}",
+        "java": "public static int mayorDelArreglo(int[] arr) {\n    int mayor = arr[0];\n    for (int x : arr) {\n        if (x > mayor) mayor = x;\n    }\n    return mayor;\n}",
+        "python": "def mayorDelArreglo(arr):\n    mayor = arr[0]\n    for x in arr:\n        if x > mayor:\n            mayor = x\n    return mayor"
+       },
+       "explicacion": "Es el mismo patrón del mayor de tres, generalizado con un ciclo. El caso [-5, -2, -9] comprueba que no empezaste en 0.",
+       "coderbyte": ""
+      }
+     ]
+    },
+    {
+     "id": "u4n2",
+     "titulo": "Contar con mapas",
+     "teoria": [
+      {
+       "titulo": "Un mapa guarda pares clave → valor",
+       "texto": "Para contar cuántas veces aparece cada cosa, la estructura ideal es un mapa (Map en JavaScript, HashMap en Java, dict en Python). La clave es el elemento y el valor, su cantidad.",
+       "codigo": {
+        "js": "const cuenta = {};\nfor (const c of \"banana\") cuenta[c] = (cuenta[c] || 0) + 1;\n// { b: 1, a: 3, n: 2 }",
+        "java": "Map<Character, Integer> cuenta = new HashMap<>();\nfor (char c : \"banana\".toCharArray()) cuenta.put(c, cuenta.getOrDefault(c, 0) + 1);",
+        "python": "cuenta = {}\nfor c in \"banana\":\n    cuenta[c] = cuenta.get(c, 0) + 1"
+       }
+      },
+      {
+       "titulo": "Por qué es rápido",
+       "texto": "Buscar una clave en un mapa toma casi lo mismo sin importar su tamaño (O(1) en promedio). Por eso los mapas resuelven en una pasada problemas que con dos ciclos serían lentos."
+      },
+      {
+       "titulo": "Contar sin mapa",
+       "texto": "Si solo te piden un total (por ejemplo, cuántas vocales hay), basta un contador entero y un if."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Map y objetos en JavaScript",
+       "busqueda": "Map objeto contar frecuencias javascript español"
+      },
+      {
+       "titulo": "HashMap en Java",
+       "busqueda": "Programación ATS java HashMap"
+      },
+      {
+       "titulo": "Diccionarios en Python",
+       "busqueda": "diccionarios python contar frecuencias"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "En \"banana\", ¿cuántas veces aparece la a?",
+       "codigo": "",
+       "opciones": [
+        "2",
+        "3",
+        "1",
+        "6"
+       ],
+       "correcta": 1,
+       "explicacion": "b-a-n-a-n-a: tres a."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Qué hace cuenta.getOrDefault(c, 0) en Java?",
+       "codigo": "",
+       "opciones": [
+        "Borra la clave",
+        "Devuelve el valor de c o 0 si no existe",
+        "Siempre devuelve 0",
+        "Lanza error si no existe"
+       ],
+       "correcta": 1,
+       "explicacion": "Evita el null cuando la clave todavía no está."
+      },
+      {
+       "tema": "",
+       "pregunta": "Buscar una clave en un HashMap tarda, en promedio…",
+       "codigo": "",
+       "opciones": [
+        "O(n)",
+        "O(1)",
+        "O(n²)",
+        "O(log n) siempre"
+       ],
+       "correcta": 1,
+       "explicacion": "Es tiempo constante en promedio."
+      }
+     ],
+     "retos": [
+      {
+       "id": "contar_vocales",
+       "titulo": "Contar vocales",
+       "enunciado": "Recibe una cadena y devuelve cuántas vocales tiene (a, e, i, o, u, en mayúscula o minúscula). En Coderbyte se llama VowelCount.",
+       "funcion": "contarVocales",
+       "params": [
+        {
+         "nombre": "str",
+         "tipo": "String"
+        }
+       ],
+       "retorno": "int",
+       "tests": [
+        {
+         "args": [
+          "hello"
+         ],
+         "esperado": 2
+        },
+        {
+         "args": [
+          "coderbyte"
+         ],
+         "esperado": 3
+        },
+        {
+         "args": [
+          "AEIOU xyz"
+         ],
+         "esperado": 5
+        },
+        {
+         "args": [
+          "rhythm"
+         ],
+         "esperado": 0
+        },
+        {
+         "args": [
+          "Murcielago"
+         ],
+         "esperado": 5
+        }
+       ],
+       "pista": "Pasa cada carácter a minúscula y revisa si está en \"aeiou\".",
+       "soluciones": {
+        "js": "function contarVocales(str) {\n  let n = 0;\n  for (const c of str.toLowerCase()) {\n    if (\"aeiou\".includes(c)) n++;\n  }\n  return n;\n}",
+        "java": "public static int contarVocales(String str) {\n    int n = 0;\n    for (char c : str.toLowerCase().toCharArray()) {\n        if (\"aeiou\".indexOf(c) >= 0) n++;\n    }\n    return n;\n}",
+        "python": "def contarVocales(str):\n    n = 0\n    for c in str.lower():\n        if c in \"aeiou\":\n            n += 1\n    return n"
+       },
+       "explicacion": "Un contador y un if. Pasar todo a minúsculas al inicio evita revisar \"AEIOUaeiou\" y simplifica la condición.",
+       "coderbyte": "VowelCount"
+      }
+     ]
+    },
+    {
+     "id": "u4n3",
+     "titulo": "Buscar parejas (Two Sum)",
+     "teoria": [
+      {
+       "titulo": "El problema",
+       "texto": "Dado un arreglo y un objetivo, ¿hay dos números distintos (en posiciones distintas) que sumen el objetivo? Es una de las preguntas de entrevista más comunes."
+      },
+      {
+       "titulo": "Solución lenta: dos ciclos",
+       "texto": "Probar todas las parejas con un ciclo dentro de otro funciona, pero hace n × n comparaciones: O(n²). Sirve para empezar y para explicar."
+      },
+      {
+       "titulo": "Solución rápida: guardar lo visto",
+       "texto": "Recorre una sola vez. Para cada número x, revisa si ya viste (objetivo - x). Si sí, hay pareja. Si no, guarda x. Con un Set la búsqueda es O(1) y todo queda en O(n).",
+       "codigo": {
+        "js": "const vistos = new Set();\nfor (const x of arr) {\n  if (vistos.has(objetivo - x)) return true;\n  vistos.add(x);\n}\nreturn false;",
+        "java": "Set<Integer> vistos = new HashSet<>();\nfor (int x : arr) {\n    if (vistos.contains(objetivo - x)) return true;\n    vistos.add(x);\n}\nreturn false;",
+        "python": "vistos = set()\nfor x in arr:\n    if objetivo - x in vistos:\n        return True\n    vistos.add(x)\nreturn False"
+       }
+      },
+      {
+       "titulo": "Cómo contarlo en una entrevista",
+       "texto": "Primero di la solución de dos ciclos y su complejidad; luego propón la del Set. El entrevistador quiere ver que piensas en la eficiencia."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Two Sum explicado en español",
+       "busqueda": "two sum explicado español entrevista"
+      },
+      {
+       "titulo": "Complejidad Big O explicada",
+       "busqueda": "notacion big O explicada facil español"
+      },
+      {
+       "titulo": "HashSet en Java",
+       "busqueda": "java HashSet ejemplos español"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "¿Qué complejidad tiene la solución con dos ciclos anidados?",
+       "codigo": "",
+       "opciones": [
+        "O(n)",
+        "O(n²)",
+        "O(1)",
+        "O(log n)"
+       ],
+       "correcta": 1,
+       "explicacion": "Para cada elemento recorre todos los demás."
+      },
+      {
+       "tema": "",
+       "pregunta": "Con objetivo 10, al llegar a x = 3, ¿qué número buscas en los vistos?",
+       "codigo": "",
+       "opciones": [
+        "3",
+        "7",
+        "10",
+        "13"
+       ],
+       "correcta": 1,
+       "explicacion": "Buscas objetivo - x = 7."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Por qué se revisa antes de agregar x al Set?",
+       "codigo": "",
+       "opciones": [
+        "Para no usar el mismo número dos veces",
+        "Por velocidad",
+        "Porque el Set lo exige",
+        "No importa el orden"
+       ],
+       "correcta": 0,
+       "explicacion": "Si agregas x primero, con objetivo 10 y x = 5 encontrarías el mismo 5."
+      }
+     ],
+     "retos": [
+      {
+       "id": "dos_suma",
+       "titulo": "¿Hay dos que sumen el objetivo?",
+       "enunciado": "Recibe un arreglo de enteros y un objetivo. Devuelve true si dos números en posiciones distintas suman el objetivo, y false si no.",
+       "funcion": "hayDosQueSuman",
+       "params": [
+        {
+         "nombre": "arr",
+         "tipo": "int[]"
+        },
+        {
+         "nombre": "objetivo",
+         "tipo": "int"
+        }
+       ],
+       "retorno": "boolean",
+       "tests": [
+        {
+         "args": [
+          [
+           2,
+           7,
+           11,
+           15
+          ],
+          9
+         ],
+         "esperado": true
+        },
+        {
+         "args": [
+          [
+           1,
+           2,
+           3
+          ],
+          7
+         ],
+         "esperado": false
+        },
+        {
+         "args": [
+          [
+           5,
+           1,
+           4
+          ],
+          10
+         ],
+         "esperado": false
+        },
+        {
+         "args": [
+          [
+           5,
+           5,
+           1
+          ],
+          10
+         ],
+         "esperado": true
+        },
+        {
+         "args": [
+          [
+           -3,
+           4,
+           1,
+           90
+          ],
+          1
+         ],
+         "esperado": true
+        },
+        {
+         "args": [
+          [],
+          0
+         ],
+         "esperado": false
+        }
+       ],
+       "pista": "Usa un Set con los números ya vistos y busca objetivo - x antes de agregar x.",
+       "soluciones": {
+        "js": "function hayDosQueSuman(arr, objetivo) {\n  const vistos = new Set();\n  for (const x of arr) {\n    if (vistos.has(objetivo - x)) return true;\n    vistos.add(x);\n  }\n  return false;\n}",
+        "java": "public static boolean hayDosQueSuman(int[] arr, int objetivo) {\n    java.util.Set<Integer> vistos = new java.util.HashSet<>();\n    for (int x : arr) {\n        if (vistos.contains(objetivo - x)) return true;\n        vistos.add(x);\n    }\n    return false;\n}",
+        "python": "def hayDosQueSuman(arr, objetivo):\n    vistos = set()\n    for x in arr:\n        if objetivo - x in vistos:\n            return True\n        vistos.add(x)\n    return False"
+       },
+       "explicacion": "Una pasada con memoria: O(n) en tiempo. El caso [5, 1, 4] con objetivo 10 comprueba que no usas el mismo 5 dos veces; el caso [5, 5, 1] sí tiene dos cincos distintos.",
+       "coderbyte": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u5",
+   "titulo": "Prueba técnica tipo Coderbyte",
+   "descripcion": "Cómo funciona la plataforma, el ChallengeToken y simulacros con retos reales.",
+   "color": "#E8505B",
+   "niveles": [
+    {
+     "id": "u5n1",
+     "titulo": "Cómo funciona Coderbyte",
+     "teoria": [
+      {
+       "titulo": "Lo que viste en Pragma",
+       "texto": "Coderbyte te da una función vacía, un lenguaje para elegir y un tiempo total (en tu caso, unas 3 horas para varios retos). La última línea, console.log(Funcion(readline())), lee la entrada y muestra tu resultado: no la borres."
+      },
+      {
+       "titulo": "Lo único que tocas",
+       "texto": "Solo escribes dentro de la función y cambias el return. Puedes crear funciones auxiliares arriba si te ayudan. Usa \"Run Code\" para probar con tus propios datos antes de enviar."
+      },
+      {
+       "titulo": "El ChallengeToken",
+       "texto": "Algunos retos piden una \"salida final\": tomas tu respuesta y la intercalas carácter por carácter con un token. Con salida \"24\" y token \"docgly\": 2, d, 4, o y luego el resto del token, \"cgly\" → \"2d4ocgly\". Si tu salida es más larga que el token, al final van los caracteres que sobren de la salida."
+      },
+      {
+       "titulo": "Estrategia de tiempo",
+       "texto": "1) Lee el enunciado y los ejemplos dos veces. 2) Escribe primero la solución más simple que funcione. 3) Prueba los casos borde: cadena con un carácter, números 0 o 1, empates. 4) Si te atascas más de 15 minutos, pasa al siguiente y vuelve después."
+      },
+      {
+       "titulo": "Traducción automática",
+       "texto": "El navegador traduce los enunciados y a veces daña los ejemplos (por ejemplo, \"hello*3\" aparecía como \"hola*3\" con una salida que ya no coincidía). Si algo no cuadra, toca \"Deshacer\" en la traducción y lee el original en inglés."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Cómo prepararse para una prueba técnica",
+       "busqueda": "como prepararse prueba tecnica programacion junior español"
+      },
+      {
+       "titulo": "Coderbyte: retos fáciles resueltos",
+       "busqueda": "coderbyte easy challenges javascript solucion"
+      },
+      {
+       "titulo": "Pensamiento algorítmico para entrevistas",
+       "busqueda": "como resolver problemas de programacion entrevista paso a paso"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "Con salida \"40320\" y token \"docgly\", ¿cuál es la salida final?",
+       "codigo": "",
+       "opciones": [
+        "4d0o3c2g0ly",
+        "40320docgly",
+        "d4o0c3g2l0y",
+        "4d0o3c2g0l"
+       ],
+       "correcta": 0,
+       "explicacion": "Se intercalan: 4d, 0o, 3c, 2g, 0l y al final queda la y del token."
+      },
+      {
+       "tema": "",
+       "pregunta": "En Coderbyte, ¿qué hace console.log(Funcion(readline())) ?",
+       "codigo": "",
+       "opciones": [
+        "Nada",
+        "Lee la entrada, llama tu función y muestra el resultado",
+        "Envía la prueba",
+        "Borra tu código"
+       ],
+       "correcta": 1,
+       "explicacion": "Es la conexión entre los casos de prueba y tu función. No la borres."
+      },
+      {
+       "tema": "",
+       "pregunta": "Si un enunciado traducido no coincide con su ejemplo, ¿qué haces?",
+       "codigo": "",
+       "opciones": [
+        "Adivinar",
+        "Leer el original en inglés quitando la traducción",
+        "Saltar el reto sin leerlo",
+        "Enviar sin probar"
+       ],
+       "correcta": 1,
+       "explicacion": "La traducción automática a veces cambia los ejemplos."
+      }
+     ],
+     "retos": [
+      {
+       "id": "intercalar_token",
+       "titulo": "Intercalar con el ChallengeToken",
+       "enunciado": "Recibe la salida de un reto y el token, y devuelve la salida final: intercala carácter por carácter empezando por la salida; cuando una de las dos se acaba, agrega lo que sobra de la otra.",
+       "funcion": "intercalar",
+       "params": [
+        {
+         "nombre": "salida",
+         "tipo": "String"
+        },
+        {
+         "nombre": "token",
+         "tipo": "String"
+        }
+       ],
+       "retorno": "String",
+       "tests": [
+        {
+         "args": [
+          "24",
+          "docgly53u91b"
+         ],
+         "esperado": "2d4ocgly53u91b"
+        },
+        {
+         "args": [
+          "time",
+          "docgly53u91b"
+         ],
+         "esperado": "tdiomcegly53u91b"
+        },
+        {
+         "args": [
+          "2:6",
+          "abc"
+         ],
+         "esperado": "2a:b6c"
+        },
+        {
+         "args": [
+          "hello",
+          "ab"
+         ],
+         "esperado": "haebllo"
+        },
+        {
+         "args": [
+          "",
+          "xyz"
+         ],
+         "esperado": "xyz"
+        }
+       ],
+       "pista": "Un solo ciclo hasta la longitud de la cadena más larga; en cada vuelta agrega salida[i] y token[i] solo si existen.",
+       "soluciones": {
+        "js": "function intercalar(salida, token) {\n  let res = \"\";\n  const largo = Math.max(salida.length, token.length);\n  for (let i = 0; i < largo; i++) {\n    if (i < salida.length) res += salida[i];\n    if (i < token.length) res += token[i];\n  }\n  return res;\n}",
+        "java": "public static String intercalar(String salida, String token) {\n    StringBuilder res = new StringBuilder();\n    int largo = Math.max(salida.length(), token.length());\n    for (int i = 0; i < largo; i++) {\n        if (i < salida.length()) res.append(salida.charAt(i));\n        if (i < token.length()) res.append(token.charAt(i));\n    }\n    return res.toString();\n}",
+        "python": "def intercalar(salida, token):\n    res = \"\"\n    for i in range(max(len(salida), len(token))):\n        if i < len(salida):\n            res += salida[i]\n        if i < len(token):\n            res += token[i]\n    return res"
+       },
+       "explicacion": "Se recorre hasta el largo mayor y solo se agrega cada carácter si existe. Así no necesitas un caso aparte para \"lo que sobra\".",
+       "coderbyte": ""
+      }
+     ]
+    },
+    {
+     "id": "u5n2",
+     "titulo": "Simulacro 1",
+     "teoria": [
+      {
+       "titulo": "Cómo usar este nivel",
+       "texto": "Dos retos fáciles reales de Coderbyte. Intenta resolverlos sin mirar la teoría y sin IA, como en la prueba. Ponte un tiempo de 20 minutos por reto."
+      },
+      {
+       "titulo": "Repaso rápido",
+       "texto": "Capitalizar: toma la primera letra de cada palabra y pásala a mayúscula; el resto queda igual. Comparar números: devuelve texto, no booleanos, así que cuida las comillas."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Coderbyte Letter Capitalize",
+       "busqueda": "coderbyte letter capitalize javascript"
+      },
+      {
+       "titulo": "Ejercicios de lógica para practicar",
+       "busqueda": "ejercicios de programacion para principiantes con solucion"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "En JavaScript, ¿qué devuelve \"hola\"[0].toUpperCase() + \"hola\".slice(1) ?",
+       "codigo": "",
+       "opciones": [
+        "HOLA",
+        "Hola",
+        "hola",
+        "H"
+       ],
+       "correcta": 1,
+       "explicacion": "Primera letra en mayúscula más el resto desde el índice 1."
+      }
+     ],
+     "retos": [
+      {
+       "id": "capitalizar",
+       "titulo": "Capitalizar palabras",
+       "enunciado": "Recibe una frase y devuelve la misma frase con la primera letra de cada palabra en mayúscula. Las palabras están separadas por un espacio. En Coderbyte es LetterCapitalize.",
+       "funcion": "capitalizar",
+       "params": [
+        {
+         "nombre": "str",
+         "tipo": "String"
+        }
+       ],
+       "retorno": "String",
+       "tests": [
+        {
+         "args": [
+          "hello world"
+         ],
+         "esperado": "Hello World"
+        },
+        {
+         "args": [
+          "i ran there"
+         ],
+         "esperado": "I Ran There"
+        },
+        {
+         "args": [
+          "a"
+         ],
+         "esperado": "A"
+        },
+        {
+         "args": [
+          "ya Casi"
+         ],
+         "esperado": "Ya Casi"
+        }
+       ],
+       "pista": "split(\" \"), cambia la primera letra de cada palabra y únelas otra vez con join(\" \").",
+       "soluciones": {
+        "js": "function capitalizar(str) {\n  return str.split(\" \").map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(\" \");\n}",
+        "java": "public static String capitalizar(String str) {\n    String[] p = str.split(\" \");\n    for (int i = 0; i < p.length; i++) {\n        if (!p[i].isEmpty()) p[i] = Character.toUpperCase(p[i].charAt(0)) + p[i].substring(1);\n    }\n    return String.join(\" \", p);\n}",
+        "python": "def capitalizar(str):\n    return \" \".join(p[:1].upper() + p[1:] for p in str.split(\" \"))"
+       },
+       "explicacion": "Partir, transformar cada palabra y unir. El patrón split → map → join resuelve muchísimos retos de cadenas.",
+       "coderbyte": "LetterCapitalize"
+      },
+      {
+       "id": "comparar_nums",
+       "titulo": "Comparar dos números",
+       "enunciado": "Recibe num1 y num2. Devuelve \"true\" si num2 es mayor que num1, \"false\" si es menor y \"-1\" si son iguales (como texto). En Coderbyte es CheckNums.",
+       "funcion": "compararNumeros",
+       "params": [
+        {
+         "nombre": "num1",
+         "tipo": "int"
+        },
+        {
+         "nombre": "num2",
+         "tipo": "int"
+        }
+       ],
+       "retorno": "String",
+       "tests": [
+        {
+         "args": [
+          3,
+          122
+         ],
+         "esperado": "true"
+        },
+        {
+         "args": [
+          67,
+          67
+         ],
+         "esperado": "-1"
+        },
+        {
+         "args": [
+          10,
+          2
+         ],
+         "esperado": "false"
+        },
+        {
+         "args": [
+          -1,
+          0
+         ],
+         "esperado": "true"
+        }
+       ],
+       "pista": "Tres casos con if; revisa primero si son iguales.",
+       "soluciones": {
+        "js": "function compararNumeros(num1, num2) {\n  if (num1 === num2) return \"-1\";\n  return num2 > num1 ? \"true\" : \"false\";\n}",
+        "java": "public static String compararNumeros(int num1, int num2) {\n    if (num1 == num2) return \"-1\";\n    return num2 > num1 ? \"true\" : \"false\";\n}",
+        "python": "def compararNumeros(num1, num2):\n    if num1 == num2:\n        return \"-1\"\n    return \"true\" if num2 > num1 else \"false\""
+       },
+       "explicacion": "El operador ternario (condición ? a : b) devuelve uno de dos valores en una línea. En Python se escribe a if condición else b.",
+       "coderbyte": "CheckNums"
+      }
+     ]
+    },
+    {
+     "id": "u5n3",
+     "titulo": "Simulacro 2",
+     "teoria": [
+      {
+       "titulo": "Cómo usar este nivel",
+       "texto": "Dos retos más, un poco más difíciles. Mismo método: 20 minutos cada uno, sin IA."
+      },
+      {
+       "titulo": "Ordenar caracteres",
+       "texto": "Para ordenar las letras de una palabra: JavaScript s.split(\"\").sort().join(\"\"), Java convierte a char[] y usa Arrays.sort, Python \"\".join(sorted(s))."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Ordenar arrays en JavaScript",
+       "busqueda": "sort javascript ordenar array español"
+      },
+      {
+       "titulo": "Arrays.sort en Java",
+       "busqueda": "java Arrays.sort ordenar arreglo"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "¿Qué devuelve [\"c\", \"a\", \"b\"].sort().join(\"\") ?",
+       "codigo": "",
+       "opciones": [
+        "cab",
+        "abc",
+        "bca",
+        "cba"
+       ],
+       "correcta": 1,
+       "explicacion": "sort ordena alfabéticamente."
+      }
+     ],
+     "retos": [
+      {
+       "id": "sopa_letras",
+       "titulo": "Sopa de letras",
+       "enunciado": "Recibe una palabra y devuelve sus letras en orden alfabético. \"hooplah\" → \"ahhloop\". En Coderbyte es AlphabetSoup.",
+       "funcion": "ordenarLetras",
+       "params": [
+        {
+         "nombre": "str",
+         "tipo": "String"
+        }
+       ],
+       "retorno": "String",
+       "tests": [
+        {
+         "args": [
+          "coderbyte"
+         ],
+         "esperado": "bcdeeorty"
+        },
+        {
+         "args": [
+          "hooplah"
+         ],
+         "esperado": "ahhloop"
+        },
+        {
+         "args": [
+          "a"
+         ],
+         "esperado": "a"
+        },
+        {
+         "args": [
+          "zyx"
+         ],
+         "esperado": "xyz"
+        }
+       ],
+       "pista": "Convierte a lista de caracteres, ordena y vuelve a unir.",
+       "soluciones": {
+        "js": "function ordenarLetras(str) {\n  return str.split(\"\").sort().join(\"\");\n}",
+        "java": "public static String ordenarLetras(String str) {\n    char[] c = str.toCharArray();\n    java.util.Arrays.sort(c);\n    return new String(c);\n}",
+        "python": "def ordenarLetras(str):\n    return \"\".join(sorted(str))"
+       },
+       "explicacion": "Los lenguajes ya traen ordenamiento. En una entrevista te pueden preguntar su complejidad: O(n log n).",
+       "coderbyte": "AlphabetSoup"
+      },
+      {
+       "id": "segundo_mayor",
+       "titulo": "El segundo mayor",
+       "enunciado": "Recibe un arreglo de enteros con al menos dos valores distintos y devuelve el segundo número más grande, sin contar repetidos.",
+       "funcion": "segundoMayor",
+       "params": [
+        {
+         "nombre": "arr",
+         "tipo": "int[]"
+        }
+       ],
+       "retorno": "int",
+       "tests": [
+        {
+         "args": [
+          [
+           1,
+           42,
+           42,
+           180
+          ]
+         ],
+         "esperado": 42
+        },
+        {
+         "args": [
+          [
+           4,
+           90
+          ]
+         ],
+         "esperado": 4
+        },
+        {
+         "args": [
+          [
+           7,
+           7,
+           12,
+           11,
+           3
+          ]
+         ],
+         "esperado": 11
+        },
+        {
+         "args": [
+          [
+           -1,
+           -5,
+           -2
+          ]
+         ],
+         "esperado": -2
+        }
+       ],
+       "pista": "Lleva dos variables: el mayor y el segundo. Si x supera al mayor, el viejo mayor pasa a ser el segundo.",
+       "soluciones": {
+        "js": "function segundoMayor(arr) {\n  let mayor = -Infinity, segundo = -Infinity;\n  for (const x of arr) {\n    if (x > mayor) { segundo = mayor; mayor = x; }\n    else if (x > segundo && x < mayor) segundo = x;\n  }\n  return segundo;\n}",
+        "java": "public static int segundoMayor(int[] arr) {\n    long mayor = Long.MIN_VALUE, segundo = Long.MIN_VALUE;\n    for (int x : arr) {\n        if (x > mayor) { segundo = mayor; mayor = x; }\n        else if (x > segundo && x < mayor) segundo = x;\n    }\n    return (int) segundo;\n}",
+        "python": "def segundoMayor(arr):\n    mayor = segundo = float(\"-inf\")\n    for x in arr:\n        if x > mayor:\n            segundo, mayor = mayor, x\n        elif segundo < x < mayor:\n            segundo = x\n    return segundo"
+       },
+       "explicacion": "Una sola pasada con dos variables. La condición x < mayor evita que un repetido del mayor (como el segundo 42) se cuente como segundo.",
+       "coderbyte": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u6",
+   "titulo": "Lo que dice tu hoja de vida",
+   "descripcion": "POO, patrones, SQL y Spring Boot explicados para defenderlos en una entrevista.",
+   "color": "#14A3C7",
+   "niveles": [
+    {
+     "id": "u6n1",
+     "titulo": "POO en Java",
+     "teoria": [
+      {
+       "titulo": "Clase y objeto",
+       "texto": "Una clase es el molde (Producto) y un objeto es una cosa creada con ese molde (un cuaderno de 5.000 pesos). La clase define atributos (datos) y métodos (acciones)."
+      },
+      {
+       "titulo": "Los cuatro pilares",
+       "texto": "Encapsulamiento: atributos private con getters y setters. Herencia: una clase hija extiende a la padre (Casa extends Inmueble). Polimorfismo: un mismo método se comporta distinto según el objeto. Abstracción: mostrar lo esencial con clases abstractas e interfaces.",
+       "codigo": {
+        "js": "",
+        "java": "public abstract class Inmueble {\n    private double area;\n    public abstract double impuesto();\n}\n\npublic class Casa extends Inmueble {\n    @Override\n    public double impuesto() { return 0.01 * getArea(); }\n}",
+        "python": ""
+       }
+      },
+      {
+       "titulo": "Interfaz frente a clase abstracta",
+       "texto": "Una interfaz solo dice qué métodos debe haber (un contrato); una clase puede implementar varias. Una clase abstracta puede tener código y atributos, pero solo se hereda de una."
+      },
+      {
+       "titulo": "Cómo responder en la entrevista",
+       "texto": "Usa tus proyectos como ejemplo: \"En Gestión de inmuebles, Casa, Apartamento y Sótano heredan de Inmueble y cada una calcula distinto…\". Un ejemplo propio vale más que una definición de memoria."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "POO en Java desde cero",
+       "busqueda": "Programación ATS java programación orientada a objetos"
+      },
+      {
+       "titulo": "Los 4 pilares de la POO",
+       "busqueda": "4 pilares programacion orientada a objetos explicado facil"
+      },
+      {
+       "titulo": "Interfaces vs clases abstractas",
+       "busqueda": "interfaces vs clases abstractas java español"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "¿Qué pilar se aplica al poner los atributos private con getters?",
+       "codigo": "",
+       "opciones": [
+        "Herencia",
+        "Encapsulamiento",
+        "Polimorfismo",
+        "Recursión"
+       ],
+       "correcta": 1,
+       "explicacion": "Ocultas el estado interno y controlas el acceso."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿De cuántas clases puede heredar una clase en Java?",
+       "codigo": "",
+       "opciones": [
+        "De ninguna",
+        "De una",
+        "De dos",
+        "De todas las que quiera"
+       ],
+       "correcta": 1,
+       "explicacion": "Java tiene herencia simple de clases; con interfaces sí puedes implementar varias."
+      },
+      {
+       "tema": "",
+       "pregunta": "@Override indica que…",
+       "codigo": "",
+       "opciones": [
+        "Se crea un método nuevo",
+        "Se sobrescribe un método heredado",
+        "El método es estático",
+        "El método es privado"
+       ],
+       "correcta": 1,
+       "explicacion": "Sobrescribes el comportamiento de la clase padre o de la interfaz."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Qué es polimorfismo?",
+       "codigo": "",
+       "opciones": [
+        "Tener muchas clases",
+        "Que un mismo llamado se comporte distinto según el objeto real",
+        "Copiar código",
+        "Usar varios lenguajes"
+       ],
+       "correcta": 1,
+       "explicacion": "inmueble.impuesto() da resultados distintos si es Casa o Apartamento."
+      }
+     ],
+     "retos": []
+    },
+    {
+     "id": "u6n2",
+     "titulo": "Patrones de diseño",
+     "teoria": [
+      {
+       "titulo": "Factory",
+       "texto": "Centraliza la creación de objetos: en vez de hacer new en todas partes, una fábrica decide qué clase crear según un parámetro. En tu Catálogo, la fábrica crea el tipo de producto correcto."
+      },
+      {
+       "titulo": "Observer",
+       "texto": "Un sujeto avisa a sus observadores cuando cambia, sin conocerlos en detalle. En Drones, cuando cambia el dron se notifica a quien esté suscrito (por ejemplo, la pantalla)."
+      },
+      {
+       "titulo": "Strategy",
+       "texto": "Encapsula varios algoritmos intercambiables detrás de una interfaz. En Drones, los modos de consumo (Ahorro, Normal, Alto rendimiento) son estrategias: cambias el modo sin un if gigante."
+      },
+      {
+       "titulo": "State",
+       "texto": "El comportamiento de un objeto cambia según su estado, y cada estado es una clase. El dron se comporta distinto si está apagado, en espera, volando o aterrizando, y cada estado decide a cuál puede pasar."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Patrones de diseño explicados",
+       "busqueda": "patrones de diseño explicados facil español factory observer strategy"
+      },
+      {
+       "titulo": "Patrón Observer en Java",
+       "busqueda": "patron observer java ejemplo español"
+      },
+      {
+       "titulo": "Patrón State en Java",
+       "busqueda": "patron state java ejemplo español"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "Tienes varios modos de calcular el consumo y quieres cambiarlos sin if. ¿Qué patrón usas?",
+       "codigo": "",
+       "opciones": [
+        "Factory",
+        "Strategy",
+        "Observer",
+        "Singleton"
+       ],
+       "correcta": 1,
+       "explicacion": "Strategy encapsula algoritmos intercambiables."
+      },
+      {
+       "tema": "",
+       "pregunta": "Una pantalla debe actualizarse sola cuando cambia la batería del dron. ¿Qué patrón aplica?",
+       "codigo": "",
+       "opciones": [
+        "Observer",
+        "Factory",
+        "State",
+        "Builder"
+       ],
+       "correcta": 0,
+       "explicacion": "El dron (sujeto) notifica a sus observadores."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Qué patrón decide qué subclase crear según un parámetro?",
+       "codigo": "",
+       "opciones": [
+        "State",
+        "Strategy",
+        "Factory",
+        "Decorator"
+       ],
+       "correcta": 2,
+       "explicacion": "La fábrica centraliza el new."
+      },
+      {
+       "tema": "",
+       "pregunta": "En State, ¿quién decide la transición al siguiente estado?",
+       "codigo": "",
+       "opciones": [
+        "El main",
+        "Cada clase de estado",
+        "La base de datos",
+        "El usuario siempre"
+       ],
+       "correcta": 1,
+       "explicacion": "Cada estado sabe a qué estados puede pasar."
+      }
+     ],
+     "retos": []
+    },
+    {
+     "id": "u6n3",
+     "titulo": "SQL para pruebas técnicas",
+     "teoria": [
+      {
+       "titulo": "Consultar",
+       "texto": "SELECT columnas FROM tabla WHERE condición ORDER BY columna. Es la base de todo."
+      },
+      {
+       "titulo": "Unir tablas con JOIN",
+       "texto": "INNER JOIN trae solo las filas que tienen pareja en las dos tablas. LEFT JOIN trae todas las de la izquierda aunque no tengan pareja (con NULL en las columnas de la derecha).",
+       "codigo": {
+        "js": "SELECT d.modelo, a.hectareas\nFROM drone d\nINNER JOIN agricultura a ON a.drone_id = d.id;",
+        "java": "",
+        "python": ""
+       }
+      },
+      {
+       "titulo": "Agrupar",
+       "texto": "GROUP BY junta filas con el mismo valor y permite contar o sumar por grupo. WHERE filtra antes de agrupar; HAVING filtra los grupos ya formados.",
+       "codigo": {
+        "js": "SELECT jugador_id, MIN(tiempo) AS mejor\nFROM partida\nGROUP BY jugador_id\nHAVING COUNT(*) >= 3\nORDER BY mejor;",
+        "java": "",
+        "python": ""
+       }
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "SQL desde cero en español",
+       "busqueda": "curso SQL desde cero español MySQL"
+      },
+      {
+       "titulo": "JOIN explicado con ejemplos",
+       "busqueda": "INNER JOIN LEFT JOIN explicado facil"
+      },
+      {
+       "titulo": "GROUP BY y HAVING",
+       "busqueda": "GROUP BY HAVING SQL explicado español"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "¿Qué JOIN trae todos los drones aunque no tengan registro de agricultura?",
+       "codigo": "",
+       "opciones": [
+        "INNER JOIN",
+        "LEFT JOIN desde drone",
+        "RIGHT JOIN desde drone",
+        "CROSS JOIN"
+       ],
+       "correcta": 1,
+       "explicacion": "LEFT JOIN conserva todas las filas de la tabla de la izquierda."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Dónde filtras \"grupos con más de 3 partidas\"?",
+       "codigo": "",
+       "opciones": [
+        "WHERE",
+        "HAVING",
+        "ORDER BY",
+        "SELECT"
+       ],
+       "correcta": 1,
+       "explicacion": "HAVING filtra después del GROUP BY."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Qué devuelve COUNT(*)?",
+       "codigo": "",
+       "opciones": [
+        "La suma de una columna",
+        "Cuántas filas hay",
+        "El valor máximo",
+        "Las columnas"
+       ],
+       "correcta": 1,
+       "explicacion": "Cuenta filas, por grupo si hay GROUP BY."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿En qué orden se escriben?",
+       "codigo": "",
+       "opciones": [
+        "SELECT, WHERE, FROM",
+        "SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY",
+        "FROM, SELECT, ORDER BY, WHERE",
+        "SELECT, GROUP BY, FROM"
+       ],
+       "correcta": 1,
+       "explicacion": "Ese es el orden en que se escribe una consulta."
+      }
+     ],
+     "retos": []
+    },
+    {
+     "id": "u6n4",
+     "titulo": "Spring Boot y APIs REST",
+     "teoria": [
+      {
+       "titulo": "Las capas",
+       "texto": "Controlador: recibe la petición HTTP y responde. Servicio: tiene la lógica de negocio. Repositorio: habla con la base de datos (con JPA casi no escribes SQL). Así está hecho tu Catálogo."
+      },
+      {
+       "titulo": "Los verbos HTTP",
+       "texto": "GET consulta, POST crea, PUT actualiza, DELETE borra. Los códigos más comunes: 200 OK, 201 creado, 400 datos inválidos, 404 no encontrado y 500 error del servidor.",
+       "codigo": {
+        "js": "",
+        "java": "@RestController\n@RequestMapping(\"/productos\")\npublic class ProductoController {\n    private final ProductoService servicio;\n\n    @GetMapping(\"/{id}\")\n    public Producto buscar(@PathVariable Long id) {\n        return servicio.buscar(id);\n    }\n}",
+        "python": ""
+       }
+      },
+      {
+       "titulo": "Validar y manejar errores",
+       "texto": "@Valid con anotaciones como @NotBlank y @Positive revisa los datos que llegan. Un @RestControllerAdvice convierte las excepciones en respuestas claras (por ejemplo, 400 con el mensaje del error)."
+      }
+     ],
+     "videos": [
+      {
+       "titulo": "Spring Boot API REST desde cero",
+       "busqueda": "spring boot api rest desde cero español"
+      },
+      {
+       "titulo": "Spring Data JPA explicado",
+       "busqueda": "spring data jpa repository explicado español"
+      },
+      {
+       "titulo": "Códigos de estado HTTP",
+       "busqueda": "codigos de estado http explicados 200 404 500"
+      }
+     ],
+     "quiz": [
+      {
+       "tema": "",
+       "pregunta": "¿Qué capa debería validar que el precio de un producto no sea negativo?",
+       "codigo": "",
+       "opciones": [
+        "El repositorio",
+        "El servicio (y la validación de entrada en el controlador)",
+        "La base de datos solamente",
+        "Ninguna"
+       ],
+       "correcta": 1,
+       "explicacion": "La regla de negocio vive en el servicio; @Valid filtra los datos que llegan."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Qué verbo HTTP usas para crear un producto?",
+       "codigo": "",
+       "opciones": [
+        "GET",
+        "POST",
+        "DELETE",
+        "PATCH"
+       ],
+       "correcta": 1,
+       "explicacion": "POST crea un recurso nuevo y suele responder 201."
+      },
+      {
+       "tema": "",
+       "pregunta": "Si piden un producto que no existe, ¿qué código respondes?",
+       "codigo": "",
+       "opciones": [
+        "200",
+        "404",
+        "500",
+        "201"
+       ],
+       "correcta": 1,
+       "explicacion": "404 significa recurso no encontrado."
+      },
+      {
+       "tema": "",
+       "pregunta": "¿Qué hace JpaRepository?",
+       "codigo": "",
+       "opciones": [
+        "Dibuja pantallas",
+        "Da métodos listos como save, findById y delete",
+        "Compila el proyecto",
+        "Crea la base de datos en la nube"
+       ],
+       "correcta": 1,
+       "explicacion": "Spring genera la implementación de esos métodos por ti."
+      }
+     ],
+     "retos": []
+    }
+   ]
+  }
+ ]
+}

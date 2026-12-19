@@ -110,6 +110,15 @@ data class Estado(
     val postulaciones: List<Postulacion> = emptyList(),
     /** Habilidades de la hoja de vida: id → nivel (0 sin repasar … 3 demostrada). */
     val competencias: Map<String, Int> = emptyMap(),
+    /** Niveles tipo Duolingo: id del nivel → progreso. */
+    val niveles: Map<String, ProgresoNivel> = emptyMap(),
+    val xp: Int = 0,
+    /** XP ganado por día (yyyy-MM-dd), para la meta diaria y la racha de aprendizaje. */
+    val xpDias: Map<String, Int> = emptyMap(),
+    /** Lenguaje elegido para teoría y retos: js, java o python. */
+    val lenguaje: String = "js",
+    /** Borradores de código por reto y lenguaje: "id:lenguaje" → código. */
+    val codigos: Map<String, String> = emptyMap(),
 )
 
 /**

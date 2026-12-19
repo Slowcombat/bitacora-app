@@ -42,6 +42,7 @@ import co.julian.bitacora.data.Sync
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import co.julian.bitacora.ui.AjustesScreen
+import co.julian.bitacora.ui.AprenderScreen
 import co.julian.bitacora.ui.BitacoraTheme
 import co.julian.bitacora.ui.EjercicioScreen
 import co.julian.bitacora.ui.ExamenScreen
@@ -91,7 +92,7 @@ private fun AppRaiz() {
     val pestanas = listOf(
         "Hoy" to Icons.Filled.Home,
         "Horario" to Icons.Filled.DateRange,
-        "Examen" to Icons.Filled.Star,
+        "Aprender" to Icons.Filled.Star,
         "Ejercicio" to Icons.Filled.Favorite,
         "Progreso" to Icons.Filled.CheckCircle,
         "Ajustes" to Icons.Filled.Settings,
@@ -115,7 +116,7 @@ private fun AppRaiz() {
             when (pestana) {
                 0 -> HoyScreen(estado, fecha, setFecha, irAHorario = { pestana = 1 }, irAExamen = { pestana = 2 })
                 1 -> HorarioScreen(estado, fecha, setFecha)
-                2 -> ExamenScreen(estado, irAAjustes = { pestana = 5 })
+                2 -> AprenderScreen(estado, irAAjustes = { pestana = 5 })
                 3 -> EjercicioScreen(estado)
                 4 -> ProgresoScreen(estado, abrirDia = { setFecha(it); pestana = 0 })
                 else -> AjustesScreen(estado)
