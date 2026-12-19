@@ -290,10 +290,10 @@ private fun LeccionScreen(e: Estado, unidad: Unidad, nivel: Nivel, irAAjustes: (
                 }
                 paso <= nQuiz + nRetos -> {
                     val r = nivel.retos[paso - nQuiz - 1]
-                    EditorReto(e, r, irAAjustes) { pts ->
+                    EditorReto(e, r, irAAjustes, terminar = { pts ->
                         puntosReto[r.id] = pts
                         paso += 1
-                    }
+                    })
                 }
                 else -> {
                     val total = nQuiz + 2 * nRetos
