@@ -46,7 +46,7 @@ fun Tarjeta(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = fondo),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {

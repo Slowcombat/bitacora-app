@@ -63,13 +63,24 @@ fun HoyScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         item {
-            Row(verticalAlignment = Alignment.Bottom) {
+            // Encabezado con degradado: la meta y la semana, a la vista
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(
+                        androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFF3D5AFE), Color(0xFF8E44EC), Color(0xFFE0458B))),
+                        androidx.compose.foundation.shape.RoundedCornerShape(24.dp),
+                    )
+                    .padding(20.dp),
+            ) {
                 Column(Modifier.weight(1f)) {
-                    Etiqueta("Bitácora · Marzo 2027")
-                    Text("Faltan ${Logica.diasParaMeta(hoy)} días", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                    Text("BITÁCORA · MARZO 2027", color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                    Text("Faltan ${Logica.diasParaMeta(hoy)} días", color = Color.White, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold)
+                    Text("Racha: ${Logica.racha(e, hoy)} días · ${e.xp} XP", color = Color.White.copy(alpha = 0.9f), style = MaterialTheme.typography.bodyMedium)
                 }
                 val n = Logica.semanaN(fecha)
-                if (n in 1..Logica.SEMANAS) Pastilla("Semana $n de ${Logica.SEMANAS}", MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.primaryContainer)
+                if (n in 1..Logica.SEMANAS) Pastilla("Semana $n de ${Logica.SEMANAS}", Color.White, Color.White.copy(alpha = 0.2f))
             }
         }
         item { NavegadorFecha(fecha, setFecha) }
